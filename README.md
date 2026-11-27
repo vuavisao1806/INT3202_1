@@ -1,8 +1,7 @@
 # INT3202 1 - Thực nghiệm cho báo cáo môn Hệ quản trị cơ sở dữ liệu
 
 Repo chứa script và kết quả đo dùng trong báo cáo so sánh PostgreSQL với MySQL. Mỗi thư mục ứng với một
-mục của báo cáo, bên trong có `script/` (code để chạy lại), `ket_qua/` (số liệu đã đo, đúng với số trong
-báo cáo).
+mục của báo cáo, bên trong có `script/` (code) và `ket_qua/` (số liệu đã đo).
 
 ```
 01_3_materialized_view   1.3  Materialized View (1.3.1 View và MV, 1.3.2 chiến lược cập nhật MV)
@@ -23,8 +22,3 @@ docker build -t hqtcsdl-pg16-ivm docker
 docker run -d --name hqtcsdl-pg16 -p 127.0.0.1:5433:5432 -e POSTGRES_PASSWORD=pg hqtcsdl-pg16-ivm
 ```
 
-MySQL 26.7 cài trực tiếp trên máy. Script đọc tài khoản MySQL từ biến môi trường `MYSQL_HOST`,
-`MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD` nên trong repo không có mật khẩu nào.
-
-Python 3 cần `psycopg2-binary`, `pymysql`, `psutil` và `matplotlib` (để vẽ hình). Trên Windows nên đặt
-`PYTHONUTF8=1` vì log có tiếng Việt.

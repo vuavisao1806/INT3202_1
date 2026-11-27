@@ -1,0 +1,42 @@
+{
+  "started": "2026-11-27T13:29:12.827114",
+  "customers": 100000,
+  "versions": {
+    "my": "26.10.0"
+  },
+  "storage": {
+    "my": {
+      "data_directory": "/dev/shm/ssi_bench/my/",
+      "fs_type": "tmpfs",
+      "settings": {
+        "innodb_flush_log_at_trx_commit": 1,
+        "innodb_buffer_pool_size": 134217728,
+        "sync_binlog": 1,
+        "log_bin": 0
+      }
+    }
+  },
+  "hot_prob": 0.9,
+  "pg_dsn": "host=127.0.0.1 port=5433 user=postgres",
+  "my_host": "127.0.0.1",
+  "my_port": 3307,
+  "my_user": "ssi",
+  "allow_disk": false,
+  "seed": 42,
+  "cmd": "run",
+  "configs": [
+    "my-rr",
+    "my-ser"
+  ],
+  "hot": "10,100,1000,10000,all",
+  "workers": "4",
+  "warmup": 15,
+  "duration": 60,
+  "reps": 3,
+  "max_retries": 10,
+  "lock_wait_timeout": 50,
+  "pg_sample_ms": 10,
+  "pg_deadlock_timeout": "20ms",
+  "quick": false,
+  "out": "results"
+}

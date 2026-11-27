@@ -1,0 +1,104 @@
+### PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+  [nóng] dong_so_2024 khong: 3304 ms, 451377 dòng, lịch sử 0
+  [nóng] dong_so_2024 muc_dong: 5223 ms, 451377 dòng, lịch sử 451377
+  [nóng] dong_so_2024 muc_cau_lenh: 4817 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 1 khong: 3253 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 1 muc_dong: 4975 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 1 muc_cau_lenh: 4217 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 2 muc_dong: 5258 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 2 muc_cau_lenh: 4373 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 2 khong: 3156 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 3 muc_cau_lenh: 4380 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 3 khong: 3098 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 3 muc_dong: 5100 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 4 khong: 3219 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 4 muc_dong: 5114 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 4 muc_cau_lenh: 6171 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 5 muc_dong: 5401 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 5 muc_cau_lenh: 4257 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 5 khong: 3256 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 6 muc_cau_lenh: 5329 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 6 khong: 3336 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 6 muc_dong: 5131 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 7 khong: 2981 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 7 muc_dong: 5188 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 7 muc_cau_lenh: 4396 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 8 muc_dong: 5627 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 8 muc_cau_lenh: 4935 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 8 khong: 3343 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 9 muc_cau_lenh: 4021 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 9 khong: 3037 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 9 muc_dong: 5022 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 10 khong: 3420 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 10 muc_dong: 5041 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 10 muc_cau_lenh: 4831 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 11 muc_dong: 5186 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 11 muc_cau_lenh: 4471 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 11 khong: 3234 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 12 muc_cau_lenh: 4531 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 12 khong: 3316 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 12 muc_dong: 5309 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 13 khong: 2937 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 13 muc_dong: 5207 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 13 muc_cau_lenh: 4437 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 14 muc_dong: 5207 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 14 muc_cau_lenh: 4584 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 14 khong: 3510 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 15 muc_cau_lenh: 4679 ms, 451377 dòng, lịch sử 451377
+  dong_so_2024 vòng 15 khong: 3524 ms, 451377 dòng, lịch sử 0
+  dong_so_2024 vòng 15 muc_dong: 5275 ms, 451377 dòng, lịch sử 451377
+  [nóng] doi_soat khong: 8282 ms, 1000000 dòng, lịch sử 0
+  [nóng] doi_soat muc_dong: 7659 ms, 1000000 dòng, lịch sử 45002
+  [nóng] doi_soat muc_cau_lenh: 9117 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 1 khong: 9349 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 1 muc_dong: 8326 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 1 muc_cau_lenh: 9813 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 2 muc_dong: 8932 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 2 muc_cau_lenh: 8942 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 2 khong: 8512 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 3 muc_cau_lenh: 7326 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 3 khong: 6829 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 3 muc_dong: 7624 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 4 khong: 7628 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 4 muc_dong: 6993 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 4 muc_cau_lenh: 7210 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 5 muc_dong: 6730 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 5 muc_cau_lenh: 7246 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 5 khong: 6351 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 6 muc_cau_lenh: 7417 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 6 khong: 6289 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 6 muc_dong: 7303 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 7 khong: 6647 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 7 muc_dong: 6848 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 7 muc_cau_lenh: 7872 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 8 muc_dong: 7054 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 8 muc_cau_lenh: 10039 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 8 khong: 7131 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 9 muc_cau_lenh: 8720 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 9 khong: 7123 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 9 muc_dong: 7809 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 10 khong: 7056 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 10 muc_dong: 7568 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 10 muc_cau_lenh: 8297 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 11 muc_dong: 7729 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 11 muc_cau_lenh: 8075 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 11 khong: 6990 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 12 muc_cau_lenh: 8750 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 12 khong: 7350 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 12 muc_dong: 7662 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 13 khong: 7126 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 13 muc_dong: 7868 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 13 muc_cau_lenh: 8246 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 14 muc_dong: 7670 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 14 muc_cau_lenh: 8572 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 14 khong: 7497 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 15 muc_cau_lenh: 8100 ms, 1000000 dòng, lịch sử 45002
+  doi_soat vòng 15 khong: 7964 ms, 1000000 dòng, lịch sử 0
+  doi_soat vòng 15 muc_dong: 8503 ms, 1000000 dòng, lịch sử 45002
+=> dong_so_2024 khong: trung vị 3253 ms (+0%), lịch sử 0
+=> dong_so_2024 muc_dong: trung vị 5188 ms (+59%), lịch sử 451377
+=> dong_so_2024 muc_cau_lenh: trung vị 4471 ms (+37%), lịch sử 451377
+=> doi_soat khong: trung vị 7126 ms (+0%), lịch sử 0
+=> doi_soat muc_dong: trung vị 7662 ms (+8%), lịch sử 45002
+=> doi_soat muc_cau_lenh: trung vị 8246 ms (+16%), lịch sử 45002
+DA_LUU ket_qua_152.json

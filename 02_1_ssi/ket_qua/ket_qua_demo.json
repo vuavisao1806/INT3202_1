@@ -1,0 +1,640 @@
+{
+ "write_skew_bac_si|pg|REPEATABLE READ": {
+  "nhat_ky": [
+   {
+    "phien": "A",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "A",
+    "sql": "SELECT count(*) FROM bac_si WHERE dang_truc",
+    "ket_qua": "ok",
+    "chi_tiet": "[(2,)]",
+    "giay": 0.005
+   },
+   {
+    "phien": "B",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "B",
+    "sql": "SELECT count(*) FROM bac_si WHERE dang_truc",
+    "ket_qua": "ok",
+    "chi_tiet": "[(2,)]",
+    "giay": 0.001
+   },
+   {
+    "phien": "A",
+    "sql": "UPDATE bac_si SET dang_truc = false WHERE ten = 'Alice'",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   },
+   {
+    "phien": "B",
+    "sql": "UPDATE bac_si SET dang_truc = false WHERE ten = 'Bob'",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "A",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   },
+   {
+    "phien": "B",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   }
+  ],
+  "trang_thai_cuoi": [
+   [
+    "0"
+   ]
+  ]
+ },
+ "write_skew_bac_si|pg|SERIALIZABLE": {
+  "nhat_ky": [
+   {
+    "phien": "A",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "A",
+    "sql": "SELECT count(*) FROM bac_si WHERE dang_truc",
+    "ket_qua": "ok",
+    "chi_tiet": "[(2,)]",
+    "giay": 0.007
+   },
+   {
+    "phien": "B",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "B",
+    "sql": "SELECT count(*) FROM bac_si WHERE dang_truc",
+    "ket_qua": "ok",
+    "chi_tiet": "[(2,)]",
+    "giay": 0.002
+   },
+   {
+    "phien": "A",
+    "sql": "UPDATE bac_si SET dang_truc = false WHERE ten = 'Alice'",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.004
+   },
+   {
+    "phien": "B",
+    "sql": "UPDATE bac_si SET dang_truc = false WHERE ten = 'Bob'",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.002
+   },
+   {
+    "phien": "A",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.005
+   },
+   {
+    "phien": "B",
+    "sql": "COMMIT",
+    "ket_qua": "loi",
+    "chi_tiet": "40001: could not serialize access due to read/write dependencies among transactions",
+    "giay": 0.006
+   }
+  ],
+  "trang_thai_cuoi": [
+   [
+    "1"
+   ]
+  ]
+ },
+ "write_skew_bac_si|my|REPEATABLE READ": {
+  "nhat_ky": [
+   {
+    "phien": "A",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.0
+   },
+   {
+    "phien": "A",
+    "sql": "SELECT count(*) FROM bac_si WHERE dang_truc",
+    "ket_qua": "ok",
+    "chi_tiet": "((2,),)",
+    "giay": 0.003
+   },
+   {
+    "phien": "B",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "B",
+    "sql": "SELECT count(*) FROM bac_si WHERE dang_truc",
+    "ket_qua": "ok",
+    "chi_tiet": "((2,),)",
+    "giay": 0.001
+   },
+   {
+    "phien": "A",
+    "sql": "UPDATE bac_si SET dang_truc = false WHERE ten = 'Alice'",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.006
+   },
+   {
+    "phien": "B",
+    "sql": "UPDATE bac_si SET dang_truc = false WHERE ten = 'Bob'",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.002
+   },
+   {
+    "phien": "A",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.002
+   },
+   {
+    "phien": "B",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.004
+   }
+  ],
+  "trang_thai_cuoi": [
+   [
+    "0"
+   ]
+  ]
+ },
+ "write_skew_bac_si|my|SERIALIZABLE": {
+  "nhat_ky": [
+   {
+    "phien": "A",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.0
+   },
+   {
+    "phien": "A",
+    "sql": "SELECT count(*) FROM bac_si WHERE dang_truc",
+    "ket_qua": "ok",
+    "chi_tiet": "((2,),)",
+    "giay": 0.0
+   },
+   {
+    "phien": "B",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.0
+   },
+   {
+    "phien": "B",
+    "sql": "SELECT count(*) FROM bac_si WHERE dang_truc",
+    "ket_qua": "ok",
+    "chi_tiet": "((2,),)",
+    "giay": 0.001
+   },
+   {
+    "phien": "A",
+    "sql": "UPDATE bac_si SET dang_truc = false WHERE ten = 'Alice'",
+    "ket_qua": "đang chờ khóa"
+   },
+   {
+    "phien": "B",
+    "sql": "UPDATE bac_si SET dang_truc = false WHERE ten = 'Bob'",
+    "ket_qua": "loi",
+    "chi_tiet": "1213: (1213, 'Deadlock found when trying to get lock; try restarting transaction')",
+    "giay": 0.01
+   },
+   {
+    "phien": "A",
+    "sql": "(bước đang chờ trước đó)",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 1.513
+   },
+   {
+    "phien": "A",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   },
+   {
+    "phien": "B",
+    "sql": "COMMIT",
+    "ket_qua": "bo_qua",
+    "chi_tiet": "transaction đã bị hủy trước đó",
+    "giay": 0.0
+   }
+  ],
+  "trang_thai_cuoi": [
+   [
+    "1"
+   ]
+  ]
+ },
+ "chi_doc_bao_cao_lo|pg|REPEATABLE READ": {
+  "nhat_ky": [
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "SELECT lo_hien_tai FROM dieu_khien WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "[(1,)]",
+    "giay": 0.001
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "UPDATE dieu_khien SET lo_hien_tai = lo_hien_tai + 1 WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "SELECT lo_hien_tai FROM dieu_khien WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "[(2,)]",
+    "giay": 0.002
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "SELECT sum(so_tien) FROM bien_lai WHERE lo = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "[(300,)]",
+    "giay": 0.001
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "INSERT INTO bien_lai VALUES (3, 1, 50)",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   }
+  ],
+  "trang_thai_cuoi": [
+   [
+    "2",
+    "350"
+   ]
+  ]
+ },
+ "chi_doc_bao_cao_lo|pg|SERIALIZABLE": {
+  "nhat_ky": [
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "SELECT lo_hien_tai FROM dieu_khien WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "[(1,)]",
+    "giay": 0.003
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "UPDATE dieu_khien SET lo_hien_tai = lo_hien_tai + 1 WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.005
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "SELECT lo_hien_tai FROM dieu_khien WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "[(2,)]",
+    "giay": 0.002
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "SELECT sum(so_tien) FROM bien_lai WHERE lo = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "[(300,)]",
+    "giay": 0.002
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "INSERT INTO bien_lai VALUES (3, 1, 50)",
+    "ket_qua": "loi",
+    "chi_tiet": "40001: could not serialize access due to read/write dependencies among transactions",
+    "giay": 0.001
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "COMMIT",
+    "ket_qua": "bo_qua",
+    "chi_tiet": "transaction đã bị hủy trước đó",
+    "giay": 0.0
+   }
+  ],
+  "trang_thai_cuoi": [
+   [
+    "2",
+    "300"
+   ]
+  ]
+ },
+ "chi_doc_bao_cao_lo|my|REPEATABLE READ": {
+  "nhat_ky": [
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.0
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "SELECT lo_hien_tai FROM dieu_khien WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "((1,),)",
+    "giay": 0.001
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.0
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "UPDATE dieu_khien SET lo_hien_tai = lo_hien_tai + 1 WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.004
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.0
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "SELECT lo_hien_tai FROM dieu_khien WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "((2,),)",
+    "giay": 0.001
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "SELECT sum(so_tien) FROM bien_lai WHERE lo = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "((Decimal('300'),),)",
+    "giay": 0.002
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.0
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "INSERT INTO bien_lai VALUES (3, 1, 50)",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   }
+  ],
+  "trang_thai_cuoi": [
+   [
+    "2",
+    "350"
+   ]
+  ]
+ },
+ "chi_doc_bao_cao_lo|my|SERIALIZABLE": {
+  "nhat_ky": [
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "SELECT lo_hien_tai FROM dieu_khien WHERE id = 1",
+    "ket_qua": "ok",
+    "chi_tiet": "((1,),)",
+    "giay": 0.001
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "UPDATE dieu_khien SET lo_hien_tai = lo_hien_tai + 1 WHERE id = 1",
+    "ket_qua": "đang chờ khóa"
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "COMMIT",
+    "ket_qua": "đang chờ khóa"
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "BEGIN",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.001
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "SELECT lo_hien_tai FROM dieu_khien WHERE id = 1",
+    "ket_qua": "đang chờ khóa"
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "SELECT sum(so_tien) FROM bien_lai WHERE lo = 1",
+    "ket_qua": "đang chờ khóa"
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "COMMIT",
+    "ket_qua": "đang chờ khóa"
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "INSERT INTO bien_lai VALUES (3, 1, 50)",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.002
+   },
+   {
+    "phien": "T2_them_bien_lai",
+    "sql": "COMMIT",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.004
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "(bước đang chờ trước đó)",
+    "ket_qua": "ok",
+    "chi_tiet": "((2,),)",
+    "giay": 4.09
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "(bước đang chờ trước đó)",
+    "ket_qua": "ok",
+    "chi_tiet": "((Decimal('350'),),)",
+    "giay": 0.001
+   },
+   {
+    "phien": "T1_bao_cao",
+    "sql": "(bước đang chờ trước đó)",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.0
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "(bước đang chờ trước đó)",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 6.109
+   },
+   {
+    "phien": "T3_dong_lo",
+    "sql": "(bước đang chờ trước đó)",
+    "ket_qua": "ok",
+    "chi_tiet": "None",
+    "giay": 0.003
+   }
+  ],
+  "trang_thai_cuoi": [
+   [
+    "2",
+    "350"
+   ]
+  ]
+ }
+}

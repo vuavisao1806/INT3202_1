@@ -1,0 +1,35 @@
+{
+ "N": 3,
+ "so_dong": 100000,
+ "so_nhom": 1000,
+ "phien_ban": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+ "ket_qua": {
+  "khong": {
+   "ms": [
+    57.2,
+    53.7,
+    55.5
+   ],
+   "tong": 0,
+   "trung_vi": 55.5
+  },
+  "muc_dong": {
+   "ms": [
+    2211.0,
+    2317.3,
+    2387.5
+   ],
+   "tong": 100000,
+   "trung_vi": 2317.3
+  },
+  "muc_cau_lenh": {
+   "ms": [
+    85.2,
+    92.6,
+    89.7
+   ],
+   "tong": 100000,
+   "trung_vi": 89.7
+  }
+ }
+}

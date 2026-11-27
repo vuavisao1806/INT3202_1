@@ -1,0 +1,104 @@
+### pg: PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+  [nóng] A_mui_gio pg_khong: 10807 ms, 1000000 dòng, nhật ký 0
+  [nóng] A_mui_gio pg_kiem_tra: 7439 ms, 1000000 dòng, nhật ký 0
+  [nóng] A_mui_gio pg_when: 6136 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 1 pg_khong: 5668 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 1 pg_kiem_tra: 6412 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 1 pg_when: 5848 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 2 pg_kiem_tra: 6326 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 2 pg_when: 5763 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 2 pg_khong: 6098 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 3 pg_when: 5786 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 3 pg_khong: 5666 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 3 pg_kiem_tra: 6415 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 4 pg_khong: 5601 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 4 pg_kiem_tra: 6278 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 4 pg_when: 5726 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 5 pg_kiem_tra: 6349 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 5 pg_when: 5740 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 5 pg_khong: 5771 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 6 pg_when: 5994 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 6 pg_khong: 5610 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 6 pg_kiem_tra: 6834 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 7 pg_khong: 6541 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 7 pg_kiem_tra: 6729 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 7 pg_when: 6102 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 8 pg_kiem_tra: 6669 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 8 pg_when: 6342 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 8 pg_khong: 5996 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 9 pg_when: 6418 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 9 pg_khong: 5943 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 9 pg_kiem_tra: 6875 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 10 pg_khong: 6133 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 10 pg_kiem_tra: 6780 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 10 pg_when: 6311 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 11 pg_kiem_tra: 7163 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 11 pg_when: 5999 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 11 pg_khong: 6405 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 12 pg_when: 6089 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 12 pg_khong: 5985 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 12 pg_kiem_tra: 6719 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 13 pg_khong: 6115 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 13 pg_kiem_tra: 6781 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 13 pg_when: 6265 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 14 pg_kiem_tra: 6803 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 14 pg_when: 6351 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 14 pg_khong: 6179 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 15 pg_when: 6120 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 15 pg_khong: 5904 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 15 pg_kiem_tra: 6716 ms, 1000000 dòng, nhật ký 0
+  [nóng] B_dong_bo pg_khong: 6387 ms, 1000000 dòng, nhật ký 0
+  [nóng] B_dong_bo pg_kiem_tra: 6927 ms, 1000000 dòng, nhật ký 45002
+  [nóng] B_dong_bo pg_when: 6540 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 1 pg_khong: 6105 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 1 pg_kiem_tra: 6988 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 1 pg_when: 6862 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 2 pg_kiem_tra: 7053 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 2 pg_when: 6516 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 2 pg_khong: 6654 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 3 pg_when: 6563 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 3 pg_khong: 6148 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 3 pg_kiem_tra: 6775 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 4 pg_khong: 5949 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 4 pg_kiem_tra: 7182 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 4 pg_when: 6536 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 5 pg_kiem_tra: 7025 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 5 pg_when: 6724 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 5 pg_khong: 6177 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 6 pg_when: 6503 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 6 pg_khong: 6037 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 6 pg_kiem_tra: 6937 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 7 pg_khong: 6482 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 7 pg_kiem_tra: 7735 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 7 pg_when: 6493 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 8 pg_kiem_tra: 6865 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 8 pg_when: 6541 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 8 pg_khong: 6083 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 9 pg_when: 6479 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 9 pg_khong: 5899 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 9 pg_kiem_tra: 6950 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 10 pg_khong: 6364 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 10 pg_kiem_tra: 6923 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 10 pg_when: 6547 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 11 pg_kiem_tra: 7043 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 11 pg_when: 6484 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 11 pg_khong: 6144 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 12 pg_when: 6412 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 12 pg_khong: 6002 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 12 pg_kiem_tra: 6974 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 13 pg_khong: 6686 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 13 pg_kiem_tra: 6871 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 13 pg_when: 6596 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 14 pg_kiem_tra: 6996 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 14 pg_when: 6596 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 14 pg_khong: 5922 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 15 pg_when: 6402 ms, 1000000 dòng, nhật ký 45002
+  B_dong_bo vòng 15 pg_khong: 6012 ms, 1000000 dòng, nhật ký 0
+  B_dong_bo vòng 15 pg_kiem_tra: 7344 ms, 1000000 dòng, nhật ký 45002
+=> A_mui_gio pg_khong: trung vị 5985 ms, nhật ký 0
+=> A_mui_gio pg_kiem_tra: trung vị 6719 ms, nhật ký 0
+=> A_mui_gio pg_when: trung vị 6089 ms, nhật ký 0
+=> B_dong_bo pg_khong: trung vị 6105 ms, nhật ký 0
+=> B_dong_bo pg_kiem_tra: trung vị 6988 ms, nhật ký 45002
+=> B_dong_bo pg_when: trung vị 6536 ms, nhật ký 45002
+DA_LUU ket_qua_pg15.json

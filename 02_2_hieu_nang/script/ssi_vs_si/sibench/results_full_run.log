@@ -1,0 +1,342 @@
+144 lượt chạy, ước tính ~3.1 giờ. Kết quả: results/20261127-011533-tmpfs
+  ▶ pg-si N=10 workers=1 rep=1/3
+    TPS=20566.1  p95 Q=0.055 ms  p95 U=0.062 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=10 workers=1 rep=2/3
+    TPS=20643.0  p95 Q=0.053 ms  p95 U=0.058 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=10 workers=1 rep=3/3
+    TPS=19913.6  p95 Q=0.054 ms  p95 U=0.059 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=10 workers=4 rep=1/3
+    TPS=39257.4  p95 Q=0.159 ms  p95 U=0.219 ms  aborted=84377 {'pg_40001_concurrent_update': 84377}  lock_waits=163  failed=0
+  ▶ pg-si N=10 workers=4 rep=2/3
+    TPS=42718.1  p95 Q=0.147 ms  p95 U=0.202 ms  aborted=92196 {'pg_40001_concurrent_update': 92196}  lock_waits=175  failed=0
+  ▶ pg-si N=10 workers=4 rep=3/3
+    TPS=42319.8  p95 Q=0.147 ms  p95 U=0.206 ms  aborted=91219 {'pg_40001_concurrent_update': 91219}  lock_waits=180  failed=0
+  ▶ pg-si N=10 workers=16 rep=1/3
+    TPS=38172.6  p95 Q=0.512 ms  p95 U=1.371 ms  aborted=444542 {'pg_40001_concurrent_update': 444542}  lock_waits=3455  failed=5
+  ▶ pg-si N=10 workers=16 rep=2/3
+    TPS=40055.1  p95 Q=0.493 ms  p95 U=1.312 ms  aborted=469717 {'pg_40001_concurrent_update': 469717}  lock_waits=3526  failed=7
+  ▶ pg-si N=10 workers=16 rep=3/3
+    TPS=40207.6  p95 Q=0.489 ms  p95 U=1.304 ms  aborted=465674 {'pg_40001_concurrent_update': 465674}  lock_waits=3421  failed=10
+  ▶ pg-si N=100 workers=1 rep=1/3
+    TPS=18588.1  p95 Q=0.059 ms  p95 U=0.063 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=100 workers=1 rep=2/3
+    TPS=18985.4  p95 Q=0.056 ms  p95 U=0.06 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=100 workers=1 rep=3/3
+    TPS=19376.2  p95 Q=0.056 ms  p95 U=0.06 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=100 workers=4 rep=1/3
+    TPS=36939.6  p95 Q=0.173 ms  p95 U=0.192 ms  aborted=8245 {'pg_40001_concurrent_update': 8245}  lock_waits=22  failed=0
+  ▶ pg-si N=100 workers=4 rep=2/3
+    TPS=40154.7  p95 Q=0.162 ms  p95 U=0.18 ms  aborted=8544 {'pg_40001_concurrent_update': 8544}  lock_waits=15  failed=0
+  ▶ pg-si N=100 workers=4 rep=3/3
+    TPS=39057.2  p95 Q=0.165 ms  p95 U=0.183 ms  aborted=8568 {'pg_40001_concurrent_update': 8568}  lock_waits=35  failed=0
+  ▶ pg-si N=100 workers=16 rep=1/3
+    TPS=56381.5  p95 Q=0.484 ms  p95 U=0.588 ms  aborted=60118 {'pg_40001_concurrent_update': 60118}  lock_waits=483  failed=0
+  ▶ pg-si N=100 workers=16 rep=2/3
+    TPS=62129.4  p95 Q=0.428 ms  p95 U=0.55 ms  aborted=61771 {'pg_40001_concurrent_update': 61771}  lock_waits=474  failed=0
+  ▶ pg-si N=100 workers=16 rep=3/3
+    TPS=58369.2  p95 Q=0.452 ms  p95 U=0.588 ms  aborted=67716 {'pg_40001_concurrent_update': 67716}  lock_waits=572  failed=0
+  ▶ pg-si N=1000 workers=1 rep=1/3
+    TPS=10945.5  p95 Q=0.157 ms  p95 U=0.092 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=1000 workers=1 rep=2/3
+    TPS=13374.7  p95 Q=0.108 ms  p95 U=0.063 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=1000 workers=1 rep=3/3
+    TPS=14161.7  p95 Q=0.105 ms  p95 U=0.065 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=1000 workers=4 rep=1/3
+    TPS=28766.6  p95 Q=0.27 ms  p95 U=0.189 ms  aborted=432 {'pg_40001_concurrent_update': 432}  lock_waits=1  failed=0
+  ▶ pg-si N=1000 workers=4 rep=2/3
+    TPS=31336.9  p95 Q=0.25 ms  p95 U=0.175 ms  aborted=474 {'pg_40001_concurrent_update': 474}  lock_waits=1  failed=0
+  ▶ pg-si N=1000 workers=4 rep=3/3
+    TPS=30567.0  p95 Q=0.258 ms  p95 U=0.178 ms  aborted=474 {'pg_40001_concurrent_update': 474}  lock_waits=1  failed=0
+  ▶ pg-si N=1000 workers=16 rep=1/3
+    TPS=53190.1  p95 Q=0.455 ms  p95 U=0.333 ms  aborted=3951 {'pg_40001_concurrent_update': 3951}  lock_waits=32  failed=0
+  ▶ pg-si N=1000 workers=16 rep=2/3
+    TPS=51910.7  p95 Q=0.472 ms  p95 U=0.344 ms  aborted=3920 {'pg_40001_concurrent_update': 3920}  lock_waits=39  failed=0
+  ▶ pg-si N=1000 workers=16 rep=3/3
+    TPS=51480.6  p95 Q=0.501 ms  p95 U=0.375 ms  aborted=4024 {'pg_40001_concurrent_update': 4024}  lock_waits=34  failed=0
+  ▶ pg-si N=10000 workers=1 rep=1/3
+    TPS=3207.0  p95 Q=0.697 ms  p95 U=0.084 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=10000 workers=1 rep=2/3
+    TPS=3512.9  p95 Q=0.601 ms  p95 U=0.084 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=10000 workers=1 rep=3/3
+    TPS=3515.6  p95 Q=0.696 ms  p95 U=0.088 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=10000 workers=4 rep=1/3
+    TPS=7758.1  p95 Q=1.298 ms  p95 U=0.228 ms  aborted=6 {'pg_40001_concurrent_update': 6}  lock_waits=0  failed=0
+  ▶ pg-si N=10000 workers=4 rep=2/3
+    TPS=8052.9  p95 Q=1.24 ms  p95 U=0.202 ms  aborted=6 {'pg_40001_concurrent_update': 6}  lock_waits=0  failed=0
+  ▶ pg-si N=10000 workers=4 rep=3/3
+    TPS=8328.2  p95 Q=1.164 ms  p95 U=0.207 ms  aborted=5 {'pg_40001_concurrent_update': 5}  lock_waits=1  failed=0
+  ▶ pg-si N=10000 workers=16 rep=1/3
+    TPS=17641.1  p95 Q=1.732 ms  p95 U=0.35 ms  aborted=45 {'pg_40001_concurrent_update': 45}  lock_waits=0  failed=0
+  ▶ pg-si N=10000 workers=16 rep=2/3
+    TPS=18607.3  p95 Q=1.667 ms  p95 U=0.309 ms  aborted=43 {'pg_40001_concurrent_update': 43}  lock_waits=0  failed=0
+  ▶ pg-si N=10000 workers=16 rep=3/3
+    TPS=17890.6  p95 Q=1.7 ms  p95 U=0.305 ms  aborted=48 {'pg_40001_concurrent_update': 48}  lock_waits=1  failed=0
+  ▶ pg-ssi N=10 workers=1 rep=1/3
+    TPS=18785.3  p95 Q=0.058 ms  p95 U=0.063 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10 workers=1 rep=2/3
+    TPS=19741.7  p95 Q=0.054 ms  p95 U=0.059 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10 workers=1 rep=3/3
+    TPS=19488.3  p95 Q=0.054 ms  p95 U=0.059 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10 workers=4 rep=1/3
+    TPS=23596.7  p95 Q=0.149 ms  p95 U=0.797 ms  aborted=662600 {'pg_40001_rw_dependencies': 595402, 'pg_40001_concurrent_update': 67198}  lock_waits=199  failed=2738
+  ▶ pg-ssi N=10 workers=4 rep=2/3
+    TPS=23233.0  p95 Q=0.149 ms  p95 U=0.793 ms  aborted=683207 {'pg_40001_rw_dependencies': 613999, 'pg_40001_concurrent_update': 69208}  lock_waits=215  failed=3021
+  ▶ pg-ssi N=10 workers=4 rep=3/3
+    TPS=23537.9  p95 Q=0.151 ms  p95 U=0.793 ms  aborted=668823 {'pg_40001_rw_dependencies': 600610, 'pg_40001_concurrent_update': 68213}  lock_waits=205  failed=2616
+  ▶ pg-ssi N=10 workers=16 rep=1/3
+    TPS=9743.8  p95 Q=0.645 ms  p95 U=5.56 ms  aborted=1269823 {'pg_40001_rw_dependencies': 1129605, 'pg_40001_concurrent_update': 140218}  lock_waits=3634  failed=36612
+  ▶ pg-ssi N=10 workers=16 rep=2/3
+    TPS=32978.2  p95 Q=0.594 ms  p95 U=1.547 ms  aborted=394277 {'pg_40001_rw_dependencies': 12837, 'pg_40001_concurrent_update': 381440}  lock_waits=2669  failed=411
+  ▶ pg-ssi N=10 workers=16 rep=3/3
+    TPS=9810.0  p95 Q=0.645 ms  p95 U=5.561 ms  aborted=1266364 {'pg_40001_rw_dependencies': 1125726, 'pg_40001_concurrent_update': 140638}  lock_waits=3537  failed=35601
+  ▶ pg-ssi N=100 workers=1 rep=1/3
+    TPS=18826.2  p95 Q=0.057 ms  p95 U=0.062 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=100 workers=1 rep=2/3
+    TPS=18450.2  p95 Q=0.059 ms  p95 U=0.064 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=100 workers=1 rep=3/3
+    TPS=18730.2  p95 Q=0.057 ms  p95 U=0.061 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=100 workers=4 rep=1/3
+    TPS=24995.6  p95 Q=0.183 ms  p95 U=0.673 ms  aborted=469506 {'pg_40001_rw_dependencies': 462696, 'pg_40001_concurrent_update': 6810}  lock_waits=21  failed=3620
+  ▶ pg-ssi N=100 workers=4 rep=2/3
+    TPS=30288.7  p95 Q=0.18 ms  p95 U=0.433 ms  aborted=295565 {'pg_40001_rw_dependencies': 288636, 'pg_40001_concurrent_update': 6929}  lock_waits=23  failed=2251
+  ▶ pg-ssi N=100 workers=4 rep=3/3
+    TPS=19465.7  p95 Q=0.173 ms  p95 U=0.954 ms  aborted=653338 {'pg_40001_rw_dependencies': 646668, 'pg_40001_concurrent_update': 6670}  lock_waits=22  failed=4946
+  ▶ pg-ssi N=100 workers=16 rep=1/3
+    TPS=37440.3  p95 Q=0.713 ms  p95 U=0.75 ms  aborted=35105 {'pg_40001_concurrent_update': 35105}  lock_waits=255  failed=0
+  ▶ pg-ssi N=100 workers=16 rep=2/3
+    TPS=19199.9  p95 Q=0.752 ms  p95 U=4.009 ms  aborted=765037 {'pg_40001_rw_dependencies': 743669, 'pg_40001_concurrent_update': 21368}  lock_waits=306  failed=26173
+  ▶ pg-ssi N=100 workers=16 rep=3/3
+    TPS=26301.9  p95 Q=0.739 ms  p95 U=2.284 ms  aborted=441482 {'pg_40001_rw_dependencies': 415915, 'pg_40001_concurrent_update': 25567}  lock_waits=302  failed=13986
+  ▶ pg-ssi N=1000 workers=1 rep=1/3
+    TPS=11058.8  p95 Q=0.154 ms  p95 U=0.08 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=1000 workers=1 rep=2/3
+    TPS=12271.4  p95 Q=0.122 ms  p95 U=0.068 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=1000 workers=1 rep=3/3
+    TPS=13129.1  p95 Q=0.114 ms  p95 U=0.065 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=1000 workers=4 rep=1/3
+    TPS=27967.1  p95 Q=0.284 ms  p95 U=0.184 ms  aborted=386 {'pg_40001_rw_dependencies': 11, 'pg_40001_concurrent_update': 375}  lock_waits=0  failed=0
+  ▶ pg-ssi N=1000 workers=4 rep=2/3
+    TPS=25543.1  p95 Q=0.311 ms  p95 U=0.202 ms  aborted=367 {'pg_40001_concurrent_update': 366, 'pg_40001_rw_dependencies': 1}  lock_waits=0  failed=0
+  ▶ pg-ssi N=1000 workers=4 rep=3/3
+    TPS=28596.0  p95 Q=0.278 ms  p95 U=0.177 ms  aborted=413 {'pg_40001_rw_dependencies': 6, 'pg_40001_concurrent_update': 407}  lock_waits=2  failed=0
+  ▶ pg-ssi N=1000 workers=16 rep=1/3
+    TPS=32399.9  p95 Q=0.914 ms  p95 U=0.691 ms  aborted=2649 {'pg_40001_concurrent_update': 2579, 'pg_40001_rw_dependencies': 70}  lock_waits=18  failed=0
+  ▶ pg-ssi N=1000 workers=16 rep=2/3
+    TPS=32775.3  p95 Q=0.902 ms  p95 U=0.688 ms  aborted=2670 {'pg_40001_concurrent_update': 2643, 'pg_40001_rw_dependencies': 27}  lock_waits=21  failed=0
+  ▶ pg-ssi N=1000 workers=16 rep=3/3
+    TPS=32491.2  p95 Q=0.914 ms  p95 U=0.695 ms  aborted=2557 {'pg_40001_concurrent_update': 2557}  lock_waits=19  failed=0
+  ▶ pg-ssi N=10000 workers=1 rep=1/3
+    TPS=2990.3  p95 Q=0.81 ms  p95 U=0.103 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10000 workers=1 rep=2/3
+    TPS=2993.7  p95 Q=0.805 ms  p95 U=0.087 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10000 workers=1 rep=3/3
+    TPS=2873.5  p95 Q=0.771 ms  p95 U=0.092 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10000 workers=4 rep=1/3
+    TPS=6982.5  p95 Q=1.415 ms  p95 U=0.23 ms  aborted=3 {'pg_40001_rw_dependencies': 3}  lock_waits=0  failed=0
+  ▶ pg-ssi N=10000 workers=4 rep=2/3
+    TPS=8283.2  p95 Q=1.366 ms  p95 U=0.207 ms  aborted=10 {'pg_40001_rw_dependencies': 8, 'pg_40001_concurrent_update': 2}  lock_waits=0  failed=0
+  ▶ pg-ssi N=10000 workers=4 rep=3/3
+    TPS=7727.3  p95 Q=1.424 ms  p95 U=0.211 ms  aborted=13 {'pg_40001_rw_dependencies': 10, 'pg_40001_concurrent_update': 3}  lock_waits=0  failed=0
+  ▶ pg-ssi N=10000 workers=16 rep=1/3
+    TPS=13680.8  p95 Q=2.771 ms  p95 U=1.394 ms  aborted=60 {'pg_40001_concurrent_update': 57, 'pg_40001_rw_dependencies': 3}  lock_waits=2  failed=0
+  ▶ pg-ssi N=10000 workers=16 rep=2/3
+    TPS=13432.1  p95 Q=2.845 ms  p95 U=1.393 ms  aborted=52 {'pg_40001_concurrent_update': 52}  lock_waits=1  failed=0
+  ▶ pg-ssi N=10000 workers=16 rep=3/3
+    TPS=14750.5  p95 Q=2.565 ms  p95 U=1.312 ms  aborted=88 {'pg_40001_rw_dependencies': 18, 'pg_40001_concurrent_update': 70}  lock_waits=1  failed=0
+  ▶ my-ser-ac0 N=10 workers=1 rep=1/3
+    TPS=14474.4  p95 Q=0.099 ms  p95 U=0.107 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10 workers=1 rep=2/3
+    TPS=14435.8  p95 Q=0.098 ms  p95 U=0.106 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10 workers=1 rep=3/3
+    TPS=14516.8  p95 Q=0.098 ms  p95 U=0.106 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10 workers=4 rep=1/3
+    TPS=16824.6  p95 Q=0.408 ms  p95 U=0.367 ms  aborted=0   lock_waits=692359  failed=0
+  ▶ my-ser-ac0 N=10 workers=4 rep=2/3
+    TPS=16610.0  p95 Q=0.417 ms  p95 U=0.372 ms  aborted=0   lock_waits=680518  failed=0
+  ▶ my-ser-ac0 N=10 workers=4 rep=3/3
+    TPS=16482.0  p95 Q=0.42 ms  p95 U=0.376 ms  aborted=0   lock_waits=675090  failed=0
+  ▶ my-ser-ac0 N=10 workers=16 rep=1/3
+    TPS=12392.9  p95 Q=3.269 ms  p95 U=2.429 ms  aborted=0   lock_waits=1152823  failed=0
+  ▶ my-ser-ac0 N=10 workers=16 rep=2/3
+    TPS=14803.7  p95 Q=2.391 ms  p95 U=1.858 ms  aborted=0   lock_waits=1380248  failed=0
+  ▶ my-ser-ac0 N=10 workers=16 rep=3/3
+    TPS=17652.1  p95 Q=1.993 ms  p95 U=1.552 ms  aborted=0   lock_waits=1644440  failed=0
+  ▶ my-ser-ac0 N=100 workers=1 rep=1/3
+    TPS=10243.8  p95 Q=0.215 ms  p95 U=0.167 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=100 workers=1 rep=2/3
+    TPS=10166.2  p95 Q=0.229 ms  p95 U=0.179 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=100 workers=1 rep=3/3
+    TPS=9487.4  p95 Q=0.236 ms  p95 U=0.186 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=100 workers=4 rep=1/3
+    TPS=12175.8  p95 Q=0.612 ms  p95 U=0.437 ms  aborted=0   lock_waits=472942  failed=0
+  ▶ my-ser-ac0 N=100 workers=4 rep=2/3
+    TPS=12393.0  p95 Q=0.601 ms  p95 U=0.431 ms  aborted=0   lock_waits=483852  failed=0
+  ▶ my-ser-ac0 N=100 workers=4 rep=3/3
+    TPS=12710.6  p95 Q=0.589 ms  p95 U=0.419 ms  aborted=0   lock_waits=499836  failed=0
+  ▶ my-ser-ac0 N=100 workers=16 rep=1/3
+    TPS=8432.7  p95 Q=5.611 ms  p95 U=2.842 ms  aborted=0   lock_waits=623564  failed=0
+  ▶ my-ser-ac0 N=100 workers=16 rep=2/3
+    TPS=9257.1  p95 Q=4.227 ms  p95 U=2.385 ms  aborted=0   lock_waits=681365  failed=0
+  ▶ my-ser-ac0 N=100 workers=16 rep=3/3
+    TPS=11083.3  p95 Q=3.514 ms  p95 U=2.003 ms  aborted=0   lock_waits=814241  failed=0
+  ▶ my-ser-ac0 N=1000 workers=1 rep=1/3
+    TPS=3460.2  p95 Q=0.733 ms  p95 U=0.206 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=1000 workers=1 rep=2/3
+    TPS=3618.2  p95 Q=0.71 ms  p95 U=0.197 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=1000 workers=1 rep=3/3
+    TPS=3535.6  p95 Q=0.713 ms  p95 U=0.2 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=1000 workers=4 rep=1/3
+    TPS=3840.0  p95 Q=2.428 ms  p95 U=1.133 ms  aborted=0   lock_waits=103706  failed=0
+  ▶ my-ser-ac0 N=1000 workers=4 rep=2/3
+    TPS=4039.4  p95 Q=2.249 ms  p95 U=1.086 ms  aborted=0   lock_waits=105553  failed=0
+  ▶ my-ser-ac0 N=1000 workers=4 rep=3/3
+    TPS=3940.0  p95 Q=2.342 ms  p95 U=1.125 ms  aborted=0   lock_waits=105968  failed=0
+  ▶ my-ser-ac0 N=1000 workers=16 rep=1/3
+    TPS=3321.1  p95 Q=13.346 ms  p95 U=5.739 ms  aborted=0   lock_waits=181027  failed=0
+  ▶ my-ser-ac0 N=1000 workers=16 rep=2/3
+    TPS=3433.8  p95 Q=12.776 ms  p95 U=5.534 ms  aborted=0   lock_waits=184845  failed=0
+  ▶ my-ser-ac0 N=1000 workers=16 rep=3/3
+    TPS=3932.0  p95 Q=10.944 ms  p95 U=4.9 ms  aborted=0   lock_waits=211544  failed=0
+  ▶ my-ser-ac0 N=10000 workers=1 rep=1/3
+    TPS=570.7  p95 Q=3.741 ms  p95 U=0.517 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10000 workers=1 rep=2/3
+    TPS=390.2  p95 Q=8.723 ms  p95 U=0.947 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10000 workers=1 rep=3/3
+    TPS=493.5  p95 Q=4.775 ms  p95 U=0.607 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10000 workers=4 rep=1/3
+    TPS=963.8  p95 Q=10.647 ms  p95 U=4.782 ms  aborted=0   lock_waits=20494  failed=0
+  ▶ my-ser-ac0 N=10000 workers=4 rep=2/3
+    TPS=1020.0  p95 Q=9.908 ms  p95 U=4.525 ms  aborted=0   lock_waits=21967  failed=0
+  ▶ my-ser-ac0 N=10000 workers=4 rep=3/3
+    TPS=996.0  p95 Q=10.16 ms  p95 U=4.657 ms  aborted=0   lock_waits=21278  failed=0
+  ▶ my-ser-ac0 N=10000 workers=16 rep=1/3
+    TPS=1070.4  p95 Q=43.353 ms  p95 U=18.381 ms  aborted=0   lock_waits=52857  failed=0
+  ▶ my-ser-ac0 N=10000 workers=16 rep=2/3
+    TPS=1061.8  p95 Q=43.545 ms  p95 U=18.438 ms  aborted=0   lock_waits=52238  failed=0
+  ▶ my-ser-ac0 N=10000 workers=16 rep=3/3
+    TPS=1060.7  p95 Q=43.678 ms  p95 U=18.566 ms  aborted=0   lock_waits=52263  failed=0
+  ▶ my-ser-ac1 N=10 workers=1 rep=1/3
+    TPS=17951.0  p95 Q=0.096 ms  p95 U=0.1 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10 workers=1 rep=2/3
+    TPS=17421.5  p95 Q=0.095 ms  p95 U=0.099 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10 workers=1 rep=3/3
+    TPS=17832.6  p95 Q=0.096 ms  p95 U=0.101 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10 workers=4 rep=1/3
+    TPS=32567.2  p95 Q=0.184 ms  p95 U=0.185 ms  aborted=0   lock_waits=24099  failed=0
+  ▶ my-ser-ac1 N=10 workers=4 rep=2/3
+    TPS=34398.4  p95 Q=0.181 ms  p95 U=0.183 ms  aborted=0   lock_waits=25117  failed=0
+  ▶ my-ser-ac1 N=10 workers=4 rep=3/3
+    TPS=33682.0  p95 Q=0.182 ms  p95 U=0.184 ms  aborted=0   lock_waits=24774  failed=0
+  ▶ my-ser-ac1 N=10 workers=16 rep=1/3
+    TPS=53395.2  p95 Q=0.562 ms  p95 U=0.718 ms  aborted=0   lock_waits=208826  failed=0
+  ▶ my-ser-ac1 N=10 workers=16 rep=2/3
+    TPS=53848.9  p95 Q=0.555 ms  p95 U=0.715 ms  aborted=0   lock_waits=210564  failed=0
+  ▶ my-ser-ac1 N=10 workers=16 rep=3/3
+    TPS=53327.4  p95 Q=0.562 ms  p95 U=0.721 ms  aborted=0   lock_waits=208704  failed=0
+  ▶ my-ser-ac1 N=100 workers=1 rep=1/3
+    TPS=17976.1  p95 Q=0.082 ms  p95 U=0.082 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=100 workers=1 rep=2/3
+    TPS=18333.8  p95 Q=0.08 ms  p95 U=0.079 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=100 workers=1 rep=3/3
+    TPS=18385.4  p95 Q=0.078 ms  p95 U=0.076 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=100 workers=4 rep=1/3
+    TPS=29249.8  p95 Q=0.209 ms  p95 U=0.191 ms  aborted=0   lock_waits=2177  failed=0
+  ▶ my-ser-ac1 N=100 workers=4 rep=2/3
+    TPS=31233.2  p95 Q=0.201 ms  p95 U=0.184 ms  aborted=0   lock_waits=2225  failed=0
+  ▶ my-ser-ac1 N=100 workers=4 rep=3/3
+    TPS=30335.4  p95 Q=0.202 ms  p95 U=0.185 ms  aborted=0   lock_waits=2240  failed=0
+  ▶ my-ser-ac1 N=100 workers=16 rep=1/3
+    TPS=50866.7  p95 Q=0.618 ms  p95 U=0.668 ms  aborted=0   lock_waits=18947  failed=0
+  ▶ my-ser-ac1 N=100 workers=16 rep=2/3
+    TPS=52258.7  p95 Q=0.605 ms  p95 U=0.649 ms  aborted=0   lock_waits=19363  failed=0
+  ▶ my-ser-ac1 N=100 workers=16 rep=3/3
+    TPS=52057.2  p95 Q=0.607 ms  p95 U=0.652 ms  aborted=0   lock_waits=19714  failed=0
+  ▶ my-ser-ac1 N=1000 workers=1 rep=1/3
+    TPS=6967.1  p95 Q=0.37 ms  p95 U=0.154 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=1000 workers=1 rep=2/3
+    TPS=7815.7  p95 Q=0.339 ms  p95 U=0.14 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=1000 workers=1 rep=3/3
+    TPS=7301.5  p95 Q=0.35 ms  p95 U=0.146 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=1000 workers=4 rep=1/3
+    TPS=17444.0  p95 Q=0.416 ms  p95 U=0.199 ms  aborted=0   lock_waits=70  failed=0
+  ▶ my-ser-ac1 N=1000 workers=4 rep=2/3
+    TPS=18054.9  p95 Q=0.403 ms  p95 U=0.193 ms  aborted=0   lock_waits=79  failed=0
+  ▶ my-ser-ac1 N=1000 workers=4 rep=3/3
+    TPS=17865.4  p95 Q=0.395 ms  p95 U=0.19 ms  aborted=0   lock_waits=85  failed=0
+  ▶ my-ser-ac1 N=1000 workers=16 rep=1/3
+    TPS=31647.8  p95 Q=1.184 ms  p95 U=0.846 ms  aborted=0   lock_waits=973  failed=0
+  ▶ my-ser-ac1 N=1000 workers=16 rep=2/3
+    TPS=31827.7  p95 Q=1.177 ms  p95 U=0.841 ms  aborted=0   lock_waits=989  failed=0
+  ▶ my-ser-ac1 N=1000 workers=16 rep=3/3
+    TPS=32003.1  p95 Q=1.161 ms  p95 U=0.836 ms  aborted=0   lock_waits=1001  failed=0
+  ▶ my-ser-ac1 N=10000 workers=1 rep=1/3
+    TPS=1228.0  p95 Q=1.925 ms  p95 U=0.345 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10000 workers=1 rep=2/3
+    TPS=1373.6  p95 Q=1.649 ms  p95 U=0.279 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10000 workers=1 rep=3/3
+    TPS=1402.8  p95 Q=1.544 ms  p95 U=0.249 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10000 workers=4 rep=1/3
+    TPS=2209.5  p95 Q=4.642 ms  p95 U=0.489 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10000 workers=4 rep=2/3
+    TPS=3077.9  p95 Q=2.92 ms  p95 U=0.326 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10000 workers=4 rep=3/3
+    TPS=3471.0  p95 Q=2.555 ms  p95 U=0.285 ms  aborted=0   lock_waits=1  failed=0
+  ▶ my-ser-ac1 N=10000 workers=16 rep=1/3
+    TPS=8014.0  p95 Q=6.328 ms  p95 U=2.263 ms  aborted=0   lock_waits=5  failed=0
+  ▶ my-ser-ac1 N=10000 workers=16 rep=2/3
+    TPS=8125.2  p95 Q=6.255 ms  p95 U=2.207 ms  aborted=0   lock_waits=7  failed=0
+  ▶ my-ser-ac1 N=10000 workers=16 rep=3/3
+    TPS=8090.6  p95 Q=6.308 ms  p95 U=2.192 ms  aborted=0   lock_waits=5  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 10 | 1 | 3 | 20566.12 | 0.054 | 0.059 | 0.057 | 0 | 0 | 0 | 0 | 0.0
+pg-si | 10 | 4 | 3 | 42319.78 | 0.147 | 0.206 | 0.168 | 91219 | 83776 | 0 | 175 | 1770.0
+pg-si | 10 | 16 | 3 | 40055.08 | 0.493 | 1.312 | 1.009 | 465674 | 317582 | 7 | 3455 | 36040.0
+pg-si | 100 | 1 | 3 | 18985.42 | 0.056 | 0.06 | 0.059 | 0 | 0 | 0 | 0 | 0.0
+pg-si | 100 | 4 | 3 | 39057.22 | 0.165 | 0.183 | 0.177 | 8544 | 8463 | 0 | 22 | 220.0
+pg-si | 100 | 16 | 3 | 58369.18 | 0.452 | 0.588 | 0.524 | 61771 | 59314 | 0 | 483 | 4850.0
+pg-si | 1000 | 1 | 3 | 13374.73 | 0.108 | 0.065 | 0.104 | 0 | 0 | 0 | 0 | 0.0
+pg-si | 1000 | 4 | 3 | 30566.97 | 0.258 | 0.178 | 0.248 | 474 | 473 | 0 | 1 | 10.0
+pg-si | 1000 | 16 | 3 | 51910.7 | 0.472 | 0.344 | 0.444 | 3951 | 3939 | 0 | 34 | 340.0
+pg-si | 10000 | 1 | 3 | 3512.92 | 0.696 | 0.084 | 0.641 | 0 | 0 | 0 | 0 | 0.0
+pg-si | 10000 | 4 | 3 | 8052.95 | 1.24 | 0.207 | 1.199 | 6 | 6 | 0 | 0 | 0.0
+pg-si | 10000 | 16 | 3 | 17890.58 | 1.7 | 0.309 | 1.631 | 45 | 45 | 0 | 0 | 0.0
+pg-ssi | 10 | 1 | 3 | 19488.33 | 0.054 | 0.059 | 0.058 | 0 | 0 | 0 | 0 | 0.0
+pg-ssi | 10 | 4 | 3 | 23537.87 | 0.149 | 0.793 | 0.539 | 668823 | 312115 | 2738 | 205 | 2050.0
+pg-ssi | 10 | 16 | 3 | 9809.97 | 0.645 | 5.56 | 4.682 | 1266364 | 221334 | 35601 | 3537 | 36670.0
+pg-ssi | 100 | 1 | 3 | 18730.15 | 0.057 | 0.062 | 0.06 | 0 | 0 | 0 | 0 | 0.0
+pg-ssi | 100 | 4 | 3 | 24995.58 | 0.18 | 0.673 | 0.423 | 469506 | 195366 | 3620 | 22 | 220.0
+pg-ssi | 100 | 16 | 3 | 26301.92 | 0.739 | 2.284 | 1.111 | 441482 | 85074 | 13986 | 302 | 3040.0
+pg-ssi | 1000 | 1 | 3 | 12271.38 | 0.122 | 0.068 | 0.116 | 0 | 0 | 0 | 0 | 0.0
+pg-ssi | 1000 | 4 | 3 | 27967.08 | 0.284 | 0.184 | 0.273 | 386 | 386 | 0 | 0 | 0.0
+pg-ssi | 1000 | 16 | 3 | 32491.15 | 0.914 | 0.691 | 0.839 | 2649 | 2635 | 0 | 19 | 190.0
+pg-ssi | 10000 | 1 | 3 | 2990.28 | 0.805 | 0.092 | 0.731 | 0 | 0 | 0 | 0 | 0.0
+pg-ssi | 10000 | 4 | 3 | 7727.27 | 1.415 | 0.211 | 1.361 | 10 | 10 | 0 | 0 | 0.0
+pg-ssi | 10000 | 16 | 3 | 13680.82 | 2.771 | 1.393 | 2.436 | 60 | 60 | 0 | 1 | 10.0
+my-ser-ac0 | 10 | 1 | 3 | 14474.4 | 0.098 | 0.106 | 0.102 | 0 | 0 | 0 | 0 | 0
+my-ser-ac0 | 10 | 4 | 3 | 16609.95 | 0.417 | 0.372 | 0.396 | 0 | 0 | 0 | 680518 | 51692
+my-ser-ac0 | 10 | 16 | 3 | 14803.72 | 2.391 | 1.858 | 2.214 | 0 | 0 | 0 | 1380248 | 524020
+my-ser-ac0 | 100 | 1 | 3 | 10166.22 | 0.229 | 0.179 | 0.214 | 0 | 0 | 0 | 0 | 0
+my-ser-ac0 | 100 | 4 | 3 | 12392.95 | 0.601 | 0.431 | 0.55 | 0 | 0 | 0 | 483852 | 48995
+my-ser-ac0 | 100 | 16 | 3 | 9257.1 | 4.227 | 2.385 | 3.795 | 0 | 0 | 0 | 681365 | 465738
+my-ser-ac0 | 1000 | 1 | 3 | 3535.57 | 0.713 | 0.2 | 0.674 | 0 | 0 | 0 | 0 | 0
+my-ser-ac0 | 1000 | 4 | 3 | 3939.98 | 2.342 | 1.125 | 2.124 | 0 | 0 | 0 | 105553 | 41922
+my-ser-ac0 | 1000 | 16 | 3 | 3433.8 | 12.776 | 5.534 | 11.569 | 0 | 0 | 0 | 184845 | 372888
+my-ser-ac0 | 10000 | 1 | 3 | 493.47 | 4.775 | 0.607 | 4.435 | 0 | 0 | 0 | 0 | 0
+my-ser-ac0 | 10000 | 4 | 3 | 995.97 | 10.16 | 4.657 | 9.127 | 0 | 0 | 0 | 21278 | 44702
+my-ser-ac0 | 10000 | 16 | 3 | 1061.78 | 43.545 | 18.438 | 38.578 | 0 | 0 | 0 | 52263 | 389728
+my-ser-ac1 | 10 | 1 | 3 | 17832.63 | 0.096 | 0.1 | 0.098 | 0 | 0 | 0 | 0 | 0
+my-ser-ac1 | 10 | 4 | 3 | 33682.0 | 0.182 | 0.184 | 0.183 | 0 | 0 | 0 | 24774 | 477
+my-ser-ac1 | 10 | 16 | 3 | 53395.17 | 0.562 | 0.718 | 0.639 | 0 | 0 | 0 | 208826 | 29575
+my-ser-ac1 | 100 | 1 | 3 | 18333.75 | 0.08 | 0.079 | 0.08 | 0 | 0 | 0 | 0 | 0
+my-ser-ac1 | 100 | 4 | 3 | 30335.37 | 0.202 | 0.185 | 0.195 | 0 | 0 | 0 | 2225 | 43
+my-ser-ac1 | 100 | 16 | 3 | 52057.25 | 0.607 | 0.652 | 0.628 | 0 | 0 | 0 | 19363 | 2943
+my-ser-ac1 | 1000 | 1 | 3 | 7301.53 | 0.35 | 0.146 | 0.332 | 0 | 0 | 0 | 0 | 0
+my-ser-ac1 | 1000 | 4 | 3 | 17865.37 | 0.403 | 0.193 | 0.387 | 0 | 0 | 0 | 79 | 2
+my-ser-ac1 | 1000 | 16 | 3 | 31827.68 | 1.177 | 0.841 | 1.056 | 0 | 0 | 0 | 989 | 165
+my-ser-ac1 | 10000 | 1 | 3 | 1373.6 | 1.649 | 0.279 | 1.52 | 0 | 0 | 0 | 0 | 0
+my-ser-ac1 | 10000 | 4 | 3 | 3077.87 | 2.92 | 0.326 | 2.828 | 0 | 0 | 0 | 0 | 0
+my-ser-ac1 | 10000 | 16 | 3 | 8090.63 | 6.308 | 2.207 | 5.268 | 0 | 0 | 0 | 5 | 1
+
+Chi tiết từng lượt: results/20261127-011533-tmpfs/runs.jsonl

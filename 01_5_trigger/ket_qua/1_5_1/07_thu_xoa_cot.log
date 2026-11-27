@@ -1,0 +1,4 @@
+PG  DROP COLUMN status: LỖI: cannot drop column status of table kt_don because other objects depend on it
+PG  UPDATE order_date sau đó: OK
+MY  DROP COLUMN status: OK
+MY  UPDATE order_date sau đó: LỖI: (1054, "Unknown column 'status' in 'NEW'")

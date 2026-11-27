@@ -1,0 +1,5 @@
+PG pg_when: câu lệnh báo 1000000 dòng, hàm trigger được gọi 45002 lần, ghi 45002 dòng lịch sử
+PG pg_kiem_tra: câu lệnh báo 1000000 dòng, hàm trigger được gọi 1000000 lần, ghi 45002 dòng lịch sử
+PG còn trigger trên don_hang: 0
+MySQL: câu lệnh báo 45002 dòng thực sự đổi, thân trigger chạy 1000000 lần
+MySQL còn trigger trong trglab: 0

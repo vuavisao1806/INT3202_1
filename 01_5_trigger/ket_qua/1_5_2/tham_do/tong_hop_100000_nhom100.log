@@ -1,0 +1,48 @@
+### PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | 100000 dòng, 100 nhóm, N = 5
+  [nóng] khong: 77 ms, tổng 0
+  [nóng] muc_dong: 51814 ms, tổng 100000
+  [nóng] muc_cau_lenh: 86 ms, tổng 100000
+  vòng 1 khong: 85 ms, tổng 0
+  vòng 1 muc_dong: 49173 ms, tổng 100000
+  vòng 1 muc_cau_lenh: 83 ms, tổng 100000
+  vòng 2 muc_dong: 54614 ms, tổng 100000
+  vòng 2 muc_cau_lenh: 115 ms, tổng 100000
+  vòng 2 khong: 66 ms, tổng 0
+  vòng 3 muc_cau_lenh: 103 ms, tổng 100000
+  vòng 3 khong: 56 ms, tổng 0
+  vòng 3 muc_dong: 53290 ms, tổng 100000
+  vòng 4 khong: 69 ms, tổng 0
+  vòng 4 muc_dong: 50919 ms, tổng 100000
+  vòng 4 muc_cau_lenh: 92 ms, tổng 100000
+  vòng 5 muc_dong: 49481 ms, tổng 100000
+  vòng 5 muc_cau_lenh: 84 ms, tổng 100000
+  vòng 5 khong: 57 ms, tổng 0
+khong         trung vị      66.2 ms  tăng      0.0%  tổng 0
+muc_dong      trung vị   50919.5 ms  tăng  76817.7%  tổng 100000
+muc_cau_lenh  trung vị      91.9 ms  tăng     38.8%  tổng 100000
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\Downloads\hqtcsdl_ban_giao\hqtcsdl\thuc_nghiem\trigger_152\tham_do\gia_lap_tong_hop.py", line 93, in <module>
+    json.dump({"N": N, "so_dong": SO_DONG, "so_nhom": SO_NHOM, "phien_ban": phien_ban, "ket_qua": kq},
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              open(FILE_OUT, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python314\Lib\json\encoder.py", line 444, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python314\Lib\json\encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python314\Lib\json\encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python314\Lib\json\encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python314\Lib\json\encoder.py", line 451, in _iterencode
+    newobj = _default(o)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python314\Lib\json\encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type Decimal is not JSON serializable
+when serializing dict item 'tong'
+when serializing dict item 'khong'
+when serializing dict item 'ket_qua'

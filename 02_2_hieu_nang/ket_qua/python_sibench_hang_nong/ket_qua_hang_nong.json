@@ -1,0 +1,1812 @@
+[
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 955.5,
+  "theo_loai": {
+   "mua": {
+    "tps": 955.5,
+    "p50": 7.61,
+    "p95": 13.89,
+    "p99": 20.21,
+    "max": 67.5,
+    "thu_lai": 287,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 15.02,
+  "loi": {
+   "pg_ssi": 277,
+   "pg_cap_nhat_dong_thoi": 10
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 111,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 163,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 3
+  },
+  "commit_moi_khach": [
+   2372,
+   2383,
+   2384,
+   2388,
+   2388,
+   2394,
+   2397,
+   2404
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 381,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1497.2,
+  "theo_loai": {
+   "mua": {
+    "tps": 1497.2,
+    "p50": 4.97,
+    "p95": 7.47,
+    "p99": 13.95,
+    "max": 41.4,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3701,
+   3709,
+   3741,
+   3749,
+   3758,
+   3758,
+   3762,
+   3767
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 25,
+   "Innodb_row_lock_waits": 13,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 111.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 111.0,
+    "p50": 8.32,
+    "p95": 15.62,
+    "p99": 2589.58,
+    "max": 14718.5,
+    "thu_lai": 15546,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6999.55,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 15546
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   61,
+   121,
+   201,
+   206,
+   228,
+   404,
+   483,
+   517
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 2.206,
+  "so_mau": 374,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 179.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 179.0,
+    "p50": 31.9,
+    "p95": 123.81,
+    "p99": 209.86,
+    "max": 361.5,
+    "thu_lai": 21705,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6062.85,
+  "loi": {
+   "my_deadlock": 21705
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   391,
+   404,
+   433,
+   448,
+   462,
+   471,
+   482,
+   489
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 101785,
+   "Innodb_row_lock_waits": 50527,
+   "lock_deadlocks": 21705,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 933.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 933.0,
+    "p50": 7.98,
+    "p95": 12.74,
+    "p99": 18.84,
+    "max": 101.7,
+    "thu_lai": 309,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 16.56,
+  "loi": {
+   "pg_ssi": 299,
+   "pg_cap_nhat_dong_thoi": 10
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 186,
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 112,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 1
+  },
+  "commit_moi_khach": [
+   2322,
+   2325,
+   2329,
+   2330,
+   2332,
+   2339,
+   2341,
+   2343
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 380,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1412.3,
+  "theo_loai": {
+   "mua": {
+    "tps": 1412.3,
+    "p50": 4.97,
+    "p95": 8.18,
+    "p99": 20.56,
+    "max": 118.7,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3502,
+   3504,
+   3515,
+   3532,
+   3543,
+   3547,
+   3551,
+   3553
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 129,
+   "Innodb_row_lock_waits": 18,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 127.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 127.0,
+    "p50": 7.15,
+    "p95": 12.78,
+    "p99": 20.86,
+    "max": 22998.8,
+    "thu_lai": 17787,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 7000.0,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 17787
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   0,
+   0,
+   0,
+   0,
+   45,
+   456,
+   542,
+   1498
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 3.504,
+  "so_mau": 381,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 287.4,
+  "theo_loai": {
+   "mua": {
+    "tps": 287.4,
+    "p50": 26.81,
+    "p95": 36.04,
+    "p99": 41.41,
+    "max": 53.9,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   718,
+   718,
+   718,
+   719,
+   719,
+   719,
+   719,
+   719
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 135103,
+   "Innodb_row_lock_waits": 5748,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 582.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 582.0,
+    "p50": 11.43,
+    "p95": 29.23,
+    "p99": 49.73,
+    "max": 119.1,
+    "thu_lai": 199,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 17.09,
+  "loi": {
+   "pg_ssi": 194,
+   "pg_cap_nhat_dong_thoi": 5
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 2,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 101,
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 90,
+   "Reason code: Canceled on identification as a pivot, during write.": 1
+  },
+  "commit_moi_khach": [
+   1446,
+   1450,
+   1454,
+   1455,
+   1456,
+   1458,
+   1458,
+   1464
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.003,
+  "so_mau": 366,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1283.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 1283.0,
+    "p50": 5.77,
+    "p95": 9.22,
+    "p99": 15.75,
+    "max": 44.7,
+    "thu_lai": 2,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.08,
+  "loi": {
+   "my_deadlock": 2
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3136,
+   3195,
+   3201,
+   3210,
+   3220,
+   3226,
+   3235,
+   3237
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 23,
+   "Innodb_row_lock_waits": 15,
+   "lock_deadlocks": 2,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 103.7,
+  "theo_loai": {
+   "mua": {
+    "tps": 103.7,
+    "p50": 9.22,
+    "p95": 15.94,
+    "p99": 41.97,
+    "max": 22998.6,
+    "thu_lai": 14510,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6999.52,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 14510
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   0,
+   6,
+   102,
+   103,
+   135,
+   242,
+   666,
+   819
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 2.127,
+  "so_mau": 377,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 198.2,
+  "theo_loai": {
+   "mua": {
+    "tps": 198.2,
+    "p50": 30.28,
+    "p95": 107.35,
+    "p99": 178.13,
+    "max": 316.1,
+    "thu_lai": 24003,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6055.25,
+  "loi": {
+   "my_deadlock": 24003
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   451,
+   465,
+   475,
+   498,
+   509,
+   516,
+   517,
+   533
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 101988,
+   "Innodb_row_lock_waits": 55866,
+   "lock_deadlocks": 24003,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 859.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 859.0,
+    "p50": 8.23,
+    "p95": 15.44,
+    "p99": 24.41,
+    "max": 79.8,
+    "thu_lai": 212,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 12.34,
+  "loi": {
+   "pg_ssi": 204,
+   "pg_cap_nhat_dong_thoi": 8
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 124,
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 78,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 2
+  },
+  "commit_moi_khach": [
+   2139,
+   2140,
+   2142,
+   2145,
+   2145,
+   2151,
+   2158,
+   2159
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.003,
+  "so_mau": 378,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 998.6,
+  "theo_loai": {
+   "mua": {
+    "tps": 998.6,
+    "p50": 7.18,
+    "p95": 13.23,
+    "p99": 20.42,
+    "max": 128.6,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   2470,
+   2477,
+   2483,
+   2491,
+   2492,
+   2497,
+   2505,
+   2557
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 41,
+   "Innodb_row_lock_waits": 10,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 132.2,
+  "theo_loai": {
+   "mua": {
+    "tps": 132.2,
+    "p50": 7.06,
+    "p95": 11.88,
+    "p99": 15.96,
+    "max": 22998.5,
+    "thu_lai": 18492,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6996.59,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 18492
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   0,
+   0,
+   179,
+   277,
+   461,
+   497,
+   501,
+   728
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 3.163,
+  "so_mau": 381,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 249.7,
+  "theo_loai": {
+   "mua": {
+    "tps": 249.7,
+    "p50": 28.82,
+    "p95": 55.7,
+    "p99": 67.52,
+    "max": 91.1,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   624,
+   624,
+   624,
+   624,
+   624,
+   624,
+   624,
+   625
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 134860,
+   "Innodb_row_lock_waits": 4992,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1190.7,
+  "theo_loai": {
+   "mua": {
+    "tps": 1190.7,
+    "p50": 6.3,
+    "p95": 9.96,
+    "p99": 13.23,
+    "max": 36.3,
+    "thu_lai": 276,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 11.59,
+  "loi": {
+   "pg_ssi": 264,
+   "pg_cap_nhat_dong_thoi": 12
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 183,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 6,
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 75
+  },
+  "commit_moi_khach": [
+   2970,
+   2971,
+   2976,
+   2977,
+   2979,
+   2980,
+   2980,
+   2981
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 385,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1346.7,
+  "theo_loai": {
+   "mua": {
+    "tps": 1346.7,
+    "p50": 4.97,
+    "p95": 10.56,
+    "p99": 25.0,
+    "max": 115.6,
+    "thu_lai": 3,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.11,
+  "loi": {
+   "my_deadlock": 3
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3319,
+   3345,
+   3369,
+   3370,
+   3374,
+   3376,
+   3377,
+   3404
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 38,
+   "Innodb_row_lock_waits": 23,
+   "lock_deadlocks": 3,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 141.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 141.0,
+    "p50": 6.51,
+    "p95": 11.81,
+    "p99": 16.22,
+    "max": 22999.5,
+    "thu_lai": 19740,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 7000.0,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 19740
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   0,
+   29,
+   68,
+   166,
+   557,
+   625,
+   645,
+   730
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 1.95,
+  "so_mau": 383,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 235.4,
+  "theo_loai": {
+   "mua": {
+    "tps": 235.4,
+    "p50": 24.12,
+    "p95": 94.27,
+    "p99": 148.46,
+    "max": 242.4,
+    "thu_lai": 28666,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6087.49,
+  "loi": {
+   "my_deadlock": 28666
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   527,
+   575,
+   575,
+   577,
+   590,
+   593,
+   598,
+   674
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 105788,
+   "Innodb_row_lock_waits": 66380,
+   "lock_deadlocks": 28663,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1125.2,
+  "theo_loai": {
+   "mua": {
+    "tps": 1125.2,
+    "p50": 6.39,
+    "p95": 11.57,
+    "p99": 16.27,
+    "max": 36.0,
+    "thu_lai": 302,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 13.42,
+  "loi": {
+   "pg_ssi": 291,
+   "pg_cap_nhat_dong_thoi": 11
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 184,
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 105,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 2
+  },
+  "commit_moi_khach": [
+   2800,
+   2801,
+   2803,
+   2815,
+   2818,
+   2819,
+   2823,
+   2824
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.005,
+  "so_mau": 384,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1462.6,
+  "theo_loai": {
+   "mua": {
+    "tps": 1462.6,
+    "p50": 4.88,
+    "p95": 8.29,
+    "p99": 16.91,
+    "max": 64.5,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3627,
+   3634,
+   3652,
+   3654,
+   3658,
+   3672,
+   3673,
+   3682
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 22,
+   "Innodb_row_lock_waits": 12,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 141.8,
+  "theo_loai": {
+   "mua": {
+    "tps": 141.8,
+    "p50": 6.41,
+    "p95": 11.72,
+    "p99": 15.95,
+    "max": 22999.0,
+    "thu_lai": 19845,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 7000.0,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 19845
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   282,
+   2553
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 3.319,
+  "so_mau": 383,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 256.4,
+  "theo_loai": {
+   "mua": {
+    "tps": 256.4,
+    "p50": 29.84,
+    "p95": 42.77,
+    "p99": 46.45,
+    "max": 65.3,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   641,
+   641,
+   641,
+   641,
+   641,
+   641,
+   641,
+   642
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 135321,
+   "Innodb_row_lock_waits": 5129,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1293.1,
+  "theo_loai": {
+   "mua": {
+    "tps": 1293.1,
+    "p50": 5.85,
+    "p95": 8.88,
+    "p99": 11.81,
+    "max": 25.8,
+    "thu_lai": 178,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6.88,
+  "loi": {
+   "pg_ssi": 167,
+   "pg_cap_nhat_dong_thoi": 11
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 116,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 3,
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 48
+  },
+  "commit_moi_khach": [
+   3211,
+   3214,
+   3229,
+   3232,
+   3235,
+   3240,
+   3248,
+   3253
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 386,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1683.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 1683.0,
+    "p50": 4.28,
+    "p95": 6.25,
+    "p99": 12.42,
+    "max": 33.6,
+    "thu_lai": 6,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.18,
+  "loi": {
+   "my_deadlock": 6
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4187,
+   4199,
+   4207,
+   4210,
+   4212,
+   4214,
+   4214,
+   4218
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 38,
+   "Innodb_row_lock_waits": 30,
+   "lock_deadlocks": 6,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 162.4,
+  "theo_loai": {
+   "mua": {
+    "tps": 162.4,
+    "p50": 5.6,
+    "p95": 10.18,
+    "p99": 21.29,
+    "max": 17532.2,
+    "thu_lai": 22742,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6999.69,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 22742
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   24,
+   106,
+   137,
+   318,
+   454,
+   519,
+   719,
+   972
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 2.247,
+  "so_mau": 385,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 242.7,
+  "theo_loai": {
+   "mua": {
+    "tps": 242.7,
+    "p50": 23.27,
+    "p95": 90.71,
+    "p99": 139.56,
+    "max": 275.7,
+    "thu_lai": 29477,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6073.97,
+  "loi": {
+   "my_deadlock": 29477
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   583,
+   587,
+   588,
+   590,
+   601,
+   615,
+   642,
+   647
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 107710,
+   "Innodb_row_lock_waits": 68302,
+   "lock_deadlocks": 29469,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1329.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 1329.0,
+    "p50": 5.69,
+    "p95": 8.65,
+    "p99": 11.71,
+    "max": 60.4,
+    "thu_lai": 285,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 10.72,
+  "loi": {
+   "pg_ssi": 276,
+   "pg_cap_nhat_dong_thoi": 9
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 219,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 6,
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 51
+  },
+  "commit_moi_khach": [
+   3309,
+   3314,
+   3317,
+   3317,
+   3324,
+   3325,
+   3336,
+   3338
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 387,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1666.2,
+  "theo_loai": {
+   "mua": {
+    "tps": 1666.2,
+    "p50": 4.32,
+    "p95": 6.4,
+    "p99": 13.0,
+    "max": 43.0,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4133,
+   4135,
+   4171,
+   4173,
+   4173,
+   4173,
+   4183,
+   4184
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 60,
+   "Innodb_row_lock_waits": 20,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 189.3,
+  "theo_loai": {
+   "mua": {
+    "tps": 189.3,
+    "p50": 4.98,
+    "p95": 7.56,
+    "p99": 10.44,
+    "max": 22999.6,
+    "thu_lai": 26496,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6998.42,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 26496
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   928,
+   1051,
+   1807
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 3.703,
+  "so_mau": 387,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 252.8,
+  "theo_loai": {
+   "mua": {
+    "tps": 252.8,
+    "p50": 30.4,
+    "p95": 45.3,
+    "p99": 50.5,
+    "max": 82.5,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   631,
+   632,
+   632,
+   632,
+   632,
+   632,
+   632,
+   632
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 135402,
+   "Innodb_row_lock_waits": 5054,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1272.1,
+  "theo_loai": {
+   "mua": {
+    "tps": 1272.1,
+    "p50": 5.88,
+    "p95": 9.49,
+    "p99": 12.48,
+    "max": 30.8,
+    "thu_lai": 290,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 11.4,
+  "loi": {
+   "pg_ssi": 281,
+   "pg_cap_nhat_dong_thoi": 9
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 202,
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 72,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 6,
+   "Reason code: Canceled on identification as a pivot, during write.": 1
+  },
+  "commit_moi_khach": [
+   3160,
+   3167,
+   3170,
+   3178,
+   3182,
+   3187,
+   3191,
+   3207
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 386,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1656.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 1656.0,
+    "p50": 4.23,
+    "p95": 7.36,
+    "p99": 16.71,
+    "max": 41.4,
+    "thu_lai": 4,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.12,
+  "loi": {
+   "my_deadlock": 4
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4126,
+   4138,
+   4139,
+   4140,
+   4142,
+   4143,
+   4143,
+   4148
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 39,
+   "Innodb_row_lock_waits": 26,
+   "lock_deadlocks": 4,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 176.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 176.0,
+    "p50": 5.19,
+    "p95": 8.91,
+    "p99": 15.69,
+    "max": 22992.2,
+    "thu_lai": 24639,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6999.72,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 24639
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   2,
+   236,
+   326,
+   372,
+   495,
+   626,
+   678,
+   785
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 2.223,
+  "so_mau": 386,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "thuong",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 244.2,
+  "theo_loai": {
+   "mua": {
+    "tps": 244.2,
+    "p50": 22.62,
+    "p95": 93.71,
+    "p99": 150.5,
+    "max": 283.6,
+    "thu_lai": 29728,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6086.81,
+  "loi": {
+   "my_deadlock": 29728
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   516,
+   528,
+   620,
+   622,
+   629,
+   635,
+   658,
+   676
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 107843,
+   "Innodb_row_lock_waits": 68817,
+   "lock_deadlocks": 29729,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1323.8,
+  "theo_loai": {
+   "mua": {
+    "tps": 1323.8,
+    "p50": 5.71,
+    "p95": 8.65,
+    "p99": 10.94,
+    "max": 27.3,
+    "thu_lai": 308,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 11.63,
+  "loi": {
+   "pg_ssi": 290,
+   "pg_cap_nhat_dong_thoi": 18
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 212,
+   "Reason code: Canceled on identification as a pivot, during conflict in checking.": 71,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 7
+  },
+  "commit_moi_khach": [
+   3292,
+   3297,
+   3308,
+   3312,
+   3314,
+   3315,
+   3315,
+   3323
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 387,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "phan_tan"
+  },
+  "thoi_gian": 20.0,
+  "tps": 1656.0,
+  "theo_loai": {
+   "mua": {
+    "tps": 1656.0,
+    "p50": 4.24,
+    "p95": 7.37,
+    "p99": 17.15,
+    "max": 44.0,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4125,
+   4128,
+   4133,
+   4142,
+   4143,
+   4147,
+   4150,
+   4153
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 52,
+   "Innodb_row_lock_waits": 19,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 187.1,
+  "theo_loai": {
+   "mua": {
+    "tps": 187.1,
+    "p50": 5.05,
+    "p95": 7.55,
+    "p99": 9.96,
+    "max": 22998.7,
+    "thu_lai": 26178,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 6997.59,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 26178
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   0,
+   0,
+   263,
+   295,
+   330,
+   599,
+   758,
+   1496
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 3.243,
+  "so_mau": 387,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "kieu_doc": "for_update",
+   "tranh_chap": "nong"
+  },
+  "thoi_gian": 20.0,
+  "tps": 245.2,
+  "theo_loai": {
+   "mua": {
+    "tps": 245.2,
+    "p50": 33.01,
+    "p95": 45.99,
+    "p99": 50.39,
+    "max": 66.1,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   612,
+   613,
+   613,
+   613,
+   613,
+   613,
+   613,
+   613
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 135305,
+   "Innodb_row_lock_waits": 4903,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ }
+]

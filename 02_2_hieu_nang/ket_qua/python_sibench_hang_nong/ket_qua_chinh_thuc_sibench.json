@@ -1,0 +1,4060 @@
+[
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1918.5,
+  "theo_loai": {
+   "doc": {
+    "tps": 1918.5,
+    "p50": 3.83,
+    "p95": 6.38,
+    "p99": 9.42,
+    "max": 25.4,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   7189,
+   7191,
+   7192,
+   7194,
+   7194,
+   7195,
+   7197,
+   7203
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 565,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1783.8,
+  "theo_loai": {
+   "doc": {
+    "tps": 1783.8,
+    "p50": 3.85,
+    "p95": 7.96,
+    "p99": 15.98,
+    "max": 48.3,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   6676,
+   6685,
+   6686,
+   6687,
+   6693,
+   6693,
+   6695,
+   6700
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 570,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 4480.2,
+  "theo_loai": {
+   "doc": {
+    "tps": 4480.2,
+    "p50": 1.71,
+    "p95": 2.41,
+    "p99": 3.12,
+    "max": 34.4,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   16410,
+   16441,
+   16447,
+   16466,
+   17056,
+   17134,
+   17207,
+   17245
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1351.6,
+  "theo_loai": {
+   "doc": {
+    "tps": 1351.6,
+    "p50": 5.33,
+    "p95": 9.9,
+    "p99": 14.33,
+    "max": 62.9,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4893,
+   4918,
+   4941,
+   4981,
+   5156,
+   5188,
+   5235,
+   5236
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1188.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 1130.4,
+    "p50": 5.7,
+    "p95": 12.74,
+    "p99": 20.4,
+    "max": 84.0,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 57.9,
+    "p50": 5.8,
+    "p95": 12.96,
+    "p99": 20.57,
+    "max": 76.0,
+    "thu_lai": 31,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.87,
+  "loi": {
+   "pg_ssi": 31
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 18,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 13
+  },
+  "commit_moi_khach": [
+   4449,
+   4450,
+   4452,
+   4455,
+   4456,
+   4460,
+   4461,
+   4468
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 544,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 4635.6,
+  "theo_loai": {
+   "doc": {
+    "tps": 4401.0,
+    "p50": 1.55,
+    "p95": 2.15,
+    "p99": 2.8,
+    "max": 15.6,
+    "thu_lai": 0,
+    "dang_do": 3
+   },
+   "ghi": {
+    "tps": 234.6,
+    "p50": 3.12,
+    "p95": 5.3,
+    "p99": 10.05,
+    "max": 119.6,
+    "thu_lai": 0,
+    "dang_do": 5
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   16964,
+   17042,
+   17075,
+   17477,
+   17575,
+   17583,
+   17627,
+   17726
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 5,
+   "Innodb_row_lock_waits": 4,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1075.2,
+  "theo_loai": {
+   "doc": {
+    "tps": 1023.6,
+    "p50": 6.31,
+    "p95": 13.79,
+    "p99": 18.64,
+    "max": 41.9,
+    "thu_lai": 0,
+    "dang_do": 6
+   },
+   "ghi": {
+    "tps": 51.6,
+    "p50": 6.45,
+    "p95": 11.82,
+    "p99": 15.17,
+    "max": 20.0,
+    "thu_lai": 0,
+    "dang_do": 2
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3780,
+   3840,
+   3857,
+   3861,
+   4202,
+   4212,
+   4224,
+   4280
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 35550,
+   "Innodb_row_lock_waits": 10431,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1417.7,
+  "theo_loai": {
+   "doc": {
+    "tps": 1348.9,
+    "p50": 5.0,
+    "p95": 10.04,
+    "p99": 17.47,
+    "max": 67.0,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 68.8,
+    "p50": 5.07,
+    "p95": 9.77,
+    "p99": 15.34,
+    "max": 31.4,
+    "thu_lai": 0,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   5302,
+   5312,
+   5312,
+   5314,
+   5319,
+   5319,
+   5324,
+   5329
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 535,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 3883.0,
+  "theo_loai": {
+   "doc": {
+    "tps": 3493.9,
+    "p50": 1.68,
+    "p95": 2.52,
+    "p99": 3.3,
+    "max": 27.6,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 389.1,
+    "p50": 3.88,
+    "p95": 6.22,
+    "p99": 9.36,
+    "max": 117.3,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   14137,
+   14144,
+   14213,
+   14751,
+   14784,
+   14787,
+   14803,
+   14871
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 22,
+   "Innodb_row_lock_waits": 12,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 993.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 893.5,
+    "p50": 7.33,
+    "p95": 14.77,
+    "p99": 18.79,
+    "max": 49.1,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 99.5,
+    "p50": 6.07,
+    "p95": 11.72,
+    "p99": 14.95,
+    "max": 22.3,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3519,
+   3521,
+   3549,
+   3555,
+   3571,
+   4001,
+   4021,
+   4055
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 56055,
+   "Innodb_row_lock_waits": 17019,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1837.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 1651.6,
+    "p50": 3.96,
+    "p95": 6.43,
+    "p99": 10.36,
+    "max": 56.9,
+    "thu_lai": 0,
+    "dang_do": 6
+   },
+   "ghi": {
+    "tps": 185.7,
+    "p50": 4.26,
+    "p95": 6.76,
+    "p99": 10.36,
+    "max": 61.6,
+    "thu_lai": 1,
+    "dang_do": 2
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.02,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 1
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   6822,
+   6885,
+   6897,
+   6897,
+   6900,
+   6901,
+   6904,
+   6915
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 556,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1472.5,
+  "theo_loai": {
+   "doc": {
+    "tps": 1324.4,
+    "p50": 4.82,
+    "p95": 9.41,
+    "p99": 13.47,
+    "max": 46.2,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 148.1,
+    "p50": 5.09,
+    "p95": 9.42,
+    "p99": 13.79,
+    "max": 40.8,
+    "thu_lai": 78,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.77,
+  "loi": {
+   "pg_ssi": 77,
+   "pg_cap_nhat_dong_thoi": 1
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 18,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 59
+  },
+  "commit_moi_khach": [
+   5511,
+   5515,
+   5516,
+   5516,
+   5524,
+   5528,
+   5531,
+   5535
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 544,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 971.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 486.2,
+    "p50": 9.99,
+    "p95": 18.5,
+    "p99": 23.22,
+    "max": 131.9,
+    "thu_lai": 0,
+    "dang_do": 6
+   },
+   "ghi": {
+    "tps": 485.3,
+    "p50": 4.55,
+    "p95": 12.19,
+    "p99": 16.11,
+    "max": 120.6,
+    "thu_lai": 0,
+    "dang_do": 2
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3604,
+   3630,
+   3634,
+   3640,
+   3646,
+   3647,
+   3665,
+   3677
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 111054,
+   "Innodb_row_lock_waits": 34539,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1287.5,
+  "theo_loai": {
+   "doc": {
+    "tps": 645.7,
+    "p50": 5.18,
+    "p95": 10.94,
+    "p99": 17.09,
+    "max": 71.9,
+    "thu_lai": 0,
+    "dang_do": 5
+   },
+   "ghi": {
+    "tps": 641.8,
+    "p50": 5.75,
+    "p95": 11.08,
+    "p99": 16.47,
+    "max": 57.1,
+    "thu_lai": 34,
+    "dang_do": 3
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.88,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 34
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4816,
+   4818,
+   4821,
+   4831,
+   4832,
+   4833,
+   4835,
+   4839
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.004,
+  "so_mau": 527,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1310.5,
+  "theo_loai": {
+   "doc": {
+    "tps": 656.7,
+    "p50": 4.67,
+    "p95": 11.37,
+    "p99": 23.65,
+    "max": 93.6,
+    "thu_lai": 35,
+    "dang_do": 2
+   },
+   "ghi": {
+    "tps": 653.8,
+    "p50": 5.36,
+    "p95": 12.06,
+    "p99": 23.17,
+    "max": 82.6,
+    "thu_lai": 159,
+    "dang_do": 6
+   }
+  },
+  "thu_lai_tren_1000_commit": 4.93,
+  "loi": {
+   "pg_ssi": 151,
+   "pg_cap_nhat_dong_thoi": 43
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 75,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 35,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 41
+  },
+  "commit_moi_khach": [
+   4906,
+   4909,
+   4912,
+   4912,
+   4912,
+   4915,
+   4923,
+   4925
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.002,
+  "so_mau": 522,
+  "may_chu": {},
+  "lan": 0
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 2438.5,
+  "theo_loai": {
+   "doc": {
+    "tps": 1220.6,
+    "p50": 1.48,
+    "p95": 2.52,
+    "p99": 3.33,
+    "max": 12.4,
+    "thu_lai": 0,
+    "dang_do": 5
+   },
+   "ghi": {
+    "tps": 1217.9,
+    "p50": 4.55,
+    "p95": 6.59,
+    "p99": 8.54,
+    "max": 118.2,
+    "thu_lai": 0,
+    "dang_do": 3
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   9051,
+   9084,
+   9094,
+   9141,
+   9188,
+   9190,
+   9198,
+   9208
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 361,
+   "Innodb_row_lock_waits": 168,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 0
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1434.6,
+  "theo_loai": {
+   "doc": {
+    "tps": 1434.6,
+    "p50": 5.0,
+    "p95": 9.79,
+    "p99": 13.36,
+    "max": 48.2,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   5372,
+   5374,
+   5375,
+   5380,
+   5381,
+   5382,
+   5384,
+   5389
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 537,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 4390.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 4390.1,
+    "p50": 1.69,
+    "p95": 2.69,
+    "p99": 4.13,
+    "max": 74.7,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   16159,
+   16251,
+   16320,
+   16469,
+   16535,
+   16606,
+   16627,
+   16735
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1188.5,
+  "theo_loai": {
+   "doc": {
+    "tps": 1188.5,
+    "p50": 6.01,
+    "p95": 11.7,
+    "p99": 16.07,
+    "max": 52.8,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4253,
+   4341,
+   4362,
+   4378,
+   4384,
+   4622,
+   4645,
+   4669
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1075.6,
+  "theo_loai": {
+   "doc": {
+    "tps": 1075.6,
+    "p50": 6.93,
+    "p95": 11.87,
+    "p99": 19.39,
+    "max": 87.0,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4031,
+   4032,
+   4032,
+   4033,
+   4033,
+   4034,
+   4035,
+   4037
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 499,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 4330.9,
+  "theo_loai": {
+   "doc": {
+    "tps": 4118.5,
+    "p50": 1.59,
+    "p95": 2.59,
+    "p99": 4.06,
+    "max": 68.6,
+    "thu_lai": 0,
+    "dang_do": 3
+   },
+   "ghi": {
+    "tps": 212.3,
+    "p50": 3.38,
+    "p95": 6.07,
+    "p99": 13.35,
+    "max": 80.5,
+    "thu_lai": 0,
+    "dang_do": 5
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   15621,
+   15752,
+   15786,
+   16429,
+   16501,
+   16556,
+   16609,
+   16672
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 11,
+   "Innodb_row_lock_waits": 5,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1012.7,
+  "theo_loai": {
+   "doc": {
+    "tps": 962.9,
+    "p50": 6.85,
+    "p95": 14.26,
+    "p99": 18.85,
+    "max": 255.0,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 49.8,
+    "p50": 6.22,
+    "p95": 12.07,
+    "p99": 24.62,
+    "max": 242.0,
+    "thu_lai": 0,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3670,
+   3680,
+   3690,
+   3698,
+   3718,
+   3942,
+   3985,
+   3998
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 36395,
+   "Innodb_row_lock_waits": 9857,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1052.5,
+  "theo_loai": {
+   "doc": {
+    "tps": 1001.0,
+    "p50": 6.39,
+    "p95": 14.72,
+    "p99": 24.77,
+    "max": 68.8,
+    "thu_lai": 0,
+    "dang_do": 6
+   },
+   "ghi": {
+    "tps": 51.5,
+    "p50": 6.59,
+    "p95": 15.12,
+    "p99": 24.94,
+    "max": 50.1,
+    "thu_lai": 0,
+    "dang_do": 2
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3942,
+   3943,
+   3945,
+   3945,
+   3946,
+   3946,
+   3954,
+   3955
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 524,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1275.2,
+  "theo_loai": {
+   "doc": {
+    "tps": 1212.3,
+    "p50": 5.58,
+    "p95": 10.9,
+    "p99": 15.97,
+    "max": 66.3,
+    "thu_lai": 6,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 62.9,
+    "p50": 5.83,
+    "p95": 12.08,
+    "p99": 17.51,
+    "max": 37.3,
+    "thu_lai": 41,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.23,
+  "loi": {
+   "pg_ssi": 47
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 25,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 16,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 6
+  },
+  "commit_moi_khach": [
+   4759,
+   4777,
+   4781,
+   4782,
+   4784,
+   4785,
+   4792,
+   4796
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 501,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 963.6,
+  "theo_loai": {
+   "doc": {
+    "tps": 869.2,
+    "p50": 6.97,
+    "p95": 16.04,
+    "p99": 24.87,
+    "max": 126.9,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 94.5,
+    "p50": 6.39,
+    "p95": 14.28,
+    "p99": 26.46,
+    "max": 145.4,
+    "thu_lai": 0,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3436,
+   3463,
+   3494,
+   3502,
+   3725,
+   3745,
+   3769,
+   3775
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 64502,
+   "Innodb_row_lock_waits": 16307,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1421.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 1281.0,
+    "p50": 4.81,
+    "p95": 10.01,
+    "p99": 17.02,
+    "max": 105.9,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 140.1,
+    "p50": 5.11,
+    "p95": 10.06,
+    "p99": 16.17,
+    "max": 71.0,
+    "thu_lai": 1,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.02,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 1
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   5320,
+   5322,
+   5324,
+   5327,
+   5327,
+   5331,
+   5338,
+   5344
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 509,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1328.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 1198.2,
+    "p50": 5.13,
+    "p95": 11.14,
+    "p99": 17.47,
+    "max": 61.2,
+    "thu_lai": 5,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 129.9,
+    "p50": 5.4,
+    "p95": 11.05,
+    "p99": 17.4,
+    "max": 62.9,
+    "thu_lai": 81,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 2.16,
+  "loi": {
+   "pg_ssi": 86
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 31,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 50,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 5
+  },
+  "commit_moi_khach": [
+   4962,
+   4970,
+   4977,
+   4979,
+   4984,
+   4988,
+   4990,
+   4992
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 508,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 3536.0,
+  "theo_loai": {
+   "doc": {
+    "tps": 3180.8,
+    "p50": 1.71,
+    "p95": 2.7,
+    "p99": 4.0,
+    "max": 71.8,
+    "thu_lai": 0,
+    "dang_do": 0
+   },
+   "ghi": {
+    "tps": 355.2,
+    "p50": 4.08,
+    "p95": 10.03,
+    "p99": 85.52,
+    "max": 193.4,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   12883,
+   12956,
+   13026,
+   13049,
+   13340,
+   13566,
+   13603,
+   13658
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 22,
+   "Innodb_row_lock_waits": 11,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1077.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 536.0,
+    "p50": 5.91,
+    "p95": 13.78,
+    "p99": 24.76,
+    "max": 97.6,
+    "thu_lai": 0,
+    "dang_do": 3
+   },
+   "ghi": {
+    "tps": 541.5,
+    "p50": 6.6,
+    "p95": 14.92,
+    "p99": 24.07,
+    "max": 95.1,
+    "thu_lai": 40,
+    "dang_do": 5
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.24,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 40
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4031,
+   4033,
+   4034,
+   4037,
+   4038,
+   4043,
+   4044,
+   4063
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.004,
+  "so_mau": 511,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 912.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 452.1,
+    "p50": 7.0,
+    "p95": 16.72,
+    "p99": 30.17,
+    "max": 71.5,
+    "thu_lai": 32,
+    "dang_do": 4
+   },
+   "ghi": {
+    "tps": 460.0,
+    "p50": 7.53,
+    "p95": 18.4,
+    "p99": 38.15,
+    "max": 83.2,
+    "thu_lai": 191,
+    "dang_do": 4
+   }
+  },
+  "thu_lai_tren_1000_commit": 8.15,
+  "loi": {
+   "pg_ssi": 196,
+   "pg_cap_nhat_dong_thoi": 27
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on conflict out to pivot N, during read.": 32,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 120,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 44
+  },
+  "commit_moi_khach": [
+   3402,
+   3414,
+   3415,
+   3421,
+   3425,
+   3426,
+   3428,
+   3431
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.004,
+  "so_mau": 486,
+  "may_chu": {},
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 2147.8,
+  "theo_loai": {
+   "doc": {
+    "tps": 1066.5,
+    "p50": 1.65,
+    "p95": 2.57,
+    "p99": 3.43,
+    "max": 14.5,
+    "thu_lai": 0,
+    "dang_do": 3
+   },
+   "ghi": {
+    "tps": 1081.3,
+    "p50": 4.68,
+    "p95": 6.96,
+    "p99": 24.73,
+    "max": 126.8,
+    "thu_lai": 0,
+    "dang_do": 5
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   7948,
+   8006,
+   8026,
+   8032,
+   8052,
+   8088,
+   8123,
+   8159
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 387,
+   "Innodb_row_lock_waits": 136,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 831.3,
+  "theo_loai": {
+   "doc": {
+    "tps": 413.0,
+    "p50": 11.03,
+    "p95": 20.55,
+    "p99": 29.36,
+    "max": 445.0,
+    "thu_lai": 0,
+    "dang_do": 1
+   },
+   "ghi": {
+    "tps": 418.3,
+    "p50": 5.19,
+    "p95": 14.04,
+    "p99": 20.35,
+    "max": 348.8,
+    "thu_lai": 0,
+    "dang_do": 7
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3053,
+   3057,
+   3081,
+   3121,
+   3129,
+   3146,
+   3165,
+   3186
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 114349,
+   "Innodb_row_lock_waits": 29595,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 1
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 4699.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 4699.4,
+    "p50": 1.64,
+    "p95": 2.26,
+    "p99": 2.92,
+    "max": 30.2,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   17389,
+   17399,
+   17402,
+   17638,
+   17705,
+   17712,
+   17817,
+   17920
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1171.0,
+  "theo_loai": {
+   "doc": {
+    "tps": 1171.0,
+    "p50": 5.9,
+    "p95": 12.49,
+    "p99": 19.5,
+    "max": 77.4,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4188,
+   4249,
+   4264,
+   4277,
+   4508,
+   4517,
+   4555,
+   4572
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 976.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 976.4,
+    "p50": 7.02,
+    "p95": 15.04,
+    "p99": 22.71,
+    "max": 97.2,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3620,
+   3640,
+   3656,
+   3658,
+   3662,
+   3678,
+   3687,
+   3692
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 552,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 963.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 963.1,
+    "p50": 7.85,
+    "p95": 13.64,
+    "p99": 19.62,
+    "max": 51.3,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3607,
+   3609,
+   3612,
+   3612,
+   3613,
+   3613,
+   3613,
+   3615
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 483,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1111.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 1056.9,
+    "p50": 5.89,
+    "p95": 13.75,
+    "p99": 20.35,
+    "max": 70.7,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 54.4,
+    "p50": 6.58,
+    "p95": 12.78,
+    "p99": 17.58,
+    "max": 64.1,
+    "thu_lai": 0,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3981,
+   3992,
+   4015,
+   4024,
+   4056,
+   4402,
+   4435,
+   4436
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 39088,
+   "Innodb_row_lock_waits": 10964,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1356.7,
+  "theo_loai": {
+   "doc": {
+    "tps": 1290.6,
+    "p50": 5.31,
+    "p95": 9.85,
+    "p99": 14.93,
+    "max": 94.2,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 66.1,
+    "p50": 5.43,
+    "p95": 9.44,
+    "p99": 17.35,
+    "max": 81.7,
+    "thu_lai": 0,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   5072,
+   5077,
+   5079,
+   5081,
+   5093,
+   5095,
+   5102,
+   5102
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 487,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1440.8,
+  "theo_loai": {
+   "doc": {
+    "tps": 1369.7,
+    "p50": 4.9,
+    "p95": 9.69,
+    "p99": 14.87,
+    "max": 44.2,
+    "thu_lai": 10,
+    "dang_do": 4
+   },
+   "ghi": {
+    "tps": 71.1,
+    "p50": 5.23,
+    "p95": 11.29,
+    "p99": 22.55,
+    "max": 52.4,
+    "thu_lai": 55,
+    "dang_do": 4
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.5,
+  "loi": {
+   "pg_ssi": 65
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 46,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 10,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 9
+  },
+  "commit_moi_khach": [
+   5392,
+   5394,
+   5399,
+   5400,
+   5406,
+   5407,
+   5412,
+   5414
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 509,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 4345.9,
+  "theo_loai": {
+   "doc": {
+    "tps": 4127.4,
+    "p50": 1.6,
+    "p95": 2.42,
+    "p99": 3.58,
+    "max": 84.0,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 218.5,
+    "p50": 3.39,
+    "p95": 6.05,
+    "p99": 16.22,
+    "max": 116.1,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   15222,
+   15277,
+   15306,
+   16889,
+   16896,
+   16908,
+   16920,
+   16959
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 21,
+   "Innodb_row_lock_waits": 10,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1229.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 1107.5,
+    "p50": 5.32,
+    "p95": 11.33,
+    "p99": 25.24,
+    "max": 180.9,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 121.7,
+    "p50": 5.75,
+    "p95": 14.65,
+    "p99": 32.69,
+    "max": 150.8,
+    "thu_lai": 1,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.03,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 1
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4587,
+   4598,
+   4608,
+   4609,
+   4611,
+   4611,
+   4614,
+   4636
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.002,
+  "so_mau": 486,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 902.8,
+  "theo_loai": {
+   "doc": {
+    "tps": 813.1,
+    "p50": 7.74,
+    "p95": 16.44,
+    "p99": 24.81,
+    "max": 78.4,
+    "thu_lai": 59,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 89.6,
+    "p50": 8.78,
+    "p95": 22.96,
+    "p99": 35.02,
+    "max": 61.4,
+    "thu_lai": 119,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 6.57,
+  "loi": {
+   "pg_ssi": 176,
+   "pg_cap_nhat_dong_thoi": 2
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 98,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 19,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 59
+  },
+  "commit_moi_khach": [
+   3363,
+   3364,
+   3378,
+   3381,
+   3392,
+   3398,
+   3399,
+   3408
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 541,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 2934.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 2640.5,
+    "p50": 1.82,
+    "p95": 3.07,
+    "p99": 4.71,
+    "max": 39.8,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 293.9,
+    "p50": 4.64,
+    "p95": 27.61,
+    "p99": 105.12,
+    "max": 147.3,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   10766,
+   10879,
+   10945,
+   10995,
+   11069,
+   11098,
+   11112,
+   11168
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 26,
+   "Innodb_row_lock_waits": 8,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 825.0,
+  "theo_loai": {
+   "doc": {
+    "tps": 743.2,
+    "p50": 7.2,
+    "p95": 22.88,
+    "p99": 38.35,
+    "max": 126.4,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 81.8,
+    "p50": 7.06,
+    "p95": 26.71,
+    "p99": 42.4,
+    "max": 115.4,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   2982,
+   2989,
+   3024,
+   3048,
+   3059,
+   3059,
+   3278,
+   3311
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 81519,
+   "Innodb_row_lock_waits": 14332,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1061.0,
+  "theo_loai": {
+   "doc": {
+    "tps": 532.6,
+    "p50": 5.05,
+    "p95": 11.9,
+    "p99": 17.73,
+    "max": 36.7,
+    "thu_lai": 416,
+    "dang_do": 3
+   },
+   "ghi": {
+    "tps": 528.3,
+    "p50": 7.7,
+    "p95": 18.74,
+    "p99": 25.49,
+    "max": 80.4,
+    "thu_lai": 555,
+    "dang_do": 5
+   }
+  },
+  "thu_lai_tren_1000_commit": 30.51,
+  "loi": {
+   "pg_ssi": 918,
+   "pg_cap_nhat_dong_thoi": 53
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 426,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 416,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 76
+  },
+  "commit_moi_khach": [
+   3963,
+   3964,
+   3968,
+   3976,
+   3977,
+   3982,
+   3984,
+   4015
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.011,
+  "so_mau": 567,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 2458.5,
+  "theo_loai": {
+   "doc": {
+    "tps": 1233.9,
+    "p50": 1.51,
+    "p95": 2.45,
+    "p99": 3.26,
+    "max": 12.1,
+    "thu_lai": 0,
+    "dang_do": 4
+   },
+   "ghi": {
+    "tps": 1224.6,
+    "p50": 4.6,
+    "p95": 6.62,
+    "p99": 8.46,
+    "max": 120.5,
+    "thu_lai": 0,
+    "dang_do": 4
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   9103,
+   9146,
+   9158,
+   9206,
+   9271,
+   9274,
+   9276,
+   9321
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 301,
+   "Innodb_row_lock_waits": 149,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 885.2,
+  "theo_loai": {
+   "doc": {
+    "tps": 444.2,
+    "p50": 10.9,
+    "p95": 20.14,
+    "p99": 25.31,
+    "max": 131.5,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 441.0,
+    "p50": 5.22,
+    "p95": 13.72,
+    "p99": 18.07,
+    "max": 130.5,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3253,
+   3254,
+   3284,
+   3288,
+   3292,
+   3336,
+   3421,
+   3427
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 112449,
+   "Innodb_row_lock_waits": 31068,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 2
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1321.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 661.7,
+    "p50": 4.59,
+    "p95": 10.94,
+    "p99": 17.9,
+    "max": 66.6,
+    "thu_lai": 0,
+    "dang_do": 4
+   },
+   "ghi": {
+    "tps": 659.6,
+    "p50": 5.38,
+    "p95": 12.82,
+    "p99": 19.76,
+    "max": 63.2,
+    "thu_lai": 48,
+    "dang_do": 4
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.21,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 48
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4943,
+   4946,
+   4948,
+   4950,
+   4956,
+   4957,
+   4962,
+   4979
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.009,
+  "so_mau": 562,
+  "may_chu": {},
+  "lan": 2
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1113.8,
+  "theo_loai": {
+   "doc": {
+    "tps": 1113.8,
+    "p50": 6.4,
+    "p95": 12.59,
+    "p99": 15.86,
+    "max": 39.6,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4076,
+   4094,
+   4108,
+   4110,
+   4126,
+   4185,
+   4348,
+   4368
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1714.3,
+  "theo_loai": {
+   "doc": {
+    "tps": 1714.3,
+    "p50": 3.99,
+    "p95": 9.34,
+    "p99": 13.13,
+    "max": 72.8,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   6371,
+   6425,
+   6427,
+   6436,
+   6437,
+   6443,
+   6444,
+   6446
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 570,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1803.0,
+  "theo_loai": {
+   "doc": {
+    "tps": 1803.0,
+    "p50": 3.77,
+    "p95": 8.66,
+    "p99": 11.53,
+    "max": 39.5,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   6755,
+   6757,
+   6757,
+   6760,
+   6762,
+   6763,
+   6766,
+   6769
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 568,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 5708.5,
+  "theo_loai": {
+   "doc": {
+    "tps": 5708.5,
+    "p50": 1.33,
+    "p95": 1.97,
+    "p99": 2.5,
+    "max": 8.1,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   21151,
+   21179,
+   21440,
+   21452,
+   21453,
+   21471,
+   21487,
+   21623
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1301.4,
+  "theo_loai": {
+   "doc": {
+    "tps": 1237.4,
+    "p50": 5.37,
+    "p95": 11.28,
+    "p99": 21.15,
+    "max": 69.1,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 63.9,
+    "p50": 5.42,
+    "p95": 11.15,
+    "p99": 26.59,
+    "max": 165.9,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4870,
+   4870,
+   4873,
+   4875,
+   4880,
+   4882,
+   4892,
+   4899
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 566,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1599.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 1519.9,
+    "p50": 4.51,
+    "p95": 8.47,
+    "p99": 11.2,
+    "max": 53.3,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 79.1,
+    "p50": 4.83,
+    "p95": 8.9,
+    "p99": 12.79,
+    "max": 38.2,
+    "thu_lai": 66,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.38,
+  "loi": {
+   "pg_ssi": 65,
+   "pg_cap_nhat_dong_thoi": 1
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 23,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 42
+  },
+  "commit_moi_khach": [
+   5987,
+   5990,
+   5991,
+   5997,
+   5999,
+   6002,
+   6003,
+   6003
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 571,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 5449.7,
+  "theo_loai": {
+   "doc": {
+    "tps": 5180.7,
+    "p50": 1.32,
+    "p95": 1.85,
+    "p99": 2.25,
+    "max": 10.7,
+    "thu_lai": 0,
+    "dang_do": 5
+   },
+   "ghi": {
+    "tps": 269.0,
+    "p50": 2.9,
+    "p95": 4.74,
+    "p99": 5.86,
+    "max": 17.7,
+    "thu_lai": 0,
+    "dang_do": 3
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   19973,
+   20130,
+   20506,
+   20517,
+   20536,
+   20568,
+   20568,
+   20694
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 2,
+   "Innodb_row_lock_waits": 3,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1185.8,
+  "theo_loai": {
+   "doc": {
+    "tps": 1126.8,
+    "p50": 5.79,
+    "p95": 12.23,
+    "p99": 15.33,
+    "max": 274.8,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 59.0,
+    "p50": 5.7,
+    "p95": 10.04,
+    "p99": 12.5,
+    "max": 266.0,
+    "thu_lai": 0,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4349,
+   4396,
+   4401,
+   4432,
+   4434,
+   4488,
+   4518,
+   4557
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 37156,
+   "Innodb_row_lock_waits": 11954,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1957.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 1763.0,
+    "p50": 3.59,
+    "p95": 6.63,
+    "p99": 10.08,
+    "max": 43.6,
+    "thu_lai": 5,
+    "dang_do": 5
+   },
+   "ghi": {
+    "tps": 194.1,
+    "p50": 4.05,
+    "p95": 7.15,
+    "p99": 10.55,
+    "max": 34.9,
+    "thu_lai": 70,
+    "dang_do": 3
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.28,
+  "loi": {
+   "pg_ssi": 73,
+   "pg_cap_nhat_dong_thoi": 2
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 14,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 54,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 5
+  },
+  "commit_moi_khach": [
+   7329,
+   7335,
+   7335,
+   7336,
+   7340,
+   7342,
+   7347,
+   7348
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 575,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 4851.3,
+  "theo_loai": {
+   "doc": {
+    "tps": 4371.9,
+    "p50": 1.28,
+    "p95": 1.85,
+    "p99": 2.35,
+    "max": 6.7,
+    "thu_lai": 0,
+    "dang_do": 6
+   },
+   "ghi": {
+    "tps": 479.4,
+    "p50": 3.53,
+    "p95": 8.48,
+    "p99": 24.93,
+    "max": 47.1,
+    "thu_lai": 0,
+    "dang_do": 2
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   17793,
+   17810,
+   18176,
+   18268,
+   18269,
+   18375,
+   18423,
+   18424
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 28,
+   "Innodb_row_lock_waits": 19,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1225.2,
+  "theo_loai": {
+   "doc": {
+    "tps": 1103.1,
+    "p50": 5.81,
+    "p95": 12.0,
+    "p99": 15.4,
+    "max": 44.6,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 122.1,
+    "p50": 5.03,
+    "p95": 9.91,
+    "p99": 12.5,
+    "max": 20.0,
+    "thu_lai": 0,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4458,
+   4562,
+   4585,
+   4607,
+   4610,
+   4611,
+   4625,
+   4697
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 61348,
+   "Innodb_row_lock_waits": 21228,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1739.9,
+  "theo_loai": {
+   "doc": {
+    "tps": 1567.0,
+    "p50": 3.96,
+    "p95": 8.28,
+    "p99": 12.03,
+    "max": 33.6,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 172.9,
+    "p50": 4.37,
+    "p95": 8.36,
+    "p99": 11.87,
+    "max": 28.0,
+    "thu_lai": 1,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.02,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 1
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   6514,
+   6515,
+   6520,
+   6524,
+   6527,
+   6529,
+   6533,
+   6535
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 572,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 2734.2,
+  "theo_loai": {
+   "doc": {
+    "tps": 1376.3,
+    "p50": 1.26,
+    "p95": 2.09,
+    "p99": 2.74,
+    "max": 11.1,
+    "thu_lai": 0,
+    "dang_do": 2
+   },
+   "ghi": {
+    "tps": 1357.8,
+    "p50": 4.3,
+    "p95": 6.18,
+    "p99": 7.74,
+    "max": 115.9,
+    "thu_lai": 0,
+    "dang_do": 6
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   10103,
+   10172,
+   10181,
+   10255,
+   10276,
+   10319,
+   10335,
+   10384
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 333,
+   "Innodb_row_lock_waits": 170,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 899.9,
+  "theo_loai": {
+   "doc": {
+    "tps": 451.3,
+    "p50": 10.35,
+    "p95": 20.06,
+    "p99": 29.74,
+    "max": 145.5,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 448.6,
+    "p50": 4.98,
+    "p95": 13.55,
+    "p99": 20.2,
+    "max": 124.2,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3301,
+   3320,
+   3337,
+   3383,
+   3391,
+   3396,
+   3431,
+   3439
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 113599,
+   "Innodb_row_lock_waits": 31640,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1703.3,
+  "theo_loai": {
+   "doc": {
+    "tps": 855.1,
+    "p50": 3.98,
+    "p95": 7.23,
+    "p99": 10.72,
+    "max": 29.2,
+    "thu_lai": 0,
+    "dang_do": 4
+   },
+   "ghi": {
+    "tps": 848.3,
+    "p50": 4.62,
+    "p95": 7.72,
+    "p99": 10.69,
+    "max": 27.8,
+    "thu_lai": 65,
+    "dang_do": 4
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.27,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 65
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   6365,
+   6372,
+   6383,
+   6387,
+   6393,
+   6396,
+   6397,
+   6407
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.003,
+  "so_mau": 574,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1547.0,
+  "theo_loai": {
+   "doc": {
+    "tps": 776.3,
+    "p50": 4.48,
+    "p95": 8.0,
+    "p99": 11.21,
+    "max": 48.8,
+    "thu_lai": 28,
+    "dang_do": 4
+   },
+   "ghi": {
+    "tps": 770.7,
+    "p50": 5.0,
+    "p95": 8.4,
+    "p99": 11.66,
+    "max": 52.9,
+    "thu_lai": 226,
+    "dang_do": 4
+   }
+  },
+  "thu_lai_tren_1000_commit": 5.47,
+  "loi": {
+   "pg_ssi": 203,
+   "pg_cap_nhat_dong_thoi": 51
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 40,
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 135,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 28
+  },
+  "commit_moi_khach": [
+   5777,
+   5797,
+   5797,
+   5798,
+   5805,
+   5808,
+   5812,
+   5816
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 572,
+  "may_chu": {},
+  "lan": 3
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1565.8,
+  "theo_loai": {
+   "doc": {
+    "tps": 1565.8,
+    "p50": 4.77,
+    "p95": 8.13,
+    "p99": 11.3,
+    "max": 35.2,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   5867,
+   5869,
+   5870,
+   5871,
+   5872,
+   5872,
+   5874,
+   5878
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 573,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1387.7,
+  "theo_loai": {
+   "doc": {
+    "tps": 1387.7,
+    "p50": 5.23,
+    "p95": 10.09,
+    "p99": 13.88,
+    "max": 44.0,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   5192,
+   5194,
+   5200,
+   5206,
+   5208,
+   5210,
+   5210,
+   5212
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 569,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 5591.8,
+  "theo_loai": {
+   "doc": {
+    "tps": 5591.8,
+    "p50": 1.35,
+    "p95": 1.99,
+    "p99": 2.68,
+    "max": 9.6,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   20841,
+   20842,
+   20927,
+   20974,
+   21006,
+   21049,
+   21055,
+   21059
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 1.0,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1415.9,
+  "theo_loai": {
+   "doc": {
+    "tps": 1415.9,
+    "p50": 5.19,
+    "p95": 9.18,
+    "p99": 12.55,
+    "max": 39.3,
+    "thu_lai": 0,
+    "dang_do": 8
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   5191,
+   5217,
+   5241,
+   5256,
+   5297,
+   5300,
+   5451,
+   5523
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 0,
+   "Innodb_row_lock_waits": 0,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1590.7,
+  "theo_loai": {
+   "doc": {
+    "tps": 1510.1,
+    "p50": 4.66,
+    "p95": 7.84,
+    "p99": 10.93,
+    "max": 70.0,
+    "thu_lai": 5,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 80.6,
+    "p50": 4.89,
+    "p95": 8.46,
+    "p99": 12.71,
+    "max": 27.8,
+    "thu_lai": 51,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.17,
+  "loi": {
+   "pg_ssi": 56
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 36,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 15,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 5
+  },
+  "commit_moi_khach": [
+   5955,
+   5956,
+   5960,
+   5963,
+   5969,
+   5972,
+   5973,
+   5974
+  ],
+  "dang_do_luc_het_gio": 7,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 572,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 5052.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 4801.2,
+    "p50": 1.38,
+    "p95": 2.04,
+    "p99": 2.69,
+    "max": 11.8,
+    "thu_lai": 0,
+    "dang_do": 6
+   },
+   "ghi": {
+    "tps": 250.9,
+    "p50": 3.14,
+    "p95": 5.95,
+    "p99": 21.37,
+    "max": 38.6,
+    "thu_lai": 0,
+    "dang_do": 2
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   18623,
+   18668,
+   18928,
+   18958,
+   19012,
+   19068,
+   19141,
+   19166
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 14,
+   "Innodb_row_lock_waits": 8,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1130.6,
+  "theo_loai": {
+   "doc": {
+    "tps": 1072.5,
+    "p50": 6.03,
+    "p95": 13.1,
+    "p99": 16.98,
+    "max": 37.9,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 58.1,
+    "p50": 6.08,
+    "p95": 10.73,
+    "p99": 13.91,
+    "max": 23.3,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4111,
+   4197,
+   4203,
+   4206,
+   4218,
+   4256,
+   4262,
+   4465
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 37726,
+   "Innodb_row_lock_waits": 11517,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.95,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1791.0,
+  "theo_loai": {
+   "doc": {
+    "tps": 1700.5,
+    "p50": 4.2,
+    "p95": 6.82,
+    "p99": 9.06,
+    "max": 77.0,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 90.5,
+    "p50": 4.45,
+    "p95": 6.96,
+    "p99": 9.17,
+    "max": 76.2,
+    "thu_lai": 1,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.02,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 1
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   6712,
+   6712,
+   6712,
+   6712,
+   6715,
+   6718,
+   6724,
+   6726
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 574,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 4446.9,
+  "theo_loai": {
+   "doc": {
+    "tps": 4000.1,
+    "p50": 1.46,
+    "p95": 2.28,
+    "p99": 3.25,
+    "max": 15.5,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 446.9,
+    "p50": 3.7,
+    "p95": 5.96,
+    "p99": 7.68,
+    "max": 28.5,
+    "thu_lai": 0,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   16247,
+   16644,
+   16669,
+   16681,
+   16732,
+   16758,
+   16814,
+   16863
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 33,
+   "Innodb_row_lock_waits": 18,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1243.7,
+  "theo_loai": {
+   "doc": {
+    "tps": 1120.7,
+    "p50": 5.72,
+    "p95": 11.7,
+    "p99": 14.49,
+    "max": 21.0,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 123.0,
+    "p50": 4.97,
+    "p95": 9.43,
+    "p99": 11.81,
+    "max": 17.4,
+    "thu_lai": 0,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   4599,
+   4619,
+   4650,
+   4656,
+   4657,
+   4660,
+   4730,
+   4740
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 59827,
+   "Innodb_row_lock_waits": 21561,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1897.2,
+  "theo_loai": {
+   "doc": {
+    "tps": 1708.2,
+    "p50": 3.71,
+    "p95": 6.9,
+    "p99": 10.79,
+    "max": 39.5,
+    "thu_lai": 0,
+    "dang_do": 8
+   },
+   "ghi": {
+    "tps": 189.1,
+    "p50": 4.15,
+    "p95": 7.02,
+    "p99": 10.08,
+    "max": 23.4,
+    "thu_lai": 5,
+    "dang_do": 0
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.09,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 5
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   7093,
+   7099,
+   7114,
+   7115,
+   7118,
+   7124,
+   7126,
+   7128
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 575,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.9,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1925.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 1733.7,
+    "p50": 3.63,
+    "p95": 6.76,
+    "p99": 10.62,
+    "max": 40.9,
+    "thu_lai": 0,
+    "dang_do": 7
+   },
+   "ghi": {
+    "tps": 191.4,
+    "p50": 4.06,
+    "p95": 7.24,
+    "p99": 15.32,
+    "max": 39.8,
+    "thu_lai": 68,
+    "dang_do": 1
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.18,
+  "loi": {
+   "pg_ssi": 64,
+   "pg_cap_nhat_dong_thoi": 4
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 51,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 13
+  },
+  "commit_moi_khach": [
+   7210,
+   7212,
+   7213,
+   7217,
+   7218,
+   7221,
+   7227,
+   7235
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 575,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 946.9,
+  "theo_loai": {
+   "doc": {
+    "tps": 476.8,
+    "p50": 10.31,
+    "p95": 19.07,
+    "p99": 23.27,
+    "max": 130.9,
+    "thu_lai": 0,
+    "dang_do": 4
+   },
+   "ghi": {
+    "tps": 470.1,
+    "p50": 4.68,
+    "p95": 12.65,
+    "p99": 16.61,
+    "max": 122.7,
+    "thu_lai": 0,
+    "dang_do": 4
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   3478,
+   3492,
+   3518,
+   3542,
+   3581,
+   3583,
+   3602,
+   3611
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 112418,
+   "Innodb_row_lock_waits": 33570,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1845.3,
+  "theo_loai": {
+   "doc": {
+    "tps": 925.3,
+    "p50": 3.56,
+    "p95": 6.42,
+    "p99": 10.34,
+    "max": 33.1,
+    "thu_lai": 0,
+    "dang_do": 2
+   },
+   "ghi": {
+    "tps": 920.1,
+    "p50": 4.27,
+    "p95": 7.22,
+    "p99": 10.94,
+    "max": 27.4,
+    "thu_lai": 63,
+    "dang_do": 6
+   }
+  },
+  "thu_lai_tren_1000_commit": 1.14,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 63
+  },
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   6900,
+   6902,
+   6914,
+   6918,
+   6927,
+   6930,
+   6931,
+   6938
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 576,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "pg",
+  "muc": "SERIALIZABLE",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 1854.1,
+  "theo_loai": {
+   "doc": {
+    "tps": 929.4,
+    "p50": 3.61,
+    "p95": 6.16,
+    "p99": 8.98,
+    "max": 33.5,
+    "thu_lai": 40,
+    "dang_do": 3
+   },
+   "ghi": {
+    "tps": 924.7,
+    "p50": 4.31,
+    "p95": 6.98,
+    "p99": 9.62,
+    "max": 31.9,
+    "thu_lai": 137,
+    "dang_do": 5
+   }
+  },
+  "thu_lai_tren_1000_commit": 3.18,
+  "loi": {
+   "pg_cap_nhat_dong_thoi": 55,
+   "pg_ssi": 122
+  },
+  "ly_do_ssi": {
+   "Reason code: Canceled on commit attempt with conflict in from prepared pivot.": 61,
+   "Reason code: Canceled on conflict out to pivot N, during read.": 40,
+   "Reason code: Canceled on identification as a pivot, during commit attempt.": 21
+  },
+  "commit_moi_khach": [
+   6948,
+   6948,
+   6948,
+   6950,
+   6952,
+   6958,
+   6958,
+   6961
+  ],
+  "dang_do_luc_het_gio": 8,
+  "phien_cho_khoa_tb": 0.005,
+  "so_mau": 576,
+  "may_chu": {},
+  "lan": 4
+ },
+ {
+  "he": "my",
+  "muc": "REPEATABLE READ",
+  "so_khach": 8,
+  "tham_so": {
+   "ty_le_doc": 0.5,
+   "N": 1000
+  },
+  "thoi_gian": 30.0,
+  "tps": 2538.8,
+  "theo_loai": {
+   "doc": {
+    "tps": 1276.5,
+    "p50": 1.4,
+    "p95": 2.25,
+    "p99": 2.93,
+    "max": 16.2,
+    "thu_lai": 0,
+    "dang_do": 2
+   },
+   "ghi": {
+    "tps": 1262.3,
+    "p50": 4.48,
+    "p95": 6.6,
+    "p99": 15.27,
+    "max": 50.0,
+    "thu_lai": 0,
+    "dang_do": 5
+   }
+  },
+  "thu_lai_tren_1000_commit": 0.0,
+  "loi": {},
+  "ly_do_ssi": {},
+  "commit_moi_khach": [
+   9406,
+   9420,
+   9457,
+   9511,
+   9540,
+   9567,
+   9609,
+   9653
+  ],
+  "dang_do_luc_het_gio": 7,
+  "phien_cho_khoa_tb": 0.0,
+  "so_mau": 0,
+  "may_chu": {
+   "Innodb_row_lock_time": 456,
+   "Innodb_row_lock_waits": 200,
+   "lock_deadlocks": 0,
+   "lock_timeouts": 0
+  },
+  "lan": 4
+ }
+]

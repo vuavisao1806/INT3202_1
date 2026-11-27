@@ -1,0 +1,6 @@
+config,hot,workers,reps,tps,tps_min,tps_max,norm_own_baseline,vs_pg_ssi,abort_rate_pct,abort_causes,requests_failed,lock_wait_count,lock_wait_time_ms,cpu_busy_pct,p95_all_ms,p95_BAL_ms,p95_DC_ms,p95_TS_ms,p95_AMG_ms,p95_WC_ms
+my-ser,100,4,1,1594.55,1594.55,1594.55,0.901,2.309,0.0,,0,199,79,43.0,4.841,1.987,5.404,3.89,5.997,6.601
+my-rr,100,4,1,1770.7,1770.7,1770.7,1.0,2.565,0.0,,0,144,62,44.2,3.983,1.891,3.315,3.446,4.817,4.034
+pg-ssi-noro,100,4,1,725.55,725.55,725.55,1.047,1.051,1.647,pg_40001_concurrent_update=240;pg_40001_rw_dependencies=3,0,14,140.0,41.0,9.632,5.888,6.445,6.943,13.616,8.832
+pg-ssi,100,4,1,690.45,690.45,690.45,0.996,1.0,1.561,pg_40001_concurrent_update=216;pg_40001_rw_dependencies=3,0,23,230.0,44.5,10.323,6.153,6.876,7.451,13.741,9.461
+pg-si,100,4,1,693.05,693.05,693.05,1.0,1.004,1.583,pg_40001_concurrent_update=223,0,20,200.0,43.4,10.356,6.313,6.99,7.682,14.896,9.887

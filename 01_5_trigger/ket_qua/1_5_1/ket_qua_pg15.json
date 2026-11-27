@@ -1,0 +1,145 @@
+{
+ "N": 15,
+ "mo_ta": "Đo thời gian hai tác vụ cập nhật (bien_the.TAC_VU) với từng cách đặt trigger (bien_the.PG / MY).\n\nMỗi lần đo: mở transaction, chạy UPDATE (bấm giờ riêng câu UPDATE, đã gồm thời gian chạy trigger),\nđếm số dòng nhật ký được ghi, rồi ROLLBACK để dữ liệu trở lại như cũ. Ở PostgreSQL chạy thêm VACUUM\nsau mỗi lần để dọn phiên bản dòng cũ. Một lần làm nóng cho mỗi cặp (tác vụ, cách) rồi đo N lần,\nthứ tự các cách được xoay vòng qua từng vòng.  Dùng: python 03_do.py [N] [file_json] [pg|my|all]",
+ "pg": {
+  "phien_ban": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "ket_qua": {
+   "A_mui_gio": {
+    "pg_khong": {
+     "ms": [
+      5667.6,
+      6098.3,
+      5666.2,
+      5601.4,
+      5770.9,
+      5610.0,
+      6541.1,
+      5996.2,
+      5943.3,
+      6133.4,
+      6405.4,
+      5984.8,
+      6114.7,
+      6179.5,
+      5904.2
+     ],
+     "so_dong": 1000000,
+     "nhat_ky": 0,
+     "trung_vi": 5984.8
+    },
+    "pg_kiem_tra": {
+     "ms": [
+      6412.4,
+      6326.1,
+      6415.3,
+      6277.7,
+      6348.7,
+      6834.0,
+      6729.4,
+      6668.6,
+      6875.1,
+      6780.1,
+      7163.0,
+      6718.8,
+      6781.0,
+      6803.2,
+      6716.4
+     ],
+     "so_dong": 1000000,
+     "nhat_ky": 0,
+     "trung_vi": 6718.8
+    },
+    "pg_when": {
+     "ms": [
+      5848.0,
+      5762.6,
+      5785.6,
+      5726.2,
+      5740.1,
+      5993.5,
+      6102.2,
+      6342.1,
+      6417.9,
+      6311.0,
+      5999.3,
+      6088.7,
+      6265.3,
+      6350.8,
+      6120.2
+     ],
+     "so_dong": 1000000,
+     "nhat_ky": 0,
+     "trung_vi": 6088.7
+    }
+   },
+   "B_dong_bo": {
+    "pg_khong": {
+     "ms": [
+      6104.9,
+      6653.7,
+      6148.5,
+      5948.5,
+      6177.4,
+      6037.2,
+      6481.7,
+      6083.3,
+      5899.0,
+      6363.8,
+      6143.9,
+      6001.6,
+      6686.2,
+      5921.6,
+      6012.0
+     ],
+     "so_dong": 1000000,
+     "nhat_ky": 0,
+     "trung_vi": 6104.9
+    },
+    "pg_kiem_tra": {
+     "ms": [
+      6988.1,
+      7053.4,
+      6774.6,
+      7181.7,
+      7024.8,
+      6937.1,
+      7735.2,
+      6865.0,
+      6950.1,
+      6923.4,
+      7043.1,
+      6974.1,
+      6870.6,
+      6996.3,
+      7344.0
+     ],
+     "so_dong": 1000000,
+     "nhat_ky": 45002,
+     "trung_vi": 6988.1
+    },
+    "pg_when": {
+     "ms": [
+      6862.0,
+      6516.4,
+      6563.5,
+      6536.1,
+      6724.0,
+      6503.5,
+      6492.6,
+      6541.2,
+      6479.4,
+      6546.7,
+      6484.3,
+      6411.5,
+      6596.4,
+      6596.3,
+      6401.9
+     ],
+     "so_dong": 1000000,
+     "nhat_ky": 45002,
+     "trung_vi": 6536.1
+    }
+   }
+  }
+ }
+}

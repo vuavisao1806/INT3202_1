@@ -1,0 +1,137 @@
+### PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | N = 20
+  [nóng] ghi_moi_dong khong: 53 ms, 100000 dòng, log 0
+  [nóng] ghi_moi_dong muc_dong: 267 ms, 100000 dòng, log 100000
+  [nóng] ghi_moi_dong muc_cau_lenh: 105 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 1 khong: 51 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 1 muc_dong: 251 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 1 muc_cau_lenh: 103 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 2 muc_dong: 290 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 2 muc_cau_lenh: 101 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 2 khong: 52 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 3 muc_cau_lenh: 98 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 3 khong: 50 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 3 muc_dong: 248 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 4 khong: 53 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 4 muc_dong: 251 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 4 muc_cau_lenh: 102 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 5 muc_dong: 248 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 5 muc_cau_lenh: 105 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 5 khong: 52 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 6 muc_cau_lenh: 96 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 6 khong: 49 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 6 muc_dong: 244 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 7 khong: 49 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 7 muc_dong: 246 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 7 muc_cau_lenh: 100 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 8 muc_dong: 246 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 8 muc_cau_lenh: 101 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 8 khong: 50 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 9 muc_cau_lenh: 99 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 9 khong: 55 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 9 muc_dong: 250 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 10 khong: 51 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 10 muc_dong: 244 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 10 muc_cau_lenh: 99 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 11 muc_dong: 261 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 11 muc_cau_lenh: 100 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 11 khong: 50 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 12 muc_cau_lenh: 109 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 12 khong: 51 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 12 muc_dong: 251 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 13 khong: 53 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 13 muc_dong: 321 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 13 muc_cau_lenh: 100 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 14 muc_dong: 256 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 14 muc_cau_lenh: 105 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 14 khong: 51 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 15 muc_cau_lenh: 103 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 15 khong: 52 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 15 muc_dong: 247 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 16 khong: 54 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 16 muc_dong: 247 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 16 muc_cau_lenh: 105 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 17 muc_dong: 259 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 17 muc_cau_lenh: 98 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 17 khong: 49 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 18 muc_cau_lenh: 107 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 18 khong: 52 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 18 muc_dong: 252 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 19 khong: 54 ms, 100000 dòng, log 0
+  ghi_moi_dong vòng 19 muc_dong: 255 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 19 muc_cau_lenh: 102 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 20 muc_dong: 248 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 20 muc_cau_lenh: 105 ms, 100000 dòng, log 100000
+  ghi_moi_dong vòng 20 khong: 52 ms, 100000 dòng, log 0
+  [nóng] chi_dong_doi khong: 60 ms, 100000 dòng, log 0
+  [nóng] chi_dong_doi muc_dong: 83 ms, 100000 dòng, log 5000
+  [nóng] chi_dong_doi muc_cau_lenh: 253 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 1 khong: 54 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 1 muc_dong: 94 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 1 muc_cau_lenh: 179 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 2 muc_dong: 81 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 2 muc_cau_lenh: 171 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 2 khong: 55 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 3 muc_cau_lenh: 175 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 3 khong: 55 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 3 muc_dong: 90 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 4 khong: 79 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 4 muc_dong: 84 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 4 muc_cau_lenh: 171 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 5 muc_dong: 85 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 5 muc_cau_lenh: 180 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 5 khong: 61 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 6 muc_cau_lenh: 179 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 6 khong: 54 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 6 muc_dong: 80 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 7 khong: 61 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 7 muc_dong: 81 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 7 muc_cau_lenh: 180 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 8 muc_dong: 81 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 8 muc_cau_lenh: 172 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 8 khong: 71 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 9 muc_cau_lenh: 172 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 9 khong: 56 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 9 muc_dong: 78 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 10 khong: 55 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 10 muc_dong: 79 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 10 muc_cau_lenh: 172 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 11 muc_dong: 84 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 11 muc_cau_lenh: 181 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 11 khong: 51 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 12 muc_cau_lenh: 169 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 12 khong: 56 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 12 muc_dong: 88 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 13 khong: 55 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 13 muc_dong: 82 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 13 muc_cau_lenh: 181 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 14 muc_dong: 86 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 14 muc_cau_lenh: 168 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 14 khong: 58 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 15 muc_cau_lenh: 172 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 15 khong: 56 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 15 muc_dong: 80 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 16 khong: 57 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 16 muc_dong: 100 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 16 muc_cau_lenh: 173 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 17 muc_dong: 82 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 17 muc_cau_lenh: 178 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 17 khong: 58 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 18 muc_cau_lenh: 171 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 18 khong: 54 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 18 muc_dong: 83 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 19 khong: 58 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 19 muc_dong: 85 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 19 muc_cau_lenh: 186 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 20 muc_dong: 83 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 20 muc_cau_lenh: 178 ms, 100000 dòng, log 5000
+  chi_dong_doi vòng 20 khong: 57 ms, 100000 dòng, log 0
+=== ghi_moi_dong: UPDATE upd SET val = val
+khong         trung vị    51.5 ms  tăng    0.0%  min   48.8  max   54.7  log 0
+muc_dong      trung vị   250.2 ms  tăng  385.3%  min  243.7  max  320.9  log 100000
+muc_cau_lenh  trung vị   101.7 ms  tăng   97.2%  min   96.4  max  109.2  log 100000
+mức câu lệnh nhanh hơn mức dòng: 20 / 20 | mức dòng chậm hơn không trigger: 20 | mức câu lệnh chậm hơn không trigger: 20
+=== chi_dong_doi: UPDATE upd SET val = CASE WHEN id % 20 = 0 THEN upper(val) ELSE val END
+khong         trung vị    56.5 ms  tăng    0.0%  min   51.3  max   79.0  log 0
+muc_dong      trung vị    82.8 ms  tăng   46.5%  min   78.3  max  100.1  log 5000
+muc_cau_lenh  trung vị   173.8 ms  tăng  207.6%  min  168.3  max  185.9  log 5000
+mức câu lệnh nhanh hơn mức dòng: 0 / 20 | mức dòng chậm hơn không trigger: 20 | mức câu lệnh chậm hơn không trigger: 20

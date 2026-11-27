@@ -1,0 +1,152 @@
+63 lượt chạy, ước tính ~1.5 giờ. Kết quả: results/20261127-091546
+  ▶ pg-si RO=0% workers=4 rep=1/3
+    TPS=3199.9 abort=0.0005% {'pg_40001_concurrent_update': 1} failed=0 lock_waits=0 cpu=30.1% p95={'NO': 4.013, 'PAY': 0.671, 'CC': 1.141, 'DLVY': 6.782, 'OS': None, 'SL': None} reset=0.4s
+  ▶ pg-si RO=0% workers=4 rep=2/3
+    TPS=3223.5 abort=0.0031% {'pg_40001_concurrent_update': 6} failed=0 lock_waits=0 cpu=29.7% p95={'NO': 3.96, 'PAY': 0.669, 'CC': 1.156, 'DLVY': 6.747, 'OS': None, 'SL': None} reset=0.5s
+  ▶ pg-si RO=0% workers=4 rep=3/3
+    TPS=3243.3 abort=0.0046% {'pg_40001_concurrent_update': 9} failed=0 lock_waits=0 cpu=29.5% p95={'NO': 3.969, 'PAY': 0.684, 'CC': 1.152, 'DLVY': 6.81, 'OS': None, 'SL': None} reset=0.5s
+  ▶ pg-si RO=std% workers=4 rep=1/3
+    TPS=3442.8 abort=0.0044% {'pg_40001_concurrent_update': 9} failed=0 lock_waits=0 cpu=29.6% p95={'NO': 3.863, 'PAY': 0.602, 'CC': 1.02, 'DLVY': 6.57, 'OS': 0.71, 'SL': 1.44} reset=0.5s
+  ▶ pg-si RO=std% workers=4 rep=2/3
+    TPS=3385.8 abort=0.003% {'pg_40001_concurrent_update': 6} failed=0 lock_waits=0 cpu=29.7% p95={'NO': 3.921, 'PAY': 0.643, 'CC': 1.116, 'DLVY': 6.662, 'OS': 0.753, 'SL': 1.472} reset=0.5s
+  ▶ pg-si RO=std% workers=4 rep=3/3
+    TPS=3337.9 abort=0.0035% {'pg_40001_concurrent_update': 7} failed=0 lock_waits=0 cpu=29.6% p95={'NO': 3.94, 'PAY': 0.648, 'CC': 1.129, 'DLVY': 6.703, 'OS': 0.76, 'SL': 1.464} reset=0.5s
+  ▶ pg-si RO=20% workers=4 rep=1/3
+    TPS=3581.8 abort=0.0019% {'pg_40001_concurrent_update': 4} failed=0 lock_waits=0 cpu=29.6% p95={'NO': 3.948, 'PAY': 0.644, 'CC': 1.105, 'DLVY': 6.694, 'OS': 0.682, 'SL': 1.261} reset=0.5s
+  ▶ pg-si RO=20% workers=4 rep=2/3
+    TPS=3503.3 abort=0.0057% {'pg_40001_concurrent_update': 12} failed=0 lock_waits=0 cpu=29.6% p95={'NO': 3.999, 'PAY': 0.678, 'CC': 1.147, 'DLVY': 6.822, 'OS': 0.713, 'SL': 1.287} reset=0.5s
+  ▶ pg-si RO=20% workers=4 rep=3/3
+    TPS=3504.2 abort=0.0024% {'pg_40001_concurrent_update': 5} failed=0 lock_waits=0 cpu=29.5% p95={'NO': 4.03, 'PAY': 0.69, 'CC': 1.148, 'DLVY': 6.783, 'OS': 0.713, 'SL': 1.297} reset=0.4s
+  ▶ pg-si RO=40% workers=4 rep=1/3
+    TPS=4171.8 abort=0.0024% {'pg_40001_concurrent_update': 6} failed=0 lock_waits=0 cpu=29.5% p95={'NO': 3.919, 'PAY': 0.611, 'CC': 0.988, 'DLVY': 6.658, 'OS': 0.534, 'SL': 1.148} reset=0.5s
+  ▶ pg-si RO=40% workers=4 rep=2/3
+    TPS=3962.9 abort=0.0042% {'pg_40001_concurrent_update': 10} failed=0 lock_waits=0 cpu=29.7% p95={'NO': 4.062, 'PAY': 0.699, 'CC': 1.156, 'DLVY': 7.023, 'OS': 0.611, 'SL': 1.185} reset=0.5s
+  ▶ pg-si RO=40% workers=4 rep=3/3
+    TPS=4045.2 abort=0.0008% {'pg_40001_concurrent_update': 2} failed=0 lock_waits=0 cpu=29.5% p95={'NO': 4.075, 'PAY': 0.642, 'CC': 1.077, 'DLVY': 6.82, 'OS': 0.561, 'SL': 1.18} reset=0.4s
+  ▶ pg-si RO=60% workers=4 rep=1/3
+    TPS=4608.8 abort=0.0011% {'pg_40001_concurrent_update': 3} failed=0 lock_waits=0 cpu=29.4% p95={'NO': 4.178, 'PAY': 0.731, 'CC': 1.144, 'DLVY': 7.326, 'OS': 0.564, 'SL': 1.122} reset=0.5s
+  ▶ pg-si RO=60% workers=4 rep=2/3
+    TPS=4630.9 abort=0.0014% {'pg_40001_concurrent_update': 4} failed=0 lock_waits=0 cpu=29.4% p95={'NO': 4.104, 'PAY': 0.679, 'CC': 1.099, 'DLVY': 6.879, 'OS': 0.54, 'SL': 1.126} reset=0.4s
+  ▶ pg-si RO=60% workers=4 rep=3/3
+    TPS=4764.7 abort=0.0014% {'pg_40001_concurrent_update': 4} failed=0 lock_waits=0 cpu=29.2% p95={'NO': 4.003, 'PAY': 0.686, 'CC': 1.124, 'DLVY': 6.968, 'OS': 0.538, 'SL': 1.084} reset=0.4s
+  ▶ pg-si RO=80% workers=4 rep=1/3
+    TPS=5855.7 abort=0.0009% {'pg_40001_concurrent_update': 3} failed=0 lock_waits=0 cpu=29.0% p95={'NO': 4.119, 'PAY': 0.723, 'CC': 1.083, 'DLVY': 7.128, 'OS': 0.505, 'SL': 1.058} reset=0.5s
+  ▶ pg-si RO=80% workers=4 rep=2/3
+    TPS=5881.1 abort=0.0%  failed=0 lock_waits=0 cpu=29.0% p95={'NO': 4.147, 'PAY': 0.748, 'CC': 1.13, 'DLVY': 6.998, 'OS': 0.504, 'SL': 1.042} reset=0.4s
+  ▶ pg-si RO=80% workers=4 rep=3/3
+    TPS=5821.2 abort=0.0003% {'pg_40001_concurrent_update': 1} failed=0 lock_waits=0 cpu=29.0% p95={'NO': 4.189, 'PAY': 0.744, 'CC': 1.107, 'DLVY': 7.412, 'OS': 0.508, 'SL': 1.06} reset=0.5s
+  ▶ pg-si RO=100% workers=4 rep=1/3
+    TPS=8716.9 abort=0.0%  failed=0 lock_waits=0 cpu=28.6% p95={'NO': None, 'PAY': None, 'CC': None, 'DLVY': None, 'OS': 0.465, 'SL': 0.918} reset=0.4s
+  ▶ pg-si RO=100% workers=4 rep=2/3
+    TPS=8940.9 abort=0.0%  failed=0 lock_waits=0 cpu=28.4% p95={'NO': None, 'PAY': None, 'CC': None, 'DLVY': None, 'OS': 0.453, 'SL': 0.895} reset=0.4s
+  ▶ pg-si RO=100% workers=4 rep=3/3
+    TPS=9008.6 abort=0.0%  failed=0 lock_waits=0 cpu=28.6% p95={'NO': None, 'PAY': None, 'CC': None, 'DLVY': None, 'OS': 0.448, 'SL': 0.888} reset=0.4s
+  ▶ pg-ssi RO=0% workers=4 rep=1/3
+    TPS=3233.7 abort=0.139% {'pg_40001_concurrent_update': 8, 'pg_40001_rw_dependencies': 262} failed=0 lock_waits=1 cpu=29.6% p95={'NO': 3.975, 'PAY': 0.614, 'CC': 1.051, 'DLVY': 6.911, 'OS': None, 'SL': None} reset=0.4s
+  ▶ pg-ssi RO=0% workers=4 rep=2/3
+    TPS=3179.9 abort=0.1842% {'pg_40001_concurrent_update': 8, 'pg_40001_rw_dependencies': 344} failed=0 lock_waits=1 cpu=29.7% p95={'NO': 4.025, 'PAY': 0.608, 'CC': 1.302, 'DLVY': 6.973, 'OS': None, 'SL': None} reset=0.5s
+  ▶ pg-ssi RO=0% workers=4 rep=3/3
+    TPS=3190.5 abort=0.1242% {'pg_40001_concurrent_update': 9, 'pg_40001_rw_dependencies': 229} failed=0 lock_waits=1 cpu=29.5% p95={'NO': 4.044, 'PAY': 0.618, 'CC': 1.065, 'DLVY': 6.997, 'OS': None, 'SL': None} reset=0.5s
+  ▶ pg-ssi RO=std% workers=4 rep=1/3
+    TPS=3300.7 abort=0.1513% {'pg_40001_concurrent_update': 3, 'pg_40001_rw_dependencies': 297} failed=0 lock_waits=0 cpu=29.7% p95={'NO': 3.999, 'PAY': 0.607, 'CC': 0.843, 'DLVY': 6.973, 'OS': 0.557, 'SL': 1.647} reset=0.5s
+  ▶ pg-ssi RO=std% workers=4 rep=2/3
+    TPS=3300.4 abort=0.1372% {'pg_40001_rw_dependencies': 266, 'pg_40001_concurrent_update': 6} failed=0 lock_waits=0 cpu=29.5% p95={'NO': 4.012, 'PAY': 0.61, 'CC': 0.834, 'DLVY': 7.095, 'OS': 0.549, 'SL': 1.648} reset=0.5s
+  ▶ pg-ssi RO=std% workers=4 rep=3/3
+    TPS=3134.7 abort=0.1566% {'pg_40001_rw_dependencies': 292, 'pg_40001_concurrent_update': 3} failed=0 lock_waits=0 cpu=30.1% p95={'NO': 4.191, 'PAY': 0.641, 'CC': 0.836, 'DLVY': 7.393, 'OS': 0.58, 'SL': 1.706} reset=0.5s
+  ▶ pg-ssi RO=20% workers=4 rep=1/3
+    TPS=3458.7 abort=0.2097% {'pg_40001_rw_dependencies': 425, 'pg_40001_concurrent_update': 11} failed=0 lock_waits=1 cpu=29.5% p95={'NO': 4.04, 'PAY': 0.647, 'CC': 1.11, 'DLVY': 7.126, 'OS': 0.664, 'SL': 1.429} reset=0.5s
+  ▶ pg-ssi RO=20% workers=4 rep=2/3
+    TPS=3602.4 abort=0.2013% {'pg_40001_rw_dependencies': 432, 'pg_40001_concurrent_update': 4} failed=0 lock_waits=0 cpu=29.5% p95={'NO': 3.908, 'PAY': 0.597, 'CC': 1.214, 'DLVY': 6.807, 'OS': 0.526, 'SL': 1.416} reset=0.5s
+  ▶ pg-ssi RO=20% workers=4 rep=3/3
+    TPS=3555.8 abort=0.1586% {'pg_40001_concurrent_update': 4, 'pg_40001_rw_dependencies': 335} failed=1 lock_waits=0 cpu=29.5% p95={'NO': 3.967, 'PAY': 0.619, 'CC': 1.02, 'DLVY': 6.941, 'OS': 0.595, 'SL': 1.419} reset=0.5s
+  ▶ pg-ssi RO=40% workers=4 rep=1/3
+    TPS=3923.2 abort=0.2306% {'pg_40001_rw_dependencies': 538, 'pg_40001_concurrent_update': 6} failed=0 lock_waits=0 cpu=29.5% p95={'NO': 4.064, 'PAY': 0.63, 'CC': 1.029, 'DLVY': 7.03, 'OS': 0.556, 'SL': 1.307} reset=0.5s
+  ▶ pg-ssi RO=40% workers=4 rep=2/3
+    TPS=4156.4 abort=0.113% {'pg_40001_rw_dependencies': 278, 'pg_40001_concurrent_update': 4} failed=0 lock_waits=1 cpu=29.3% p95={'NO': 3.87, 'PAY': 0.585, 'CC': 0.766, 'DLVY': 6.744, 'OS': 0.513, 'SL': 1.253} reset=0.4s
+  ▶ pg-ssi RO=40% workers=4 rep=3/3
+    TPS=4149.9 abort=0.142% {'pg_40001_concurrent_update': 5, 'pg_40001_rw_dependencies': 349} failed=1 lock_waits=2 cpu=29.3% p95={'NO': 3.915, 'PAY': 0.589, 'CC': 0.748, 'DLVY': 6.833, 'OS': 0.518, 'SL': 1.238} reset=0.5s
+  ▶ pg-ssi RO=60% workers=4 rep=1/3
+    TPS=4476.5 abort=0.1368% {'pg_40001_rw_dependencies': 365, 'pg_40001_concurrent_update': 3} failed=1 lock_waits=0 cpu=29.2% p95={'NO': 4.166, 'PAY': 0.679, 'CC': 1.104, 'DLVY': 7.125, 'OS': 0.548, 'SL': 1.267} reset=0.5s
+  ▶ pg-ssi RO=60% workers=4 rep=2/3
+    TPS=4741.9 abort=0.0731% {'pg_40001_rw_dependencies': 206, 'pg_40001_concurrent_update': 2} failed=0 lock_waits=1 cpu=29.2% p95={'NO': 3.968, 'PAY': 0.615, 'CC': 0.864, 'DLVY': 6.885, 'OS': 0.521, 'SL': 1.21} reset=0.4s
+  ▶ pg-ssi RO=60% workers=4 rep=3/3
+    TPS=4528.4 abort=0.1283% {'pg_40001_rw_dependencies': 344, 'pg_40001_concurrent_update': 5} failed=0 lock_waits=0 cpu=29.2% p95={'NO': 4.128, 'PAY': 0.674, 'CC': 1.1, 'DLVY': 7.093, 'OS': 0.544, 'SL': 1.248} reset=0.5s
+  ▶ pg-ssi RO=80% workers=4 rep=1/3
+    TPS=5470.0 abort=0.0417% {'pg_40001_rw_dependencies': 136, 'pg_40001_concurrent_update': 1} failed=0 lock_waits=0 cpu=29.0% p95={'NO': 4.256, 'PAY': 0.716, 'CC': 1.099, 'DLVY': 7.445, 'OS': 0.527, 'SL': 1.219} reset=0.4s
+  ▶ pg-ssi RO=80% workers=4 rep=2/3
+    TPS=5584.1 abort=0.0245% {'pg_40001_rw_dependencies': 82} failed=0 lock_waits=0 cpu=28.8% p95={'NO': 4.204, 'PAY': 0.712, 'CC': 1.093, 'DLVY': 7.347, 'OS': 0.52, 'SL': 1.177} reset=0.4s
+  ▶ pg-ssi RO=80% workers=4 rep=3/3
+    TPS=5590.1 abort=0.0438% {'pg_40001_rw_dependencies': 146, 'pg_40001_concurrent_update': 1} failed=0 lock_waits=0 cpu=29.1% p95={'NO': 4.19, 'PAY': 0.678, 'CC': 1.068, 'DLVY': 7.104, 'OS': 0.516, 'SL': 1.189} reset=0.5s
+  ▶ pg-ssi RO=100% workers=4 rep=1/3
+    TPS=8904.5 abort=0.0%  failed=0 lock_waits=0 cpu=28.6% p95={'NO': None, 'PAY': None, 'CC': None, 'DLVY': None, 'OS': 0.452, 'SL': 0.903} reset=0.4s
+  ▶ pg-ssi RO=100% workers=4 rep=2/3
+    TPS=9046.3 abort=0.0%  failed=0 lock_waits=0 cpu=28.4% p95={'NO': None, 'PAY': None, 'CC': None, 'DLVY': None, 'OS': 0.448, 'SL': 0.885} reset=0.4s
+  ▶ pg-ssi RO=100% workers=4 rep=3/3
+    TPS=9036.0 abort=0.0%  failed=0 lock_waits=0 cpu=28.5% p95={'NO': None, 'PAY': None, 'CC': None, 'DLVY': None, 'OS': 0.444, 'SL': 0.885} reset=0.4s
+  ▶ pg-ssi-noro RO=0% workers=4 rep=1/3
+    TPS=2799.3 abort=0.218% {'pg_40001_rw_dependencies': 359, 'pg_40001_concurrent_update': 8} failed=0 lock_waits=0 cpu=29.9% p95={'NO': 4.536, 'PAY': 0.698, 'CC': 1.177, 'DLVY': 7.828, 'OS': None, 'SL': None} reset=0.4s
+  ▶ pg-ssi-noro RO=0% workers=4 rep=2/3
+    TPS=3081.2 abort=0.1377% {'pg_40001_rw_dependencies': 249, 'pg_40001_concurrent_update': 6} failed=0 lock_waits=0 cpu=29.7% p95={'NO': 4.151, 'PAY': 0.63, 'CC': 1.11, 'DLVY': 7.167, 'OS': None, 'SL': None} reset=0.5s
+  ▶ pg-ssi-noro RO=0% workers=4 rep=3/3
+    TPS=3177.1 abort=0.143% {'pg_40001_concurrent_update': 6, 'pg_40001_rw_dependencies': 267} failed=0 lock_waits=2 cpu=29.6% p95={'NO': 4.047, 'PAY': 0.637, 'CC': 1.11, 'DLVY': 7.017, 'OS': None, 'SL': None} reset=0.5s
+  ▶ pg-ssi-noro RO=std% workers=4 rep=1/3
+    TPS=3352.6 abort=0.1454% {'pg_40001_concurrent_update': 6, 'pg_40001_rw_dependencies': 287} failed=0 lock_waits=0 cpu=29.6% p95={'NO': 3.937, 'PAY': 0.59, 'CC': 0.812, 'DLVY': 6.869, 'OS': 0.532, 'SL': 1.612} reset=0.5s
+  ▶ pg-ssi-noro RO=std% workers=4 rep=2/3
+    TPS=3274.4 abort=0.1723% {'pg_40001_concurrent_update': 6, 'pg_40001_rw_dependencies': 333} failed=0 lock_waits=0 cpu=29.6% p95={'NO': 4.02, 'PAY': 0.625, 'CC': 1.086, 'DLVY': 7.057, 'OS': 0.712, 'SL': 1.641} reset=0.5s
+  ▶ pg-ssi-noro RO=std% workers=4 rep=3/3
+    TPS=3328.0 abort=0.1605% {'pg_40001_rw_dependencies': 316, 'pg_40001_concurrent_update': 5} failed=0 lock_waits=0 cpu=29.8% p95={'NO': 3.962, 'PAY': 0.611, 'CC': 1.017, 'DLVY': 6.981, 'OS': 0.679, 'SL': 1.634} reset=0.5s
+  ▶ pg-ssi-noro RO=20% workers=4 rep=1/3
+    TPS=3672.3 abort=0.1713% {'pg_40001_concurrent_update': 7, 'pg_40001_rw_dependencies': 371} failed=0 lock_waits=0 cpu=29.5% p95={'NO': 3.893, 'PAY': 0.586, 'CC': 0.799, 'DLVY': 6.846, 'OS': 0.519, 'SL': 1.396} reset=0.5s
+  ▶ pg-ssi-noro RO=20% workers=4 rep=2/3
+    TPS=3576.7 abort=0.1884% {'pg_40001_rw_dependencies': 401, 'pg_40001_concurrent_update': 4} failed=0 lock_waits=0 cpu=29.7% p95={'NO': 3.949, 'PAY': 0.604, 'CC': 0.946, 'DLVY': 6.925, 'OS': 0.555, 'SL': 1.413} reset=0.5s
+  ▶ pg-ssi-noro RO=20% workers=4 rep=3/3
+    TPS=3604.2 abort=0.1906% {'pg_40001_concurrent_update': 8, 'pg_40001_rw_dependencies': 405} failed=0 lock_waits=0 cpu=29.4% p95={'NO': 3.927, 'PAY': 0.59, 'CC': 0.785, 'DLVY': 6.865, 'OS': 0.527, 'SL': 1.392} reset=0.5s
+  ▶ pg-ssi-noro RO=40% workers=4 rep=1/3
+    TPS=4017.0 abort=0.1644% {'pg_40001_concurrent_update': 4, 'pg_40001_rw_dependencies': 393} failed=0 lock_waits=0 cpu=29.4% p95={'NO': 4.002, 'PAY': 0.608, 'CC': 0.779, 'DLVY': 6.945, 'OS': 0.529, 'SL': 1.302} reset=0.5s
+  ▶ pg-ssi-noro RO=40% workers=4 rep=2/3
+    TPS=4063.4 abort=0.147% {'pg_40001_concurrent_update': 6, 'pg_40001_rw_dependencies': 353} failed=1 lock_waits=0 cpu=29.3% p95={'NO': 3.916, 'PAY': 0.606, 'CC': 0.972, 'DLVY': 6.804, 'OS': 0.532, 'SL': 1.293} reset=0.5s
+  ▶ pg-ssi-noro RO=40% workers=4 rep=3/3
+    TPS=3905.3 abort=0.2745% {'pg_40001_concurrent_update': 3, 'pg_40001_rw_dependencies': 642} failed=0 lock_waits=0 cpu=29.5% p95={'NO': 4.131, 'PAY': 0.633, 'CC': 0.958, 'DLVY': 7.145, 'OS': 0.547, 'SL': 1.312} reset=0.5s
+  ▶ pg-ssi-noro RO=60% workers=4 rep=1/3
+    TPS=4569.6 abort=0.1031% {'pg_40001_concurrent_update': 3, 'pg_40001_rw_dependencies': 280} failed=0 lock_waits=0 cpu=29.0% p95={'NO': 4.057, 'PAY': 0.64, 'CC': 1.077, 'DLVY': 7.032, 'OS': 0.529, 'SL': 1.257} reset=0.4s
+  ▶ pg-ssi-noro RO=60% workers=4 rep=2/3
+    TPS=4778.6 abort=0.1341% {'pg_40001_rw_dependencies': 384, 'pg_40001_concurrent_update': 1} failed=1 lock_waits=0 cpu=29.1% p95={'NO': 4.017, 'PAY': 0.602, 'CC': 0.718, 'DLVY': 6.886, 'OS': 0.513, 'SL': 1.156} reset=0.5s
+  ▶ pg-ssi-noro RO=60% workers=4 rep=3/3
+    TPS=4687.9 abort=0.1633% {'pg_40001_rw_dependencies': 460} failed=0 lock_waits=0 cpu=29.1% p95={'NO': 3.99, 'PAY': 0.619, 'CC': 0.997, 'DLVY': 6.838, 'OS': 0.516, 'SL': 1.214} reset=0.5s
+  ▶ pg-ssi-noro RO=80% workers=4 rep=1/3
+    TPS=5350.4 abort=0.0349% {'pg_40001_rw_dependencies': 112} failed=0 lock_waits=0 cpu=28.9% p95={'NO': 4.229, 'PAY': 0.736, 'CC': 1.123, 'DLVY': 7.269, 'OS': 0.528, 'SL': 1.236} reset=0.4s
+  ▶ pg-ssi-noro RO=80% workers=4 rep=2/3
+    TPS=5482.4 abort=0.062% {'pg_40001_rw_dependencies': 203, 'pg_40001_concurrent_update': 1} failed=0 lock_waits=0 cpu=29.0% p95={'NO': 4.173, 'PAY': 0.676, 'CC': 1.058, 'DLVY': 7.084, 'OS': 0.519, 'SL': 1.218} reset=0.5s
+  ▶ pg-ssi-noro RO=80% workers=4 rep=3/3
+    TPS=5138.6 abort=0.0577% {'pg_40001_rw_dependencies': 178} failed=0 lock_waits=0 cpu=29.0% p95={'NO': 4.421, 'PAY': 0.769, 'CC': 1.145, 'DLVY': 7.904, 'OS': 0.55, 'SL': 1.295} reset=0.4s
+  ▶ pg-ssi-noro RO=100% workers=4 rep=1/3
+    TPS=7877.8 abort=0.0%  failed=0 lock_waits=0 cpu=28.6% p95={'NO': None, 'PAY': None, 'CC': None, 'DLVY': None, 'OS': 0.48, 'SL': 1.051} reset=0.4s
+  ▶ pg-ssi-noro RO=100% workers=4 rep=2/3
+    TPS=7998.3 abort=0.0%  failed=0 lock_waits=0 cpu=28.5% p95={'NO': None, 'PAY': None, 'CC': None, 'DLVY': None, 'OS': 0.477, 'SL': 1.04} reset=0.4s
+  ▶ pg-ssi-noro RO=100% workers=4 rep=3/3
+    TPS=7847.2 abort=0.0%  failed=0 lock_waits=0 cpu=28.6% p95={'NO': None, 'PAY': None, 'CC': None, 'DLVY': None, 'OS': 0.483, 'SL': 1.052} reset=0.4s
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | ro_pct | workers | reps | tps | tps_min | tps_max | norm_own_baseline | norm_pg_si | abort_rate_pct | ser_fail_causes | requests_failed | lock_wait_count | lock_wait_time_ms | cpu_busy_pct | p95_all_ms | p95_NO_ms | p95_PAY_ms | p95_CC_ms | p95_DLVY_ms | p95_OS_ms | p95_SL_ms
+pg-si | 0 | 4 | 3 | 3223.53 | 3199.92 | 3243.33 | 1.0 | 1.0 | 0.003 | pg_40001_concurrent_update=16 | 0 | 0 | 0.0 | 29.7 | 3.845 | 3.969 | 0.671 | 1.152 | 6.782 | None | None
+pg-si | std | 4 | 3 | 3385.82 | 3337.95 | 3442.82 | 1.0 | 1.0 | 0.004 | pg_40001_concurrent_update=22 | 0 | 0 | 0.0 | 29.6 | 3.733 | 3.921 | 0.643 | 1.116 | 6.662 | 0.753 | 1.464
+pg-si | 20 | 4 | 3 | 3504.15 | 3503.33 | 3581.77 | 1.0 | 1.0 | 0.002 | pg_40001_concurrent_update=21 | 0 | 0 | 0.0 | 29.6 | 3.704 | 3.999 | 0.678 | 1.147 | 6.783 | 0.713 | 1.287
+pg-si | 40 | 4 | 3 | 4045.2 | 3962.95 | 4171.8 | 1.0 | 1.0 | 0.002 | pg_40001_concurrent_update=18 | 0 | 0 | 0.0 | 29.5 | 3.462 | 4.062 | 0.642 | 1.077 | 6.82 | 0.561 | 1.18
+pg-si | 60 | 4 | 3 | 4630.93 | 4608.77 | 4764.68 | 1.0 | 1.0 | 0.001 | pg_40001_concurrent_update=11 | 0 | 0 | 0.0 | 29.4 | 3.029 | 4.104 | 0.686 | 1.124 | 6.968 | 0.54 | 1.122
+pg-si | 80 | 4 | 3 | 5855.68 | 5821.22 | 5881.08 | 1.0 | 1.0 | 0.0 | pg_40001_concurrent_update=4 | 0 | 0 | 0.0 | 29.0 | 1.917 | 4.147 | 0.744 | 1.107 | 7.128 | 0.505 | 1.058
+pg-si | 100 | 4 | 3 | 8940.88 | 8716.92 | 9008.6 | 1.0 | 1.0 | 0.0 |  | 0 | 0 | 0.0 | 28.6 | 0.856 | None | None | None | None | 0.453 | 0.895
+pg-ssi | 0 | 4 | 3 | 3190.53 | 3179.88 | 3233.65 | 0.99 | 0.99 | 0.139 | pg_40001_concurrent_update=25;pg_40001_rw_dependencies=835 | 0 | 1 | 10.0 | 29.6 | 3.901 | 4.025 | 0.614 | 1.065 | 6.973 | None | None
+pg-ssi | std | 4 | 3 | 3300.45 | 3134.72 | 3300.73 | 0.975 | 0.975 | 0.151 | pg_40001_concurrent_update=12;pg_40001_rw_dependencies=855 | 0 | 0 | 0.0 | 29.7 | 3.825 | 4.012 | 0.61 | 0.836 | 7.095 | 0.557 | 1.648
+pg-ssi | 20 | 4 | 3 | 3555.85 | 3458.68 | 3602.38 | 1.015 | 1.015 | 0.201 | pg_40001_concurrent_update=19;pg_40001_rw_dependencies=1192 | 0 | 0 | 0.0 | 29.5 | 3.664 | 3.967 | 0.619 | 1.11 | 6.941 | 0.595 | 1.419
+pg-ssi | 40 | 4 | 3 | 4149.92 | 3923.22 | 4156.42 | 1.026 | 1.026 | 0.142 | pg_40001_concurrent_update=15;pg_40001_rw_dependencies=1165 | 0 | 1 | 10.0 | 29.3 | 3.349 | 3.915 | 0.589 | 0.766 | 6.833 | 0.518 | 1.253
+pg-ssi | 60 | 4 | 3 | 4528.43 | 4476.52 | 4741.85 | 0.978 | 0.978 | 0.128 | pg_40001_concurrent_update=10;pg_40001_rw_dependencies=915 | 0 | 0 | 0.0 | 29.2 | 3.014 | 4.128 | 0.674 | 1.1 | 7.093 | 0.544 | 1.248
+pg-ssi | 80 | 4 | 3 | 5584.07 | 5469.98 | 5590.08 | 0.954 | 0.954 | 0.042 | pg_40001_concurrent_update=2;pg_40001_rw_dependencies=364 | 0 | 0 | 0.0 | 29.0 | 1.929 | 4.204 | 0.712 | 1.093 | 7.347 | 0.52 | 1.189
+pg-ssi | 100 | 4 | 3 | 9036.0 | 8904.45 | 9046.27 | 1.011 | 1.011 | 0.0 |  | 0 | 0 | 0.0 | 28.5 | 0.847 | None | None | None | None | 0.448 | 0.885
+pg-ssi-noro | 0 | 4 | 3 | 3081.25 | 2799.3 | 3177.13 | 0.956 | 0.956 | 0.143 | pg_40001_concurrent_update=20;pg_40001_rw_dependencies=875 | 0 | 0 | 0.0 | 29.7 | 4.019 | 4.151 | 0.637 | 1.11 | 7.167 | None | None
+pg-ssi-noro | std | 4 | 3 | 3327.98 | 3274.37 | 3352.6 | 0.983 | 0.983 | 0.161 | pg_40001_concurrent_update=17;pg_40001_rw_dependencies=936 | 0 | 0 | 0.0 | 29.6 | 3.791 | 3.962 | 0.611 | 1.017 | 6.981 | 0.679 | 1.634
+pg-ssi-noro | 20 | 4 | 3 | 3604.25 | 3576.67 | 3672.32 | 1.029 | 1.029 | 0.188 | pg_40001_concurrent_update=19;pg_40001_rw_dependencies=1177 | 0 | 0 | 0.0 | 29.5 | 3.632 | 3.927 | 0.59 | 0.799 | 6.865 | 0.527 | 1.396
+pg-ssi-noro | 40 | 4 | 3 | 4016.98 | 3905.28 | 4063.42 | 0.993 | 0.993 | 0.164 | pg_40001_concurrent_update=13;pg_40001_rw_dependencies=1388 | 0 | 0 | 0.0 | 29.4 | 3.425 | 4.002 | 0.608 | 0.958 | 6.945 | 0.532 | 1.302
+pg-ssi-noro | 60 | 4 | 3 | 4687.88 | 4569.62 | 4778.57 | 1.012 | 1.012 | 0.134 | pg_40001_concurrent_update=4;pg_40001_rw_dependencies=1124 | 0 | 0 | 0.0 | 29.1 | 2.943 | 4.017 | 0.619 | 0.997 | 6.886 | 0.516 | 1.214
+pg-ssi-noro | 80 | 4 | 3 | 5350.45 | 5138.55 | 5482.43 | 0.914 | 0.914 | 0.058 | pg_40001_concurrent_update=1;pg_40001_rw_dependencies=493 | 0 | 0 | 0.0 | 29.0 | 1.956 | 4.229 | 0.736 | 1.123 | 7.269 | 0.528 | 1.236
+pg-ssi-noro | 100 | 4 | 3 | 7877.8 | 7847.2 | 7998.27 | 0.881 | 0.881 | 0.0 |  | 0 | 0 | 0.0 | 28.6 | 1.002 | None | None | None | None | 0.48 | 1.051
+[pg] đã xóa tpcc_run, tpcc_base

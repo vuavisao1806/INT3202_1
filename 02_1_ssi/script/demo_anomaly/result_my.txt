@@ -1,0 +1,35 @@
+
+=== my-rr: MySQL/InnoDB REPEATABLE READ, autocommit=0 ===
+         0 ms  T1  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
+       204 ms  T2  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
+       404 ms  T1  ✔ UPDATE doctors SET on_call = FALSE WHERE name = 'Alice'
+       605 ms  T2  ✔ UPDATE doctors SET on_call = FALSE WHERE name = 'Bob'
+       806 ms  T1  ✔ COMMIT
+      1007 ms  T2  ✔ COMMIT
+  Kết quả cuối: (('Alice', 0), ('Bob', 0))  →  ❌ VI PHẠM: 0 bác sĩ trực
+
+=== my-ser: MySQL/InnoDB SERIALIZABLE, autocommit=0 ===
+         0 ms  T1  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
+       202 ms  T2  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
+      1402 ms  T1  ⏳ UPDATE doctors SET on_call = FALSE WHERE name = 'Alice'  →  ĐANG CHỜ KHÓA
+      1603 ms  T2  ✘ UPDATE doctors SET on_call = FALSE WHERE name = 'Bob'  →  deadlock(1213): (1213, 'Deadlock found when trying to get lock; try restarting transaction')
+      1804 ms  T1  ✔ UPDATE doctors SET on_call = FALSE WHERE name = 'Alice' (chờ 1202 ms)
+      1805 ms  T1  ✔ COMMIT
+      2005 ms  T2  ↻ chạy lại toàn bộ giao dịch (lần 1)
+      2006 ms  T2  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  1
+      2206 ms  T2  · chỉ còn 1 bác sĩ trực → Bob ở lại
+      2207 ms  T2  ✔ COMMIT
+  Kết quả cuối: (('Alice', 0), ('Bob', 1))  →  ✅ giữ được ràng buộc
+
+=== my-ser-ac1: MySQL/InnoDB SERIALIZABLE, autocommit=1 (mỗi câu là 1 giao dịch) ===
+         0 ms  T1  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
+       202 ms  T2  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
+       403 ms  T1  ✔ UPDATE doctors SET on_call = FALSE WHERE name = 'Alice'
+       604 ms  T2  ✔ UPDATE doctors SET on_call = FALSE WHERE name = 'Bob'
+  Kết quả cuối: (('Alice', 0), ('Bob', 0))  →  ❌ VI PHẠM: 0 bác sĩ trực
+
+=== Tóm tắt ===
+cấu hình    | giao dịch bị hủy                   | còn trực | kết luận
+my-rr       | không                              |    0     | ❌ VI PHẠM: 0 bác sĩ trực
+my-ser      | T2: deadlock(1213)                 |    1     | ✅ giữ được ràng buộc
+my-ser-ac1  | không                              |    0     | ❌ VI PHẠM: 0 bác sĩ trực

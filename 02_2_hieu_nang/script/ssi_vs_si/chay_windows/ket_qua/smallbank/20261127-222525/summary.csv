@@ -1,0 +1,6 @@
+config,hot,workers,reps,tps,tps_min,tps_max,norm_own_baseline,vs_pg_ssi,abort_rate_pct,abort_causes,requests_failed,lock_wait_count,lock_wait_time_ms,cpu_busy_pct,p95_all_ms,p95_BAL_ms,p95_DC_ms,p95_TS_ms,p95_AMG_ms,p95_WC_ms
+pg-si,10,4,1,526.85,526.85,526.85,1.0,0.988,16.598,pg_40001_concurrent_update=2086;pg_40P01_deadlock=11,0,230,2510.0,49.2,18.309,7.439,10.823,10.663,33.662,14.173
+pg-ssi,10,4,1,533.5,533.5,533.5,1.013,1.0,17.004,pg_40001_concurrent_update=2085;pg_40001_rw_dependencies=82;pg_40P01_deadlock=19,0,279,3330.0,44.0,18.363,6.787,10.869,10.804,35.555,14.288
+pg-ssi-noro,10,4,1,594.05,594.05,594.05,1.128,1.113,16.695,pg_40001_concurrent_update=2283;pg_40001_rw_dependencies=89;pg_40P01_deadlock=9,0,235,2590.0,43.2,15.73,5.85,9.026,9.287,30.111,11.991
+my-rr,10,4,1,1597.25,1597.25,1597.25,1.0,2.994,0.019,my_1213_deadlock=6,0,1534,739,50.2,4.524,2.281,3.596,3.794,5.594,4.531
+my-ser,10,4,1,1599.75,1599.75,1599.75,1.002,2.999,0.044,my_1213_deadlock=14,0,2339,1195,47.3,4.515,2.45,3.595,3.777,5.588,4.499

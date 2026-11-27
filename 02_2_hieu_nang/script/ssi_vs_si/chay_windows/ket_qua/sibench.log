@@ -1,0 +1,515 @@
+
+# [21:21:02] sibench_v0_n10_w1: rtt pg 0.73 ms, my 0.196 ms, pin 72% sạc, RAM trống 1.0 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 10 --workers 1 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-212103-disk
+  ▶ pg-si N=10 workers=1 rep=1/1
+    TPS=283.8  p95 Q=4.8 ms  p95 U=6.684 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10 workers=1 rep=1/1
+    TPS=271.6  p95 Q=5.14 ms  p95 U=6.83 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10 workers=1 rep=1/1
+    TPS=956.9  p95 Q=1.043 ms  p95 U=2.38 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10 workers=1 rep=1/1
+    TPS=1051.7  p95 Q=0.819 ms  p95 U=2.449 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 10 | 1 | 1 | 283.8 | 4.8 | 6.684 | 5.964 | 0 | 0 | 0 | 0 | 0.0
+pg-ssi | 10 | 1 | 1 | 271.65 | 5.14 | 6.83 | 6.336 | 0 | 0 | 0 | 0 | 0.0
+my-ser-ac0 | 10 | 1 | 1 | 956.9 | 1.043 | 2.38 | 1.974 | 0 | 0 | 0 | 0 | 0
+my-ser-ac1 | 10 | 1 | 1 | 1051.7 | 0.819 | 2.449 | 2.016 | 0 | 0 | 0 | 0 | 0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-212103-disk\runs.jsonl
+
+# [21:22:50] sibench_v0_n10_w4: rtt pg 1.266 ms, my 0.248 ms, pin 74% sạc, RAM trống 1.1 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 10 --workers 4 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-212251-disk
+  ▶ pg-si N=10 workers=4 rep=1/1
+    TPS=1174.7  p95 Q=4.121 ms  p95 U=8.053 ms  aborted=1407 {'pg_40001_concurrent_update': 1407}  lock_waits=145  failed=0
+  ▶ pg-ssi N=10 workers=4 rep=1/1
+    TPS=646.1  p95 Q=3.708 ms  p95 U=25.024 ms  aborted=14513 {'pg_40001_rw_dependencies': 13088, 'pg_40001_concurrent_update': 1425}  lock_waits=195  failed=147
+  ▶ my-ser-ac0 N=10 workers=4 rep=1/1
+    TPS=3264.2  p95 Q=1.243 ms  p95 U=2.97 ms  aborted=0   lock_waits=27249  failed=0
+  ▶ my-ser-ac1 N=10 workers=4 rep=1/1
+    TPS=4135.8  p95 Q=0.614 ms  p95 U=2.63 ms  aborted=0   lock_waits=179  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 10 | 4 | 1 | 1174.7 | 4.121 | 8.053 | 6.611 | 1407 | 1220 | 0 | 145 | 1500.0
+pg-ssi | 10 | 4 | 1 | 646.1 | 3.708 | 25.024 | 19.848 | 14513 | 4018 | 147 | 195 | 2020.0
+my-ser-ac0 | 10 | 4 | 1 | 3264.15 | 1.243 | 2.97 | 2.569 | 0 | 0 | 0 | 27249 | 5474
+my-ser-ac1 | 10 | 4 | 1 | 4135.8 | 0.614 | 2.63 | 2.149 | 0 | 0 | 0 | 179 | 21
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-212251-disk\runs.jsonl
+
+# [21:24:37] sibench_v0_n10_w16: rtt pg 0.637 ms, my 0.347 ms, pin 76% sạc, RAM trống 2.02 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 10 --workers 16 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-212438-disk
+  ▶ pg-si N=10 workers=16 rep=1/1
+    TPS=2603.4  p95 Q=4.843 ms  p95 U=25.576 ms  aborted=21880 {'pg_40001_concurrent_update': 21880}  lock_waits=2806  failed=81
+  ▶ pg-ssi N=10 workers=16 rep=1/1
+    TPS=779.0  p95 Q=5.475 ms  p95 U=45.758 ms  aborted=61718 {'pg_40001_rw_dependencies': 55714, 'pg_40001_concurrent_update': 6004}  lock_waits=1087  failed=3519
+  ▶ my-ser-ac0 N=10 workers=16 rep=1/1
+    TPS=8120.2  p95 Q=2.895 ms  p95 U=4.321 ms  aborted=0   lock_waits=204665  failed=0
+  ▶ my-ser-ac1 N=10 workers=16 rep=1/1
+    TPS=13181.2  p95 Q=0.566 ms  p95 U=3.371 ms  aborted=0   lock_waits=3548  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 10 | 16 | 1 | 2603.4 | 4.843 | 25.576 | 18.32 | 21880 | 9572 | 81 | 2806 | 33190.0
+pg-ssi | 10 | 16 | 1 | 778.95 | 5.475 | 45.758 | 38.019 | 61718 | 4932 | 3519 | 1087 | 11390.0
+my-ser-ac0 | 10 | 16 | 1 | 8120.25 | 2.895 | 4.321 | 3.873 | 0 | 0 | 0 | 204665 | 84665
+my-ser-ac1 | 10 | 16 | 1 | 13181.2 | 0.566 | 3.371 | 2.829 | 0 | 0 | 0 | 3548 | 558
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-212438-disk\runs.jsonl
+
+# [21:26:29] sibench_v0_n100_w1: rtt pg 0.793 ms, my 0.198 ms, pin 78% sạc, RAM trống 2.74 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 100 --workers 1 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-212630-disk
+  ▶ pg-si N=100 workers=1 rep=1/1
+    TPS=310.2  p95 Q=4.254 ms  p95 U=5.942 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=100 workers=1 rep=1/1
+    TPS=309.6  p95 Q=4.16 ms  p95 U=5.99 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=100 workers=1 rep=1/1
+    TPS=992.3  p95 Q=1.104 ms  p95 U=2.298 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=100 workers=1 rep=1/1
+    TPS=1105.8  p95 Q=0.815 ms  p95 U=2.185 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 100 | 1 | 1 | 310.2 | 4.254 | 5.942 | 5.409 | 0 | 0 | 0 | 0 | 0.0
+pg-ssi | 100 | 1 | 1 | 309.6 | 4.16 | 5.99 | 5.334 | 0 | 0 | 0 | 0 | 0.0
+my-ser-ac0 | 100 | 1 | 1 | 992.3 | 1.104 | 2.298 | 1.966 | 0 | 0 | 0 | 0 | 0
+my-ser-ac1 | 100 | 1 | 1 | 1105.85 | 0.815 | 2.185 | 1.813 | 0 | 0 | 0 | 0 | 0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-212630-disk\runs.jsonl
+
+# [21:28:16] sibench_v0_n100_w4: rtt pg 0.851 ms, my 0.287 ms, pin 80% sạc, RAM trống 2.33 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 100 --workers 4 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-212817-disk
+  ▶ pg-si N=100 workers=4 rep=1/1
+    TPS=1347.2  p95 Q=3.372 ms  p95 U=5.412 ms  aborted=150 {'pg_40001_concurrent_update': 150}  lock_waits=21  failed=0
+  ▶ pg-ssi N=100 workers=4 rep=1/1
+    TPS=1306.5  p95 Q=3.781 ms  p95 U=6.054 ms  aborted=173 {'pg_40001_rw_dependencies': 17, 'pg_40001_concurrent_update': 156}  lock_waits=17  failed=0
+  ▶ my-ser-ac0 N=100 workers=4 rep=1/1
+    TPS=3362.1  p95 Q=1.176 ms  p95 U=2.841 ms  aborted=0   lock_waits=26619  failed=0
+  ▶ my-ser-ac1 N=100 workers=4 rep=1/1
+    TPS=4023.5  p95 Q=0.63 ms  p95 U=2.679 ms  aborted=0   lock_waits=27  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 100 | 4 | 1 | 1347.15 | 3.372 | 5.412 | 4.86 | 150 | 149 | 0 | 21 | 210.0
+pg-ssi | 100 | 4 | 1 | 1306.45 | 3.781 | 6.054 | 5.361 | 173 | 168 | 0 | 17 | 170.0
+my-ser-ac0 | 100 | 4 | 1 | 3362.1 | 1.176 | 2.841 | 2.445 | 0 | 0 | 0 | 26619 | 4977
+my-ser-ac1 | 100 | 4 | 1 | 4023.5 | 0.63 | 2.679 | 2.248 | 0 | 0 | 0 | 27 | 2
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-212817-disk\runs.jsonl
+
+# [21:30:03] sibench_v0_n100_w16: rtt pg 0.795 ms, my 0.173 ms, pin 81% sạc, RAM trống 2.66 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 100 --workers 16 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-213004-disk
+  ▶ pg-si N=100 workers=16 rep=1/1
+    TPS=3530.5  p95 Q=4.612 ms  p95 U=9.821 ms  aborted=2196 {'pg_40001_concurrent_update': 2196}  lock_waits=348  failed=0
+  ▶ pg-ssi N=100 workers=16 rep=1/1
+    TPS=3515.1  p95 Q=5.788 ms  p95 U=10.377 ms  aborted=2310 {'pg_40001_rw_dependencies': 231, 'pg_40001_concurrent_update': 2079}  lock_waits=282  failed=0
+  ▶ my-ser-ac0 N=100 workers=16 rep=1/1
+    TPS=7555.0  p95 Q=3.385 ms  p95 U=4.122 ms  aborted=0   lock_waits=161627  failed=0
+  ▶ my-ser-ac1 N=100 workers=16 rep=1/1
+    TPS=12973.9  p95 Q=0.643 ms  p95 U=3.29 ms  aborted=0   lock_waits=377  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 100 | 16 | 1 | 3530.5 | 4.612 | 9.821 | 7.883 | 2196 | 2012 | 0 | 348 | 3630.0
+pg-ssi | 100 | 16 | 1 | 3515.05 | 5.788 | 10.377 | 8.821 | 2310 | 2144 | 0 | 282 | 2850.0
+my-ser-ac0 | 100 | 16 | 1 | 7555.0 | 3.385 | 4.122 | 3.834 | 0 | 0 | 0 | 161627 | 82983
+my-ser-ac1 | 100 | 16 | 1 | 12973.85 | 0.643 | 3.29 | 2.853 | 0 | 0 | 0 | 377 | 93
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-213004-disk\runs.jsonl
+
+# [21:31:55] sibench_v0_n1000_w1: rtt pg 0.809 ms, my 0.232 ms, pin 82% sạc, RAM trống 1.94 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 1000 --workers 1 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-213156-disk
+  ▶ pg-si N=1000 workers=1 rep=1/1
+    TPS=307.1  p95 Q=4.297 ms  p95 U=5.687 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=1000 workers=1 rep=1/1
+    TPS=192.9  p95 Q=6.398 ms  p95 U=9.181 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=1000 workers=1 rep=1/1
+    TPS=392.7  p95 Q=3.837 ms  p95 U=3.899 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=1000 workers=1 rep=1/1
+    TPS=591.8  p95 Q=1.908 ms  p95 U=3.1 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 1000 | 1 | 1 | 307.15 | 4.297 | 5.687 | 5.336 | 0 | 0 | 0 | 0 | 0.0
+pg-ssi | 1000 | 1 | 1 | 192.95 | 6.398 | 9.181 | 8.282 | 0 | 0 | 0 | 0 | 0.0
+my-ser-ac0 | 1000 | 1 | 1 | 392.7 | 3.837 | 3.899 | 3.873 | 0 | 0 | 0 | 0 | 0
+my-ser-ac1 | 1000 | 1 | 1 | 591.75 | 1.908 | 3.1 | 2.737 | 0 | 0 | 0 | 0 | 0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-213156-disk\runs.jsonl
+
+# [21:33:45] sibench_v0_n1000_w4: rtt pg 1.753 ms, my 0.548 ms, pin 81% PIN, RAM trống 0.87 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 1000 --workers 4 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-213347-disk
+  ▶ pg-si N=1000 workers=4 rep=1/1
+    TPS=642.7  p95 Q=8.702 ms  p95 U=11.335 ms  aborted=6 {'pg_40001_concurrent_update': 6}  lock_waits=0  failed=0
+  ▶ pg-ssi N=1000 workers=4 rep=1/1
+    TPS=682.9  p95 Q=7.994 ms  p95 U=10.661 ms  aborted=55 {'pg_40001_rw_dependencies': 47, 'pg_40001_concurrent_update': 8}  lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=1000 workers=4 rep=1/1
+    TPS=1125.9  p95 Q=6.461 ms  p95 U=5.565 ms  aborted=0   lock_waits=10588  failed=0
+  ▶ my-ser-ac1 N=1000 workers=4 rep=1/1
+    TPS=2126.9  p95 Q=1.918 ms  p95 U=4.331 ms  aborted=0   lock_waits=2  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 1000 | 4 | 1 | 642.7 | 8.702 | 11.335 | 10.39 | 6 | 6 | 0 | 0 | 0.0
+pg-ssi | 1000 | 4 | 1 | 682.9 | 7.994 | 10.661 | 9.672 | 55 | 55 | 0 | 0 | 0.0
+my-ser-ac0 | 1000 | 4 | 1 | 1125.9 | 6.461 | 5.565 | 6.095 | 0 | 0 | 0 | 10588 | 9126
+my-ser-ac1 | 1000 | 4 | 1 | 2126.95 | 1.918 | 4.331 | 3.508 | 0 | 0 | 0 | 2 | 0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-213347-disk\runs.jsonl
+
+# [21:35:40] sibench_v0_n1000_w16: rtt pg 2.004 ms, my 0.639 ms, pin 78% PIN, RAM trống 1.08 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 1000 --workers 16 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-213543-disk
+  ▶ pg-si N=1000 workers=16 rep=1/1
+    TPS=2252.7  p95 Q=10.606 ms  p95 U=13.362 ms  aborted=126 {'pg_40001_concurrent_update': 126}  lock_waits=20  failed=0
+  ▶ pg-ssi N=1000 workers=16 rep=1/1
+    TPS=1873.3  p95 Q=14.086 ms  p95 U=17.051 ms  aborted=232 {'pg_40001_rw_dependencies': 144, 'pg_40001_concurrent_update': 88}  lock_waits=18  failed=0
+  ▶ my-ser-ac0 N=1000 workers=16 rep=1/1
+    TPS=1428.1  p95 Q=26.666 ms  p95 U=16.72 ms  aborted=0   lock_waits=30110  failed=0
+  ▶ my-ser-ac1 N=1000 workers=16 rep=1/1
+    TPS=8780.8  p95 Q=1.588 ms  p95 U=3.896 ms  aborted=0   lock_waits=25  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 1000 | 16 | 1 | 2252.7 | 10.606 | 13.362 | 12.235 | 126 | 123 | 0 | 20 | 200.0
+pg-ssi | 1000 | 16 | 1 | 1873.3 | 14.086 | 17.051 | 15.777 | 232 | 218 | 0 | 18 | 180.0
+my-ser-ac0 | 1000 | 16 | 1 | 1428.1 | 26.666 | 16.72 | 23.726 | 0 | 0 | 0 | 30110 | 130083
+my-ser-ac1 | 1000 | 16 | 1 | 8780.8 | 1.588 | 3.896 | 3.401 | 0 | 0 | 0 | 25 | 2
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-213543-disk\runs.jsonl
+
+# [21:37:53] sibench_v0_n10000_w1: rtt pg 2.186 ms, my 0.876 ms, pin 73% PIN, RAM trống 1.34 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 10000 --workers 1 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-213755-disk
+  ▶ pg-si N=10000 workers=1 rep=1/1
+    TPS=130.4  p95 Q=10.936 ms  p95 U=11.803 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10000 workers=1 rep=1/1
+    TPS=123.2  p95 Q=11.612 ms  p95 U=11.969 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10000 workers=1 rep=1/1
+    TPS=135.8  p95 Q=19.239 ms  p95 U=4.3 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac1 N=10000 workers=1 rep=1/1
+    TPS=313.2  p95 Q=6.571 ms  p95 U=3.191 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 10000 | 1 | 1 | 130.45 | 10.936 | 11.803 | 11.512 | 0 | 0 | 0 | 0 | 0.0
+pg-ssi | 10000 | 1 | 1 | 123.2 | 11.612 | 11.969 | 11.737 | 0 | 0 | 0 | 0 | 0.0
+my-ser-ac0 | 10000 | 1 | 1 | 135.75 | 19.239 | 4.3 | 17.367 | 0 | 0 | 0 | 0 | 0
+my-ser-ac1 | 10000 | 1 | 1 | 313.2 | 6.571 | 3.191 | 5.919 | 0 | 0 | 0 | 0 | 0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-213755-disk\runs.jsonl
+
+# [21:39:46] sibench_v0_n10000_w4: rtt pg 2.205 ms, my 0.72 ms, pin 70% PIN, RAM trống 1.08 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 10000 --workers 4 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-213948-disk
+  ▶ pg-si N=10000 workers=4 rep=1/1
+    TPS=608.0  p95 Q=9.752 ms  p95 U=10.891 ms  aborted=1 {'pg_40001_concurrent_update': 1}  lock_waits=1  failed=0
+  ▶ pg-ssi N=10000 workers=4 rep=1/1
+    TPS=634.5  p95 Q=9.402 ms  p95 U=10.203 ms  aborted=32 {'pg_40001_rw_dependencies': 32}  lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10000 workers=4 rep=1/1
+    TPS=294.8  p95 Q=35.111 ms  p95 U=17.923 ms  aborted=0   lock_waits=2464  failed=0
+  ▶ my-ser-ac1 N=10000 workers=4 rep=1/1
+    TPS=1402.2  p95 Q=5.518 ms  p95 U=3.122 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 10000 | 4 | 1 | 608.05 | 9.752 | 10.891 | 10.356 | 1 | 1 | 0 | 1 | 10.0
+pg-ssi | 10000 | 4 | 1 | 634.45 | 9.402 | 10.203 | 9.846 | 32 | 32 | 0 | 0 | 0.0
+my-ser-ac0 | 10000 | 4 | 1 | 294.75 | 35.111 | 17.923 | 30.432 | 0 | 0 | 0 | 2464 | 15772
+my-ser-ac1 | 10000 | 4 | 1 | 1402.15 | 5.518 | 3.122 | 4.966 | 0 | 0 | 0 | 0 | 0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-213948-disk\runs.jsonl
+
+# [21:41:41] sibench_v0_n10000_w16: rtt pg 2.583 ms, my 0.819 ms, pin 67% PIN, RAM trống 1.07 GB
+# sibench pg-si pg-ssi my-ser-ac0 my-ser-ac1 --rows 10000 --workers 16 --warmup 5 --duration 20 --reps 1 --seed 42 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-214143-disk
+  ▶ pg-si N=10000 workers=16 rep=1/1
+    TPS=2178.8  p95 Q=9.711 ms  p95 U=11.469 ms  aborted=14 {'pg_40001_concurrent_update': 14}  lock_waits=1  failed=0
+  ▶ pg-ssi N=10000 workers=16 rep=1/1
+    TPS=2147.5  p95 Q=10.053 ms  p95 U=13.172 ms  aborted=1236 {'pg_40001_rw_dependencies': 1224, 'pg_40001_concurrent_update': 12}  lock_waits=4  failed=0
+  ▶ my-ser-ac0 N=10000 workers=16 rep=1/1
+    TPS=273.9  p95 Q=170.178 ms  p95 U=67.234 ms  aborted=0   lock_waits=4347  failed=0
+  ▶ my-ser-ac1 N=10000 workers=16 rep=1/1
+    TPS=3931.1  p95 Q=7.739 ms  p95 U=4.863 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+pg-si | 10000 | 16 | 1 | 2178.85 | 9.711 | 11.469 | 10.829 | 14 | 14 | 0 | 1 | 10.0
+pg-ssi | 10000 | 16 | 1 | 2147.5 | 10.053 | 13.172 | 11.735 | 1236 | 1134 | 0 | 4 | 40.0
+my-ser-ac0 | 10000 | 16 | 1 | 273.85 | 170.178 | 67.234 | 147.712 | 0 | 0 | 0 | 4347 | 121038
+my-ser-ac1 | 10000 | 16 | 1 | 3931.1 | 7.739 | 4.863 | 6.418 | 0 | 0 | 0 | 0 | 0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-214143-disk\runs.jsonl
+
+# [21:43:47] sibench_v1_n10000_w16: rtt pg 1.963 ms, my 0.647 ms, pin 62% PIN, RAM trống 1.57 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 10000 --workers 16 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-214349-disk
+  ▶ my-ser-ac1 N=10000 workers=16 rep=1/1
+    TPS=4037.8  p95 Q=6.959 ms  p95 U=4.792 ms  aborted=0   lock_waits=1  failed=0
+  ▶ my-ser-ac0 N=10000 workers=16 rep=1/1
+    TPS=265.8  p95 Q=170.362 ms  p95 U=73.201 ms  aborted=0   lock_waits=4388  failed=0
+  ▶ pg-ssi N=10000 workers=16 rep=1/1
+    TPS=2229.7  p95 Q=9.229 ms  p95 U=11.767 ms  aborted=863 {'pg_40001_rw_dependencies': 851, 'pg_40001_concurrent_update': 12}  lock_waits=2  failed=0
+  ▶ pg-si N=10000 workers=16 rep=1/1
+    TPS=2357.4  p95 Q=9.334 ms  p95 U=11.27 ms  aborted=10 {'pg_40001_concurrent_update': 10}  lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 10000 | 16 | 1 | 4037.75 | 6.959 | 4.792 | 6.243 | 0 | 0 | 0 | 1 | 0
+my-ser-ac0 | 10000 | 16 | 1 | 265.8 | 170.362 | 73.201 | 151.649 | 0 | 0 | 0 | 4388 | 124157
+pg-ssi | 10000 | 16 | 1 | 2229.7 | 9.229 | 11.767 | 10.538 | 863 | 800 | 0 | 2 | 20.0
+pg-si | 10000 | 16 | 1 | 2357.45 | 9.334 | 11.27 | 10.442 | 10 | 10 | 0 | 0 | 0.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-214349-disk\runs.jsonl
+
+# [21:45:53] sibench_v1_n10000_w4: rtt pg 2.487 ms, my 0.931 ms, pin 58% PIN, RAM trống 2.24 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 10000 --workers 4 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-214555-disk
+  ▶ my-ser-ac1 N=10000 workers=4 rep=1/1
+    TPS=1405.0  p95 Q=5.291 ms  p95 U=3.014 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10000 workers=4 rep=1/1
+    TPS=312.4  p95 Q=33.186 ms  p95 U=17.201 ms  aborted=0   lock_waits=2592  failed=0
+  ▶ pg-ssi N=10000 workers=4 rep=1/1
+    TPS=615.6  p95 Q=9.445 ms  p95 U=10.157 ms  aborted=19 {'pg_40001_rw_dependencies': 18, 'pg_40001_concurrent_update': 1}  lock_waits=0  failed=0
+  ▶ pg-si N=10000 workers=4 rep=1/1
+    TPS=602.4  p95 Q=9.584 ms  p95 U=10.611 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 10000 | 4 | 1 | 1405.05 | 5.291 | 3.014 | 4.868 | 0 | 0 | 0 | 0 | 0
+my-ser-ac0 | 10000 | 4 | 1 | 312.4 | 33.186 | 17.201 | 29.269 | 0 | 0 | 0 | 2592 | 16149
+pg-ssi | 10000 | 4 | 1 | 615.65 | 9.445 | 10.157 | 9.866 | 19 | 19 | 0 | 0 | 0.0
+pg-si | 10000 | 4 | 1 | 602.4 | 9.584 | 10.611 | 10.19 | 0 | 0 | 0 | 0 | 0.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-214555-disk\runs.jsonl
+
+# [21:47:48] sibench_v1_n10000_w1: rtt pg 2.145 ms, my 0.92 ms, pin 54% PIN, RAM trống 1.25 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 10000 --workers 1 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-214750-disk
+  ▶ my-ser-ac1 N=10000 workers=1 rep=1/1
+    TPS=334.5  p95 Q=6.358 ms  p95 U=3.051 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10000 workers=1 rep=1/1
+    TPS=144.1  p95 Q=18.762 ms  p95 U=4.145 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10000 workers=1 rep=1/1
+    TPS=118.4  p95 Q=11.613 ms  p95 U=12.528 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=10000 workers=1 rep=1/1
+    TPS=120.0  p95 Q=11.718 ms  p95 U=12.805 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 10000 | 1 | 1 | 334.5 | 6.358 | 3.051 | 5.625 | 0 | 0 | 0 | 0 | 0
+my-ser-ac0 | 10000 | 1 | 1 | 144.05 | 18.762 | 4.145 | 16.381 | 0 | 0 | 0 | 0 | 0
+pg-ssi | 10000 | 1 | 1 | 118.4 | 11.613 | 12.528 | 12.165 | 0 | 0 | 0 | 0 | 0.0
+pg-si | 10000 | 1 | 1 | 119.95 | 11.718 | 12.805 | 12.289 | 0 | 0 | 0 | 0 | 0.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-214750-disk\runs.jsonl
+
+# [21:49:41] sibench_v1_n1000_w16: rtt pg 2.325 ms, my 0.838 ms, pin 52% PIN, RAM trống 1.63 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 1000 --workers 16 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-214943-disk
+  ▶ my-ser-ac1 N=1000 workers=16 rep=1/1
+    TPS=7350.9  p95 Q=1.798 ms  p95 U=10.001 ms  aborted=0   lock_waits=24  failed=0
+  ▶ my-ser-ac0 N=1000 workers=16 rep=1/1
+    TPS=1463.0  p95 Q=26.827 ms  p95 U=15.045 ms  aborted=0   lock_waits=30297  failed=0
+  ▶ pg-ssi N=1000 workers=16 rep=1/1
+    TPS=2231.7  p95 Q=10.258 ms  p95 U=13.356 ms  aborted=180 {'pg_40001_rw_dependencies': 65, 'pg_40001_concurrent_update': 115}  lock_waits=24  failed=0
+  ▶ pg-si N=1000 workers=16 rep=1/1
+
+# [22:09:06] sibench_v1_n1000_w16: rtt pg 0.804 ms, my 0.361 ms, pin 30% sạc, RAM trống 0.95 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 1000 --workers 16 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-220907-disk
+  ▶ my-ser-ac1 N=1000 workers=16 rep=1/1
+    TPS=11659.5  p95 Q=0.905 ms  p95 U=3.249 ms  aborted=0   lock_waits=60  failed=0
+  ▶ my-ser-ac0 N=1000 workers=16 rep=1/1
+    TPS=2873.2  p95 Q=12.565 ms  p95 U=7.816 ms  aborted=0   lock_waits=57355  failed=0
+  ▶ pg-ssi N=1000 workers=16 rep=1/1
+    TPS=3507.2  p95 Q=5.036 ms  p95 U=7.785 ms  aborted=191 {'pg_40001_rw_dependencies': 12, 'pg_40001_concurrent_update': 179}  lock_waits=17  failed=0
+  ▶ pg-si N=1000 workers=16 rep=1/1
+    TPS=3522.6  p95 Q=5.524 ms  p95 U=8.247 ms  aborted=178 {'pg_40001_concurrent_update': 178}  lock_waits=28  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 1000 | 16 | 1 | 11659.45 | 0.905 | 3.249 | 2.864 | 0 | 0 | 0 | 60 | 3
+my-ser-ac0 | 1000 | 16 | 1 | 2873.25 | 12.565 | 7.816 | 11.259 | 0 | 0 | 0 | 57355 | 118219
+pg-ssi | 1000 | 16 | 1 | 3507.25 | 5.036 | 7.785 | 7.097 | 191 | 189 | 0 | 17 | 170.0
+pg-si | 1000 | 16 | 1 | 3522.6 | 5.524 | 8.247 | 7.364 | 178 | 178 | 0 | 28 | 280.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-220907-disk\runs.jsonl
+
+# [22:10:57] sibench_v1_n1000_w4: rtt pg 0.528 ms, my 0.129 ms, pin 33% sạc, RAM trống 1.3 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 1000 --workers 4 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-221058-disk
+  ▶ my-ser-ac1 N=1000 workers=4 rep=1/1
+    TPS=3741.9  p95 Q=0.86 ms  p95 U=2.644 ms  aborted=0   lock_waits=4  failed=0
+  ▶ my-ser-ac0 N=1000 workers=4 rep=1/1
+    TPS=2609.9  p95 Q=2.106 ms  p95 U=3.135 ms  aborted=0   lock_waits=15782  failed=0
+  ▶ pg-ssi N=1000 workers=4 rep=1/1
+    TPS=1386.5  p95 Q=3.027 ms  p95 U=4.973 ms  aborted=62 {'pg_40001_rw_dependencies': 40, 'pg_40001_concurrent_update': 22}  lock_waits=2  failed=0
+  ▶ pg-si N=1000 workers=4 rep=1/1
+    TPS=1439.7  p95 Q=2.855 ms  p95 U=4.735 ms  aborted=11 {'pg_40001_concurrent_update': 11}  lock_waits=1  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 1000 | 4 | 1 | 3741.9 | 0.86 | 2.644 | 2.183 | 0 | 0 | 0 | 4 | 0
+my-ser-ac0 | 1000 | 4 | 1 | 2609.9 | 2.106 | 3.135 | 2.687 | 0 | 0 | 0 | 15782 | 4265
+pg-ssi | 1000 | 4 | 1 | 1386.45 | 3.027 | 4.973 | 4.506 | 62 | 60 | 0 | 2 | 20.0
+pg-si | 1000 | 4 | 1 | 1439.7 | 2.855 | 4.735 | 4.349 | 11 | 11 | 0 | 1 | 10.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-221058-disk\runs.jsonl
+
+# [22:12:41] sibench_v1_n1000_w1: rtt pg 0.589 ms, my 0.1 ms, pin 36% sạc, RAM trống 1.58 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 1000 --workers 1 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-221242-disk
+  ▶ my-ser-ac1 N=1000 workers=1 rep=1/1
+    TPS=1269.4  p95 Q=0.872 ms  p95 U=1.981 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=1000 workers=1 rep=1/1
+    TPS=886.2  p95 Q=1.744 ms  p95 U=2.264 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=1000 workers=1 rep=1/1
+    TPS=248.3  p95 Q=5.418 ms  p95 U=7.351 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=1000 workers=1 rep=1/1
+    TPS=273.8  p95 Q=4.581 ms  p95 U=6.324 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 1000 | 1 | 1 | 1269.4 | 0.872 | 1.981 | 1.609 | 0 | 0 | 0 | 0 | 0
+my-ser-ac0 | 1000 | 1 | 1 | 886.25 | 1.744 | 2.264 | 2.091 | 0 | 0 | 0 | 0 | 0
+pg-ssi | 1000 | 1 | 1 | 248.35 | 5.418 | 7.351 | 6.697 | 0 | 0 | 0 | 0 | 0.0
+pg-si | 1000 | 1 | 1 | 273.75 | 4.581 | 6.324 | 5.809 | 0 | 0 | 0 | 0 | 0.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-221242-disk\runs.jsonl
+
+# [22:14:26] sibench_v1_n100_w16: rtt pg 1.429 ms, my 0.334 ms, pin 39% sạc, RAM trống 1.2 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 100 --workers 16 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-221427-disk
+  ▶ my-ser-ac1 N=100 workers=16 rep=1/1
+    TPS=10782.0  p95 Q=0.885 ms  p95 U=3.775 ms  aborted=0   lock_waits=310  failed=0
+  ▶ my-ser-ac0 N=100 workers=16 rep=1/1
+    TPS=5534.1  p95 Q=5.08 ms  p95 U=5.725 ms  aborted=0   lock_waits=121351  failed=0
+  ▶ pg-ssi N=100 workers=16 rep=1/1
+    TPS=1895.2  p95 Q=10.257 ms  p95 U=22.957 ms  aborted=15066 {'pg_40001_rw_dependencies': 14032, 'pg_40001_concurrent_update': 1034}  lock_waits=189  failed=759
+  ▶ pg-si N=100 workers=16 rep=1/1
+    TPS=3418.4  p95 Q=5.605 ms  p95 U=9.482 ms  aborted=1983 {'pg_40001_concurrent_update': 1983}  lock_waits=290  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 100 | 16 | 1 | 10782.05 | 0.885 | 3.775 | 3.286 | 0 | 0 | 0 | 310 | 18
+my-ser-ac0 | 100 | 16 | 1 | 5534.1 | 5.08 | 5.725 | 5.433 | 0 | 0 | 0 | 121351 | 93103
+pg-ssi | 100 | 16 | 1 | 1895.2 | 10.257 | 22.957 | 15.971 | 15066 | 2233 | 759 | 189 | 1900.0
+pg-si | 100 | 16 | 1 | 3418.4 | 5.605 | 9.482 | 8.038 | 1983 | 1814 | 0 | 290 | 2960.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-221427-disk\runs.jsonl
+
+# [22:16:21] sibench_v1_n100_w4: rtt pg 0.696 ms, my 0.298 ms, pin 43% sạc, RAM trống 1.51 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 100 --workers 4 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-221622-disk
+  ▶ my-ser-ac1 N=100 workers=4 rep=1/1
+    TPS=3777.7  p95 Q=0.689 ms  p95 U=2.905 ms  aborted=0   lock_waits=25  failed=0
+  ▶ my-ser-ac0 N=100 workers=4 rep=1/1
+    TPS=3186.2  p95 Q=1.396 ms  p95 U=2.969 ms  aborted=0   lock_waits=25255  failed=0
+  ▶ pg-ssi N=100 workers=4 rep=1/1
+    TPS=681.5  p95 Q=3.225 ms  p95 U=23.756 ms  aborted=15713 {'pg_40001_rw_dependencies': 15565, 'pg_40001_concurrent_update': 148}  lock_waits=21  failed=120
+  ▶ pg-si N=100 workers=4 rep=1/1
+    TPS=1315.0  p95 Q=3.919 ms  p95 U=5.905 ms  aborted=150 {'pg_40001_concurrent_update': 150}  lock_waits=14  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 100 | 4 | 1 | 3777.7 | 0.689 | 2.905 | 2.406 | 0 | 0 | 0 | 25 | 1
+my-ser-ac0 | 100 | 4 | 1 | 3186.25 | 1.396 | 2.969 | 2.599 | 0 | 0 | 0 | 25255 | 5224
+pg-ssi | 100 | 4 | 1 | 681.55 | 3.225 | 23.756 | 18.92 | 15713 | 4460 | 120 | 21 | 210.0
+pg-si | 100 | 4 | 1 | 1315.05 | 3.919 | 5.905 | 5.302 | 150 | 150 | 0 | 14 | 140.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-221622-disk\runs.jsonl
+
+# [22:18:08] sibench_v1_n100_w1: rtt pg 0.663 ms, my 0.296 ms, pin 46% sạc, RAM trống 1.36 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 100 --workers 1 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-221809-disk
+  ▶ my-ser-ac1 N=100 workers=1 rep=1/1
+    TPS=1050.5  p95 Q=0.909 ms  p95 U=2.317 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=100 workers=1 rep=1/1
+    TPS=824.8  p95 Q=1.425 ms  p95 U=2.705 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=100 workers=1 rep=1/1
+    TPS=304.1  p95 Q=4.368 ms  p95 U=6.049 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=100 workers=1 rep=1/1
+    TPS=288.8  p95 Q=5.009 ms  p95 U=6.401 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 100 | 1 | 1 | 1050.45 | 0.909 | 2.317 | 1.982 | 0 | 0 | 0 | 0 | 0
+my-ser-ac0 | 100 | 1 | 1 | 824.75 | 1.425 | 2.705 | 2.353 | 0 | 0 | 0 | 0 | 0
+pg-ssi | 100 | 1 | 1 | 304.1 | 4.368 | 6.049 | 5.567 | 0 | 0 | 0 | 0 | 0.0
+pg-si | 100 | 1 | 1 | 288.75 | 5.009 | 6.401 | 5.958 | 0 | 0 | 0 | 0 | 0.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-221809-disk\runs.jsonl
+
+# [22:19:55] sibench_v1_n10_w16: rtt pg 0.695 ms, my 0.267 ms, pin 49% sạc, RAM trống 2.23 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 10 --workers 16 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-221956-disk
+  ▶ my-ser-ac1 N=10 workers=16 rep=1/1
+    TPS=13566.7  p95 Q=0.557 ms  p95 U=3.171 ms  aborted=0   lock_waits=3595  failed=0
+  ▶ my-ser-ac0 N=10 workers=16 rep=1/1
+    TPS=7721.0  p95 Q=2.875 ms  p95 U=4.973 ms  aborted=0   lock_waits=191437  failed=0
+  ▶ pg-ssi N=10 workers=16 rep=1/1
+    TPS=721.8  p95 Q=6.74 ms  p95 U=54.457 ms  aborted=54848 {'pg_40001_rw_dependencies': 49568, 'pg_40001_concurrent_update': 5280}  lock_waits=1207  failed=3058
+  ▶ pg-si N=10 workers=16 rep=1/1
+    TPS=2400.7  p95 Q=5.393 ms  p95 U=27.294 ms  aborted=19822 {'pg_40001_concurrent_update': 19822}  lock_waits=2646  failed=82
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 10 | 16 | 1 | 13566.7 | 0.557 | 3.171 | 2.746 | 0 | 0 | 0 | 3595 | 446
+my-ser-ac0 | 10 | 16 | 1 | 7721.0 | 2.875 | 4.973 | 4.128 | 0 | 0 | 0 | 191437 | 79994
+pg-ssi | 10 | 16 | 1 | 721.8 | 6.74 | 54.457 | 42.447 | 54848 | 4417 | 3058 | 1207 | 12820.0
+pg-si | 10 | 16 | 1 | 2400.65 | 5.393 | 27.294 | 19.567 | 19822 | 8696 | 82 | 2646 | 32530.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-221956-disk\runs.jsonl
+
+# [22:21:49] sibench_v1_n10_w4: rtt pg 0.959 ms, my 0.31 ms, pin 52% sạc, RAM trống 2.47 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 10 --workers 4 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-222150-disk
+  ▶ my-ser-ac1 N=10 workers=4 rep=1/1
+    TPS=4098.6  p95 Q=0.631 ms  p95 U=2.626 ms  aborted=0   lock_waits=290  failed=0
+  ▶ my-ser-ac0 N=10 workers=4 rep=1/1
+    TPS=3315.9  p95 Q=1.185 ms  p95 U=2.906 ms  aborted=0   lock_waits=27480  failed=0
+  ▶ pg-ssi N=10 workers=4 rep=1/1
+    TPS=650.5  p95 Q=3.651 ms  p95 U=24.247 ms  aborted=14706 {'pg_40001_rw_dependencies': 13260, 'pg_40001_concurrent_update': 1446}  lock_waits=224  failed=151
+  ▶ pg-si N=10 workers=4 rep=1/1
+    TPS=1194.0  p95 Q=3.936 ms  p95 U=7.804 ms  aborted=1433 {'pg_40001_concurrent_update': 1433}  lock_waits=113  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 10 | 4 | 1 | 4098.55 | 0.631 | 2.626 | 2.175 | 0 | 0 | 0 | 290 | 13
+my-ser-ac0 | 10 | 4 | 1 | 3315.95 | 1.185 | 2.906 | 2.518 | 0 | 0 | 0 | 27480 | 5305
+pg-ssi | 10 | 4 | 1 | 650.45 | 3.651 | 24.247 | 19.544 | 14706 | 4137 | 151 | 224 | 2280.0
+pg-si | 10 | 4 | 1 | 1194.0 | 3.936 | 7.804 | 6.465 | 1433 | 1256 | 0 | 113 | 1140.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-222150-disk\runs.jsonl
+
+# [22:23:36] sibench_v1_n10_w1: rtt pg 0.991 ms, my 0.322 ms, pin 55% sạc, RAM trống 1.26 GB
+# sibench my-ser-ac1 my-ser-ac0 pg-ssi pg-si --rows 10 --workers 1 --warmup 5 --duration 20 --reps 1 --seed 43 --out ket_qua/sibench {}
+4 lượt chạy, ước tính ~0.0 giờ. Kết quả: ket_qua/sibench\20261127-222337-disk
+  ▶ my-ser-ac1 N=10 workers=1 rep=1/1
+    TPS=998.8  p95 Q=0.911 ms  p95 U=2.364 ms  aborted=0   lock_waits=0  failed=0
+  ▶ my-ser-ac0 N=10 workers=1 rep=1/1
+    TPS=865.3  p95 Q=1.303 ms  p95 U=2.597 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-ssi N=10 workers=1 rep=1/1
+    TPS=282.4  p95 Q=4.859 ms  p95 U=6.482 ms  aborted=0   lock_waits=0  failed=0
+  ▶ pg-si N=10 workers=1 rep=1/1
+    TPS=289.6  p95 Q=4.777 ms  p95 U=6.285 ms  aborted=0   lock_waits=0  failed=0
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | rows | workers | reps | committed_tps | p95_Q_ms | p95_U_ms | p95_all_ms | aborted_attempts | requests_retried | requests_failed | lock_wait_count | lock_wait_time_ms
+my-ser-ac1 | 10 | 1 | 1 | 998.75 | 0.911 | 2.364 | 2.018 | 0 | 0 | 0 | 0 | 0
+my-ser-ac0 | 10 | 1 | 1 | 865.3 | 1.303 | 2.597 | 2.273 | 0 | 0 | 0 | 0 | 0
+pg-ssi | 10 | 1 | 1 | 282.45 | 4.859 | 6.482 | 5.952 | 0 | 0 | 0 | 0 | 0.0
+pg-si | 10 | 1 | 1 | 289.65 | 4.777 | 6.285 | 5.831 | 0 | 0 | 0 | 0 | 0.0
+
+Chi tiết từng lượt: ket_qua/sibench\20261127-222337-disk\runs.jsonl

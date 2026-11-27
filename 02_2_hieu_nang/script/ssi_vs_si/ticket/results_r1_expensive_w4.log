@@ -1,0 +1,11 @@
+3 lượt chạy. Kết quả: results_predlock512/20261127-182106
+  ▶ pg-ssi mode=counter cost=expensive users=100000 workers=4 rep=1/3
+    total=33.486s req/s=2986.3 sale=29.412s tickets/s=1224.0 OVERSELL=0 {'bought': 36000, 'soldout': 63445, 'failed': 555} abort=23.3263% {'pg_40001_concurrent_update': 30254} wasted=52657ms lock_wait=210.0ms p95_buy=9.948 cpu=31.1% sellout={'diamond': 1.7464812269899994, 'gold': 8.528991205996135, 'silver': 16.199660435988335, 'bronze': 29.411754722998012}
+  ▶ pg-ssi mode=counter cost=expensive users=100000 workers=4 rep=2/3
+    total=33.651s req/s=2971.7 sale=29.75s tickets/s=1210.1 OVERSELL=0 {'bought': 36000, 'soldout': 63476, 'failed': 524} abort=23.2835% {'pg_40001_concurrent_update': 30191} wasted=52978ms lock_wait=250.0ms p95_buy=10.189 cpu=30.7% sellout={'diamond': 1.831031149980845, 'gold': 8.378913240972906, 'silver': 16.1201485049678, 'bronze': 29.74996250597178}
+  ▶ pg-ssi mode=counter cost=expensive users=100000 workers=4 rep=3/3
+    total=33.41s req/s=2993.1 sale=29.423s tickets/s=1223.5 OVERSELL=0 {'bought': 36000, 'soldout': 63486, 'failed': 514} abort=23.3821% {'pg_40001_concurrent_update': 30361} wasted=52390ms lock_wait=160.0ms p95_buy=10.038 cpu=30.8% sellout={'diamond': 1.8103718369966373, 'gold': 8.219472475990187, 'silver': 16.303859666979406, 'bronze': 29.42328455898678}
+
+=== Tóm tắt (trung vị qua các lần lặp) ===
+config | mode | cost | users | workers | reps | total_s | req_per_s | sale_phase_s | tickets_per_s_sale | sellout_diamond_s | sellout_gold_s | sellout_silver_s | sellout_bronze_s | oversell_total | oversell_diamond | oversell_gold | oversell_silver | oversell_bronze | bought | soldout | failed | attempts_per_req | abort_rate_pct | abort_causes | wasted_ms | lock_wait_count | lock_wait_ms | p50_buy_ms | p95_buy_ms | p99_buy_ms | p95_soldout_ms | cpu_busy_pct | truncated
+pg-ssi | counter | expensive | 100000 | 4 | 3 | 33.486 | 2986.3 | 29.423 | 1223.5 | 1.81 | 8.379 | 16.2 | 29.423 | 0 | 0 | 0 | 0 | 0 | 36000 | 63476 | 524 | 1.297 | 23.326 | pg_40001_concurrent_update=90806 | 52656.7 | 21 | 210.0 | 0.598 | 10.038 | 18.663 | 1.57 | 30.8 | False

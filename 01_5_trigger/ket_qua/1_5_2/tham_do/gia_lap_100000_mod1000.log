@@ -1,0 +1,39 @@
+### PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | N = 10
+  [nóng] chi_dong_doi khong: 60 ms, 100000 dòng, log 0
+  [nóng] chi_dong_doi muc_dong: 70 ms, 100000 dòng, log 100
+  [nóng] chi_dong_doi muc_cau_lenh: 239 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 1 khong: 56 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 1 muc_dong: 68 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 1 muc_cau_lenh: 173 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 2 muc_dong: 68 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 2 muc_cau_lenh: 174 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 2 khong: 53 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 3 muc_cau_lenh: 169 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 3 khong: 55 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 3 muc_dong: 68 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 4 khong: 53 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 4 muc_dong: 71 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 4 muc_cau_lenh: 168 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 5 muc_dong: 79 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 5 muc_cau_lenh: 302 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 5 khong: 67 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 6 muc_cau_lenh: 275 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 6 khong: 59 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 6 muc_dong: 84 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 7 khong: 56 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 7 muc_dong: 91 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 7 muc_cau_lenh: 171 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 8 muc_dong: 68 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 8 muc_cau_lenh: 173 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 8 khong: 59 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 9 muc_cau_lenh: 222 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 9 khong: 52 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 9 muc_dong: 69 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 10 khong: 53 ms, 100000 dòng, log 0
+  chi_dong_doi vòng 10 muc_dong: 74 ms, 100000 dòng, log 100
+  chi_dong_doi vòng 10 muc_cau_lenh: 163 ms, 100000 dòng, log 100
+=== chi_dong_doi: UPDATE upd SET val = CASE WHEN id % 1000 = 0 THEN upper(val) ELSE val END
+khong         trung vị    55.2 ms  tăng    0.0%  min   52.0  max   66.6  log 0
+muc_dong      trung vị    70.0 ms  tăng   26.6%  min   67.6  max   90.6  log 100
+muc_cau_lenh  trung vị   173.4 ms  tăng  213.8%  min  163.3  max  302.0  log 100
+mức câu lệnh nhanh hơn mức dòng: 0 / 10 | mức dòng chậm hơn không trigger: 10 | mức câu lệnh chậm hơn không trigger: 10

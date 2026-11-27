@@ -1,0 +1,65 @@
+{
+ "N": 10,
+ "so_dong": 100000,
+ "mod": 1000,
+ "phien_ban": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+ "ket_qua": {
+  "chi_dong_doi": {
+   "update": "UPDATE upd SET val = CASE WHEN id % 1000 = 0 THEN upper(val) ELSE val END",
+   "khong": {
+    "ms": [
+     56.4,
+     52.6,
+     54.8,
+     53.4,
+     66.6,
+     58.6,
+     55.7,
+     59.2,
+     52.0,
+     53.3
+    ],
+    "so_dong": 100000,
+    "log": 0,
+    "trung_vi": 55.25
+   },
+   "muc_dong": {
+    "ms": [
+     68.1,
+     68.0,
+     67.7,
+     70.9,
+     79.3,
+     83.7,
+     90.6,
+     67.6,
+     69.0,
+     74.3
+    ],
+    "so_dong": 100000,
+    "log": 100,
+    "trung_vi": 69.95
+   },
+   "muc_cau_lenh": {
+    "ms": [
+     173.4,
+     174.4,
+     169.0,
+     168.3,
+     302.0,
+     274.5,
+     171.1,
+     173.4,
+     221.7,
+     163.3
+    ],
+    "so_dong": 100000,
+    "log": 100,
+    "trung_vi": 173.4
+   },
+   "cau_lenh_nhanh_hon_dong": 0,
+   "dong_hon_khong": 10,
+   "cau_lenh_hon_khong": 10
+  }
+ }
+}

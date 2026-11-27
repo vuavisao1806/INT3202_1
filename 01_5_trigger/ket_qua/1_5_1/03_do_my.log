@@ -1,0 +1,30 @@
+### my: MySQL 26.7.0
+  [nóng] A_mui_gio my_khong: 50524 ms, 1000000 dòng, nhật ký 0
+  [nóng] A_mui_gio my_kiem_tra: 72760 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 1 my_khong: 54569 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 1 my_kiem_tra: 76354 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 2 my_kiem_tra: 70725 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 2 my_khong: 53799 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 3 my_khong: 54803 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 3 my_kiem_tra: 73421 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 4 my_kiem_tra: 68876 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 4 my_khong: 55947 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 5 my_khong: 60500 ms, 1000000 dòng, nhật ký 0
+  A_mui_gio vòng 5 my_kiem_tra: 71408 ms, 1000000 dòng, nhật ký 0
+  [nóng] B_dong_bo my_khong: 3485 ms, 45002 dòng, nhật ký 0
+  [nóng] B_dong_bo my_kiem_tra: 20694 ms, 45002 dòng, nhật ký 45002
+  B_dong_bo vòng 1 my_khong: 3125 ms, 45002 dòng, nhật ký 0
+  B_dong_bo vòng 1 my_kiem_tra: 17672 ms, 45002 dòng, nhật ký 45002
+  B_dong_bo vòng 2 my_kiem_tra: 14762 ms, 45002 dòng, nhật ký 45002
+  B_dong_bo vòng 2 my_khong: 3916 ms, 45002 dòng, nhật ký 0
+  B_dong_bo vòng 3 my_khong: 3175 ms, 45002 dòng, nhật ký 0
+  B_dong_bo vòng 3 my_kiem_tra: 20206 ms, 45002 dòng, nhật ký 45002
+  B_dong_bo vòng 4 my_kiem_tra: 20154 ms, 45002 dòng, nhật ký 45002
+  B_dong_bo vòng 4 my_khong: 3717 ms, 45002 dòng, nhật ký 0
+  B_dong_bo vòng 5 my_khong: 4169 ms, 45002 dòng, nhật ký 0
+  B_dong_bo vòng 5 my_kiem_tra: 14676 ms, 45002 dòng, nhật ký 45002
+=> A_mui_gio my_khong: trung vị 54803 ms, nhật ký 0
+=> A_mui_gio my_kiem_tra: trung vị 71408 ms, nhật ký 0
+=> B_dong_bo my_khong: trung vị 3717 ms, nhật ký 0
+=> B_dong_bo my_kiem_tra: trung vị 17672 ms, nhật ký 45002
+DA_LUU ket_qua_my.json

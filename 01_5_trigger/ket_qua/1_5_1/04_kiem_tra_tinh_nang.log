@@ -1,0 +1,171 @@
+{
+ "pg": {
+  "S1_file": {
+   "so_dong": 24,
+   "so_trigger": 4,
+   "so_ham": 1
+  },
+  "S2_nhat_ky": [
+   [
+    "customers",
+    "DELETE",
+    1
+   ],
+   [
+    "customers",
+    "INSERT",
+    1
+   ],
+   [
+    "customers",
+    "UPDATE",
+    1
+   ],
+   [
+    "order_items",
+    "DELETE",
+    1
+   ],
+   [
+    "order_items",
+    "INSERT",
+    1
+   ],
+   [
+    "order_items",
+    "UPDATE",
+    1
+   ],
+   [
+    "orders",
+    "DELETE",
+    1
+   ],
+   [
+    "orders",
+    "INSERT",
+    1
+   ],
+   [
+    "orders",
+    "UPDATE",
+    1
+   ],
+   [
+    "products",
+    "DELETE",
+    1
+   ],
+   [
+    "products",
+    "INSERT",
+    1
+   ],
+   [
+    "products",
+    "UPDATE",
+    1
+   ]
+  ],
+  "S3_cot_moi_co_trong_nhat_ky": true,
+  "S4_xoa_qua_view_khi_chua_co_trigger": "LỖI: cannot delete from view \"v_don_hang\"",
+  "S4_xoa_qua_view_co_instead_of": "OK",
+  "S4_trang_thai_don_2_sau_khi_xoa": "cancelled",
+  "S5_dong_hang_bi_xoa_theo_duoc_ghi": 3,
+  "S6": {
+   "nhieu_su_kien": "OK",
+   "muc_cau_lenh": "OK",
+   "update_of_cot": "OK",
+   "dieu_kien_when": "OK",
+   "truncate": "OK",
+   "or_replace": "OK"
+  },
+  "phien_ban": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+ },
+ "my": {
+  "S1_file": {
+   "so_dong": 64,
+   "so_trigger": 12,
+   "so_ham": 0
+  },
+  "S2_nhat_ky": [
+   [
+    "customers",
+    "DELETE",
+    1
+   ],
+   [
+    "customers",
+    "INSERT",
+    1
+   ],
+   [
+    "customers",
+    "UPDATE",
+    1
+   ],
+   [
+    "order_items",
+    "DELETE",
+    1
+   ],
+   [
+    "order_items",
+    "INSERT",
+    1
+   ],
+   [
+    "order_items",
+    "UPDATE",
+    1
+   ],
+   [
+    "orders",
+    "DELETE",
+    1
+   ],
+   [
+    "orders",
+    "INSERT",
+    1
+   ],
+   [
+    "orders",
+    "UPDATE",
+    1
+   ],
+   [
+    "products",
+    "DELETE",
+    1
+   ],
+   [
+    "products",
+    "INSERT",
+    1
+   ],
+   [
+    "products",
+    "UPDATE",
+    1
+   ]
+  ],
+  "S3_cot_moi_co_trong_nhat_ky": false,
+  "S4_xoa_qua_view_khi_chua_co_trigger": "LỖI: (1395, \"Can not delete from join view 'trgkt.v_don_hang'\")",
+  "S4_tao_trigger_tren_view": "LỖI: (1347, \"'trgkt.v_don_hang' is not BASE TABLE\")",
+  "innodb_native_foreign_keys": "OFF",
+  "S5_dong_hang_con_lai_cua_don_1": 0,
+  "S5_dong_hang_bi_xoa_theo_duoc_ghi_mac_dinh": 0,
+  "S5_dong_hang_bi_xoa_theo_duoc_ghi_khi_bat_enable_cascade_triggers": 1,
+  "S6": {
+   "nhieu_su_kien": "LỖI: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'OR UPDATE ON orde",
+   "muc_cau_lenh": "LỖI: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STATEMENT SET @x ",
+   "update_of_cot": "LỖI: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'OF status ON orde",
+   "dieu_kien_when": "LỖI: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHEN (NEW.status ",
+   "truncate": "LỖI: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TRUNCATE ON order",
+   "or_replace": "LỖI: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TRIGGER t1 AFTER "
+  },
+  "phien_ban": "26.7.0"
+ }
+}
+DA_LUU ket_qua_tinh_nang.json

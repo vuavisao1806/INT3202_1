@@ -1,0 +1,61 @@
+{
+ "N": 5,
+ "mo_ta": "Đo thời gian hai tác vụ cập nhật (bien_the.TAC_VU) với từng cách đặt trigger (bien_the.PG / MY).\n\nMỗi lần đo: mở transaction, chạy UPDATE (bấm giờ riêng câu UPDATE, đã gồm thời gian chạy trigger),\nđếm số dòng nhật ký được ghi, rồi ROLLBACK để dữ liệu trở lại như cũ. Ở PostgreSQL chạy thêm VACUUM\nsau mỗi lần để dọn phiên bản dòng cũ. Một lần làm nóng cho mỗi cặp (tác vụ, cách) rồi đo N lần,\nthứ tự các cách được xoay vòng qua từng vòng.  Dùng: python 03_do.py [N] [file_json] [pg|my|all]",
+ "my": {
+  "phien_ban": "MySQL 26.7.0",
+  "ket_qua": {
+   "A_mui_gio": {
+    "my_khong": {
+     "ms": [
+      54569.1,
+      53798.6,
+      54803.1,
+      55947.0,
+      60500.4
+     ],
+     "so_dong": 1000000,
+     "nhat_ky": 0,
+     "trung_vi": 54803.1
+    },
+    "my_kiem_tra": {
+     "ms": [
+      76353.6,
+      70725.1,
+      73420.5,
+      68875.6,
+      71407.7
+     ],
+     "so_dong": 1000000,
+     "nhat_ky": 0,
+     "trung_vi": 71407.7
+    }
+   },
+   "B_dong_bo": {
+    "my_khong": {
+     "ms": [
+      3124.7,
+      3916.1,
+      3175.1,
+      3717.3,
+      4169.3
+     ],
+     "so_dong": 45002,
+     "nhat_ky": 0,
+     "trung_vi": 3717.3
+    },
+    "my_kiem_tra": {
+     "ms": [
+      17672.1,
+      14761.5,
+      20205.9,
+      20153.7,
+      14675.9
+     ],
+     "so_dong": 45002,
+     "nhat_ky": 45002,
+     "trung_vi": 17672.1
+    }
+   }
+  }
+ }
+}

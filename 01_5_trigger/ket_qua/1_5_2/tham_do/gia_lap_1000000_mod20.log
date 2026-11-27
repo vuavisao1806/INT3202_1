@@ -1,0 +1,59 @@
+### PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | N = 7
+  [nóng] ghi_moi_dong khong: 1131 ms, 1000000 dòng, log 0
+  [nóng] ghi_moi_dong muc_dong: 3549 ms, 1000000 dòng, log 1000000
+  [nóng] ghi_moi_dong muc_cau_lenh: 1014 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 1 khong: 503 ms, 1000000 dòng, log 0
+  ghi_moi_dong vòng 1 muc_dong: 2565 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 1 muc_cau_lenh: 1045 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 2 muc_dong: 3245 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 2 muc_cau_lenh: 1135 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 2 khong: 503 ms, 1000000 dòng, log 0
+  ghi_moi_dong vòng 3 muc_cau_lenh: 1038 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 3 khong: 528 ms, 1000000 dòng, log 0
+  ghi_moi_dong vòng 3 muc_dong: 2647 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 4 khong: 608 ms, 1000000 dòng, log 0
+  ghi_moi_dong vòng 4 muc_dong: 2540 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 4 muc_cau_lenh: 1003 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 5 muc_dong: 2713 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 5 muc_cau_lenh: 980 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 5 khong: 517 ms, 1000000 dòng, log 0
+  ghi_moi_dong vòng 6 muc_cau_lenh: 978 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 6 khong: 504 ms, 1000000 dòng, log 0
+  ghi_moi_dong vòng 6 muc_dong: 2630 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 7 khong: 498 ms, 1000000 dòng, log 0
+  ghi_moi_dong vòng 7 muc_dong: 2764 ms, 1000000 dòng, log 1000000
+  ghi_moi_dong vòng 7 muc_cau_lenh: 1207 ms, 1000000 dòng, log 1000000
+  [nóng] chi_dong_doi khong: 565 ms, 1000000 dòng, log 0
+  [nóng] chi_dong_doi muc_dong: 860 ms, 1000000 dòng, log 50000
+  [nóng] chi_dong_doi muc_cau_lenh: 1904 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 1 khong: 546 ms, 1000000 dòng, log 0
+  chi_dong_doi vòng 1 muc_dong: 807 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 1 muc_cau_lenh: 1350 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 2 muc_dong: 821 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 2 muc_cau_lenh: 1392 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 2 khong: 537 ms, 1000000 dòng, log 0
+  chi_dong_doi vòng 3 muc_cau_lenh: 1337 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 3 khong: 595 ms, 1000000 dòng, log 0
+  chi_dong_doi vòng 3 muc_dong: 874 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 4 khong: 535 ms, 1000000 dòng, log 0
+  chi_dong_doi vòng 4 muc_dong: 826 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 4 muc_cau_lenh: 1403 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 5 muc_dong: 817 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 5 muc_cau_lenh: 1793 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 5 khong: 525 ms, 1000000 dòng, log 0
+  chi_dong_doi vòng 6 muc_cau_lenh: 1336 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 6 khong: 549 ms, 1000000 dòng, log 0
+  chi_dong_doi vòng 6 muc_dong: 817 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 7 khong: 586 ms, 1000000 dòng, log 0
+  chi_dong_doi vòng 7 muc_dong: 789 ms, 1000000 dòng, log 50000
+  chi_dong_doi vòng 7 muc_cau_lenh: 1451 ms, 1000000 dòng, log 50000
+=== ghi_moi_dong: UPDATE upd SET val = val
+khong         trung vị   503.9 ms  tăng    0.0%  min  497.6  max  607.8  log 0
+muc_dong      trung vị  2646.7 ms  tăng  425.2%  min 2540.0  max 3244.8  log 1000000
+muc_cau_lenh  trung vị  1037.9 ms  tăng  106.0%  min  977.9  max 1207.1  log 1000000
+mức câu lệnh nhanh hơn mức dòng: 7 / 7 | mức dòng chậm hơn không trigger: 7 | mức câu lệnh chậm hơn không trigger: 7
+=== chi_dong_doi: UPDATE upd SET val = CASE WHEN id % 20 = 0 THEN upper(val) ELSE val END
+khong         trung vị   546.1 ms  tăng    0.0%  min  525.3  max  595.4  log 0
+muc_dong      trung vị   817.1 ms  tăng   49.6%  min  788.6  max  874.2  log 50000
+muc_cau_lenh  trung vị  1391.7 ms  tăng  154.8%  min 1335.7  max 1792.9  log 50000
+mức câu lệnh nhanh hơn mức dòng: 0 / 7 | mức dòng chậm hơn không trigger: 7 | mức câu lệnh chậm hơn không trigger: 7

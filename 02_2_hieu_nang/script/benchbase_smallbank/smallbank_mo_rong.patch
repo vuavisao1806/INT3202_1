@@ -1,0 +1,119 @@
+diff --git a/src/main/java/com/oltpbenchmark/benchmarks/smallbank/SmallBankWorker.java b/src/main/java/com/oltpbenchmark/benchmarks/smallbank/SmallBankWorker.java
+index 6d7a9a8..7592af2 100644
+--- a/src/main/java/com/oltpbenchmark/benchmarks/smallbank/SmallBankWorker.java
++++ b/src/main/java/com/oltpbenchmark/benchmarks/smallbank/SmallBankWorker.java
+@@ -45,6 +45,18 @@ public final class SmallBankWorker extends Worker<SmallBankBenchmark> {
+   private final SendPayment procSendPayment;
+   private final TransactSavings procTransactSavings;
+   private final WriteCheck procWriteCheck;
++  private final Report procReport;
++
++  // Course experiment additions (optional XML parameters, defaults keep original behavior):
++  //   <hotspot_size>  number of hot customers, spread evenly over the table (every N/size-th id)
++  //   <hotspot_pct>   percentage of customer picks that go to the hot set
++  //   <report_size>   number of consecutive customers read by the Report transaction
++  //   <hotspot_adjacent> true: hot customers are ids 0..size-1 (next to each other, like newest
++  // rows)
++  private final int hotspotSize;
++  private final double hotspotPct;
++  private final int reportSize;
++  private final boolean hotspotAdjacent;
+ 
+   private final DiscreteRNG rng;
+   private final long numAccounts;
+@@ -64,6 +76,13 @@ public final class SmallBankWorker extends Worker<SmallBankBenchmark> {
+     this.procSendPayment = this.getProcedure(SendPayment.class);
+     this.procTransactSavings = this.getProcedure(TransactSavings.class);
+     this.procWriteCheck = this.getProcedure(WriteCheck.class);
++    this.procReport = this.getProcedure(Report.class);
++
++    var xml = this.getWorkloadConfiguration().getXmlConfig();
++    this.hotspotSize = xml == null ? 0 : xml.getInt("hotspot_size", 0);
++    this.hotspotPct = xml == null ? 0 : xml.getDouble("hotspot_pct", 0);
++    this.reportSize = xml == null ? 100 : xml.getInt("report_size", 100);
++    this.hotspotAdjacent = xml != null && xml.getBoolean("hotspot_adjacent", false);
+ 
+     this.numAccounts = benchmarkModule.numAccounts;
+     this.custNameLength =
+@@ -73,9 +92,17 @@ public final class SmallBankWorker extends Worker<SmallBankBenchmark> {
+     this.rng = new Flat(rng(), 0, this.numAccounts);
+   }
+ 
++  private long nextCustId() {
++    if (this.hotspotSize > 0 && this.rng().nextDouble() * 100 < this.hotspotPct) {
++      long stride = this.hotspotAdjacent ? 1 : this.numAccounts / this.hotspotSize;
++      return this.rng().nextInt(this.hotspotSize) * stride;
++    }
++    return this.rng.nextLong();
++  }
++
+   protected void generateCustIds(boolean needsTwoAccts) {
+     for (int i = 0; i < this.custIdsBuffer.length; i++) {
+-      this.custIdsBuffer[i] = this.rng.nextLong();
++      this.custIdsBuffer[i] = this.nextCustId();
+ 
+       // They can never be the same!
+       if (i > 0 && this.custIdsBuffer[i - 1] == this.custIdsBuffer[i]) {
+@@ -141,6 +168,10 @@ public final class SmallBankWorker extends Worker<SmallBankBenchmark> {
+       this.generateCustIds(false);
+       String custName = String.format(this.custNameFormat, this.custIdsBuffer[0]);
+       this.procWriteCheck.run(conn, custName, SmallBankConstants.PARAM_WRITE_CHECK_AMOUNT);
++
++    } else if (procClass.equals(Report.class)) {
++      long first = this.rng().nextInt((int) (this.numAccounts - this.reportSize + 1));
++      this.procReport.run(conn, first, first + this.reportSize - 1);
+     }
+ 
+     return TransactionStatus.SUCCESS;
+diff --git a/src/main/java/com/oltpbenchmark/benchmarks/smallbank/procedures/Report.java b/src/main/java/com/oltpbenchmark/benchmarks/smallbank/procedures/Report.java
+new file mode 100644
+index 0000000..89cffc7
+--- /dev/null
++++ b/src/main/java/com/oltpbenchmark/benchmarks/smallbank/procedures/Report.java
+@@ -0,0 +1,46 @@
++/*
++ * Added for a course experiment (not part of the original SmallBank).
++ *
++ * Read-only "statement" transaction: total balance of a range of consecutive customers.
++ * With the default range of 100 customers it reads 200 rows (100 savings + 100 checking),
++ * which models report-style reads that touch many rows, unlike Balance (3 point reads).
++ */
++
++package com.oltpbenchmark.benchmarks.smallbank.procedures;
++
++import com.oltpbenchmark.api.Procedure;
++import com.oltpbenchmark.api.SQLStmt;
++import com.oltpbenchmark.benchmarks.smallbank.SmallBankConstants;
++import java.sql.Connection;
++import java.sql.PreparedStatement;
++import java.sql.ResultSet;
++import java.sql.SQLException;
++
++public class Report extends Procedure {
++
++  public final SQLStmt SumSavings =
++      new SQLStmt(
++          "SELECT SUM(bal) FROM "
++              + SmallBankConstants.TABLENAME_SAVINGS
++              + " WHERE custid BETWEEN ? AND ?");
++
++  public final SQLStmt SumChecking =
++      new SQLStmt(
++          "SELECT SUM(bal) FROM "
++              + SmallBankConstants.TABLENAME_CHECKING
++              + " WHERE custid BETWEEN ? AND ?");
++
++  public double run(Connection conn, long firstCustId, long lastCustId) throws SQLException {
++    double total = 0;
++    for (SQLStmt s : new SQLStmt[] {SumSavings, SumChecking}) {
++      try (PreparedStatement stmt = this.getPreparedStatement(conn, s, firstCustId, lastCustId)) {
++        try (ResultSet r = stmt.executeQuery()) {
++          if (r.next()) {
++            total += r.getDouble(1);
++          }
++        }
++      }
++    }
++    return total;
++  }
++}

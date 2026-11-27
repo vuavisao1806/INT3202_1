@@ -1,0 +1,50 @@
+=== fnlab_s5 (5000000 đơn)
+NOTICE:  database "fnlab_s5" does not exist, skipping
+psql:/tmp/01_schema_data.sql:11: NOTICE:  table "order_items" does not exist, skipping
+psql:/tmp/01_schema_data.sql:11: NOTICE:  table "orders" does not exist, skipping
+psql:/tmp/01_schema_data.sql:11: NOTICE:  table "products" does not exist, skipping
+psql:/tmp/01_schema_data.sql:11: NOTICE:  table "customers" does not exist, skipping
+ setseed 
+---------
+ 
+(1 row)
+
+    bang     |  count   
+-------------+----------
+ customers   |   200000
+ products    |     5000
+ orders      |  5000000
+ order_items | 15003579
+(4 rows)
+
+ kich_thuoc_csdl 
+-----------------
+ 2019 MB
+(1 row)
+
+thời gian sinh: 164 s
+=== fnlab_s10 (10000000 đơn)
+NOTICE:  database "fnlab_s10" does not exist, skipping
+psql:/tmp/01_schema_data.sql:11: NOTICE:  table "order_items" does not exist, skipping
+psql:/tmp/01_schema_data.sql:11: NOTICE:  table "orders" does not exist, skipping
+psql:/tmp/01_schema_data.sql:11: NOTICE:  table "products" does not exist, skipping
+psql:/tmp/01_schema_data.sql:11: NOTICE:  table "customers" does not exist, skipping
+ setseed 
+---------
+ 
+(1 row)
+
+    bang     |  count   
+-------------+----------
+ customers   |   200000
+ products    |     5000
+ orders      | 10000000
+ order_items | 29996528
+(4 rows)
+
+ kich_thuoc_csdl 
+-----------------
+ 4001 MB
+(1 row)
+
+thời gian sinh: 335 s

@@ -1,0 +1,23 @@
+pgbench (16.15 (Ubuntu 16.15-0ubuntu0.24.04.1))
+transaction type: order_refresh.sql
+scaling factor: 1
+query mode: simple
+number of clients: 1
+number of threads: 1
+maximum number of tries: 1
+number of transactions per client: 5
+number of transactions actually processed: 5/5
+number of failed transactions: 0 (0.000%)
+latency average = 8324.533 ms
+initial connection time = 2.580 ms
+tps = 0.120127 (without initial connection time)
+statement latencies in milliseconds and failures:
+         0.004           0  \set cid random(1, 200000)
+         0.001           0  \set p1 random(1, 5000)
+         0.001           0  \set p2 random(1, 5000)
+         0.001           0  \set p3 random(1, 5000)
+         0.119           0  BEGIN;
+         0.608           0  INSERT INTO orders VALUES (nextval('new_order_seq'), :cid, now()::timestamp, 'completed');
+         0.582           0  INSERT INTO order_items (order_id, line_no, product_id, quantity, unit_price)
+         0.488           0  END;
+      8322.719           0  REFRESH MATERIALIZED VIEW mv_dt;

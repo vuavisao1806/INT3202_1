@@ -1,0 +1,52 @@
+{
+  "started": "2026-11-27T10:36:01.783544",
+  "warehouses": {
+    "my": 10
+  },
+  "versions": {
+    "my": "26.10.0"
+  },
+  "storage": {
+    "my": {
+      "data_directory": "/dev/shm/ssi_bench/my/",
+      "fs_type": "tmpfs",
+      "settings": {
+        "innodb_flush_log_at_trx_commit": 1,
+        "innodb_buffer_pool_size": 134217728,
+        "sync_binlog": 1,
+        "log_bin": 0
+      }
+    }
+  },
+  "std_ro_fraction": 0.07692307692307693,
+  "base_weights": {
+    "NO": 45,
+    "PAY": 43,
+    "CC": 4,
+    "DLVY": 4,
+    "OS": 4,
+    "SL": 4
+  },
+  "pg_dsn": "host=127.0.0.1 port=5433 user=postgres",
+  "my_host": "127.0.0.1",
+  "my_port": 3307,
+  "my_user": "ssi",
+  "allow_disk": false,
+  "seed": 42,
+  "cmd": "run",
+  "configs": [
+    "my-rr",
+    "my-ser"
+  ],
+  "ro_fractions": "0,std,20,40,60,80,100",
+  "workers": "4",
+  "warmup": 15,
+  "duration": 60,
+  "reps": 3,
+  "max_retries": 10,
+  "lock_wait_timeout": 50,
+  "pg_sample_ms": 10,
+  "pg_allow_seqscan": false,
+  "quick": false,
+  "out": "results"
+}

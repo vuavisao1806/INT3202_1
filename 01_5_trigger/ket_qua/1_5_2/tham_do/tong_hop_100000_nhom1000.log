@@ -1,0 +1,16 @@
+### PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | 100000 dòng, 1000 nhóm, N = 3
+  [nóng] khong: 61 ms, tổng 0
+  [nóng] muc_dong: 2320 ms, tổng 100000
+  [nóng] muc_cau_lenh: 90 ms, tổng 100000
+  vòng 1 khong: 57 ms, tổng 0
+  vòng 1 muc_dong: 2211 ms, tổng 100000
+  vòng 1 muc_cau_lenh: 85 ms, tổng 100000
+  vòng 2 muc_dong: 2317 ms, tổng 100000
+  vòng 2 muc_cau_lenh: 93 ms, tổng 100000
+  vòng 2 khong: 54 ms, tổng 0
+  vòng 3 muc_cau_lenh: 90 ms, tổng 100000
+  vòng 3 khong: 56 ms, tổng 0
+  vòng 3 muc_dong: 2387 ms, tổng 100000
+khong         trung vị      55.5 ms  tăng      0.0%  tổng 0
+muc_dong      trung vị    2317.3 ms  tăng   4075.3%  tổng 100000
+muc_cau_lenh  trung vị      89.7 ms  tăng     61.6%  tổng 100000

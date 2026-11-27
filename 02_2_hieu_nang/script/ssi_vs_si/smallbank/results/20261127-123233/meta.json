@@ -1,0 +1,44 @@
+{
+  "started": "2026-11-27T12:32:33.709152",
+  "customers": 100000,
+  "versions": {
+    "pg": "18.7 (Ubuntu 18.7-1.pgdg24.04+2)"
+  },
+  "storage": {
+    "pg": {
+      "data_directory": "/dev/shm/ssi_bench/pg",
+      "fs_type": "tmpfs",
+      "settings": {
+        "fsync": "on",
+        "max_connections": "100",
+        "shared_buffers": "16384",
+        "synchronous_commit": "on",
+        "wal_sync_method": "fdatasync"
+      }
+    }
+  },
+  "hot_prob": 0.9,
+  "pg_dsn": "host=127.0.0.1 port=5433 user=postgres",
+  "my_host": "127.0.0.1",
+  "my_port": 3307,
+  "my_user": "ssi",
+  "allow_disk": false,
+  "seed": 42,
+  "cmd": "run",
+  "configs": [
+    "pg-si",
+    "pg-ssi",
+    "pg-ssi-noro"
+  ],
+  "hot": "10,100,1000,10000,all",
+  "workers": "4",
+  "warmup": 15,
+  "duration": 60,
+  "reps": 3,
+  "max_retries": 10,
+  "lock_wait_timeout": 50,
+  "pg_sample_ms": 10,
+  "pg_deadlock_timeout": "20ms",
+  "quick": false,
+  "out": "results"
+}

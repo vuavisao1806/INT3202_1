@@ -1,0 +1,100 @@
+diff -ru goc_nguyen_ban/dbt2pp/dbt2pp.py goc/dbt2pp/dbt2pp.py
+--- goc_nguyen_ban/dbt2pp/dbt2pp.py	2026-11-27 20:14:46.933924000 +0700
++++ goc/dbt2pp/dbt2pp.py	2026-11-27 20:15:09.363736500 +0700
+@@ -617,10 +617,10 @@
+ 
+ 
+ def cpu_times():
+-    with open("/proc/stat") as f:
+-        v = [int(x) for x in f.readline().split()[1:]]
+-    idle = v[3] + v[4]
+-    return sum(v), idle
++    # [Windows] không có /proc/stat: dùng psutil (tổng thời gian CPU, thời gian rảnh)
++    import psutil
++    t = psutil.cpu_times()
++    return sum(t), t.idle
+ 
+ 
+ # ---------------------------------------------------------------------------
+diff -ru goc_nguyen_ban/smallbank/smallbank.py goc/smallbank/smallbank.py
+--- goc_nguyen_ban/smallbank/smallbank.py	2026-11-27 20:14:46.936730100 +0700
++++ goc/smallbank/smallbank.py	2026-11-27 20:15:09.462303900 +0700
+@@ -325,9 +325,10 @@
+ 
+ 
+ def cpu_times():
+-    with open("/proc/stat") as f:
+-        v = [int(x) for x in f.readline().split()[1:]]
+-    return sum(v), v[3] + v[4]
++    # [Windows] không có /proc/stat: dùng psutil (tổng thời gian CPU, thời gian rảnh)
++    import psutil
++    t = psutil.cpu_times()
++    return sum(t), t.idle
+ 
+ 
+ def run_one(name, hot_label, hot, workers, rep, args, db, n_cust):
+diff -ru goc_nguyen_ban/ticket/ticket.py goc/ticket/ticket.py
+--- goc_nguyen_ban/ticket/ticket.py	2026-11-27 20:14:46.927095400 +0700
++++ goc/ticket/ticket.py	2026-11-27 20:29:45.556861700 +0700
+@@ -53,6 +53,10 @@
+                    iso="SERIALIZABLE"),
+ }
+ TYPES = {1: ("diamond", 1000), 2: ("gold", 5000), 3: ("silver", 10000), 4: ("bronze", 20000)}
++# [Windows] máy chạy trên đĩa chậm hơn tmpfs nhiều lần: TICKET_QUOTA_SCALE thu nhỏ số vé mỗi hạng
++# (đặt cùng --users thu nhỏ theo cùng tỉ lệ để giữ tỉ lệ cầu/cung). Worker spawn đọc lại cùng biến.
++_SCALE = float(os.environ.get("TICKET_QUOTA_SCALE", "1"))
++TYPES = {t: (n, max(1, round(q * _SCALE))) for t, (n, q) in TYPES.items()}
+ N_PRICE_RULES = 50_000
+ TABLES = ["ticket_type", "inventory", "ticket_sale", "price_rule"]
+ OUTCOMES = ["bought", "soldout", "failed"]
+@@ -182,7 +186,7 @@
+         return "bought"
+ 
+ 
+-def worker_main(wid, cfg, db, opts, seed, n_users, next_req, barrier, times, out_q):
++def worker_main(wid, cfg, db, opts, seed, n_users, next_req, barrier_ready, barrier, times, out_q):
+     engine = cfg["engine"]
+     conn = connect(engine, db, "ticket_run")
+     cur = conn.cursor()
+@@ -207,6 +211,7 @@
+     aborts, other = {}, {}
+     attempts = 0
+     wasted_s = 0.0
++    barrier_ready.wait()      # [Windows] báo đã kết nối xong
+     barrier.wait()
+     t0, deadline = times[0], times[1]
+     # Barrier có thể mở trước t0 (tiến trình chính đặt t0 = now + 0.2 rồi mới wait):
+@@ -265,9 +270,10 @@
+ 
+ 
+ def cpu_times():
+-    with open("/proc/stat") as f:
+-        v = [int(x) for x in f.readline().split()[1:]]
+-    return sum(v), v[3] + v[4]
++    # [Windows] không có /proc/stat: dùng psutil (tổng thời gian CPU, thời gian rảnh)
++    import psutil
++    t = psutil.cpu_times()
++    return sum(t), t.idle
+ 
+ 
+ def run_one(name, mode, cost, n_users, workers, rep, args, db):
+@@ -279,16 +285,17 @@
+                 max_retries=args.max_retries, lock_wait_timeout=args.lock_wait_timeout,
+                 pg_deadlock_timeout=args.pg_deadlock_timeout, pg_allow_seqscan=args.pg_allow_seqscan)
+     ctx = mp.get_context("spawn")
++    barrier_ready = ctx.Barrier(workers + 1)   # [Windows] đợi mọi worker kết nối xong
+     barrier = ctx.Barrier(workers + 1)
+     times = ctx.Array("d", 2)
+     next_req = ctx.Value("q", 0)
+     out_q = ctx.Queue()
+     procs = [ctx.Process(target=worker_main,
+-                         args=(w, cfg, db, opts, args.seed + rep, n_users, next_req, barrier, times, out_q))
++                         args=(w, cfg, db, opts, args.seed + rep, n_users, next_req, barrier_ready, barrier, times, out_q))
+              for w in range(workers)]
+     for p in procs:
+         p.start()
+-    time.sleep(0.5)
++    barrier_ready.wait(timeout=180)   # [Windows] thay cho time.sleep(0.5)
+     t0 = time.monotonic() + 0.2
+     times[0], times[1] = t0, t0 + args.max_run_s
+     sampler = None

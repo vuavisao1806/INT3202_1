@@ -1,0 +1,17 @@
+fnlab_s1 Q1 pg_viet_thang              tb=     58.5 ms  trung_vi=     57.3  khop=True
+fnlab_s1 Q1 pg_ham_sql                 tb=     57.1 ms  trung_vi=     57.0  khop=True
+fnlab_s1 Q1 pg_ham_plpgsql             tb=    161.6 ms  trung_vi=    154.3  khop=True
+fnlab_s1 Q1 pg_procedure_bang_tam      tb=    175.2 ms  trung_vi=    168.8  khop=True
+fnlab_s2 Q1 pg_viet_thang              tb=    114.9 ms  trung_vi=    112.1  khop=True
+fnlab_s2 Q1 pg_ham_sql                 tb=    113.2 ms  trung_vi=    111.1  khop=True
+fnlab_s2 Q1 pg_ham_plpgsql             tb=    301.6 ms  trung_vi=    291.8  khop=True
+fnlab_s2 Q1 pg_procedure_bang_tam      tb=    341.2 ms  trung_vi=    337.7  khop=True
+fnlab_s5 Q1 pg_viet_thang              tb=    260.4 ms  trung_vi=    255.5  khop=True
+fnlab_s5 Q1 pg_ham_sql                 tb=    255.2 ms  trung_vi=    252.8  khop=True
+fnlab_s5 Q1 pg_ham_plpgsql             tb=    702.4 ms  trung_vi=    647.7  khop=True
+fnlab_s5 Q1 pg_procedure_bang_tam      tb=    857.3 ms  trung_vi=    841.4  khop=True
+fnlab_s10 Q1 pg_viet_thang              tb=    511.7 ms  trung_vi=    508.6  khop=True
+fnlab_s10 Q1 pg_ham_sql                 tb=    526.4 ms  trung_vi=    513.8  khop=True
+fnlab_s10 Q1 pg_ham_plpgsql             tb=   1444.2 ms  trung_vi=   1300.1  khop=True
+fnlab_s10 Q1 pg_procedure_bang_tam      tb=   1869.5 ms  trung_vi=   1849.5  khop=True
+DA_LUU ket_qua_q1_pg30_lon.json

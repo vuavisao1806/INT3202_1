@@ -1,0 +1,21 @@
+rep0 k=     1 B  total=  137.21s  diff=0
+rep0 k=     1 A  load=    2.02s refresh=  7.42s total=    9.43s
+rep0 k=    10 B  total=   92.41s  diff=0
+rep0 k=    10 A  load=    1.67s refresh=  7.98s total=    9.65s
+rep0 k=   100 B  total=   22.01s  diff=0
+rep0 k=   100 A  load=    1.57s refresh=  8.23s total=    9.80s
+rep0 k=  1000 B  total=    2.38s  diff=0
+rep0 k=  1000 A  load=    1.47s refresh=  8.43s total=    9.89s
+rep0 k= 20000 B  total=    2.28s  diff=0
+rep0 k= 20000 A  load=    1.38s refresh=  8.19s total=    9.57s
+rep1 k=     1 B  total=  132.63s  diff=0
+rep1 k=     1 A  load=    1.66s refresh=  7.00s total=    8.65s
+rep1 k=    10 B  total=   91.75s  diff=0
+rep1 k=    10 A  load=    1.54s refresh=  7.74s total=    9.28s
+rep1 k=   100 B  total=   21.04s  diff=0
+rep1 k=   100 A  load=    1.31s refresh=  7.28s total=    8.59s
+rep1 k=  1000 B  total=    1.88s  diff=0
+rep1 k=  1000 A  load=    1.59s refresh=  7.14s total=    8.73s
+rep1 k= 20000 B  total=    2.03s  diff=0
+rep1 k= 20000 A  load=    1.38s refresh=  7.56s total=    8.93s
+CASE2_DONE

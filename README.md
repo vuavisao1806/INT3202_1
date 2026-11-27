@@ -2,7 +2,7 @@
 
 Repo chứa script và kết quả đo dùng trong báo cáo so sánh PostgreSQL với MySQL. Mỗi thư mục ứng với một
 mục của báo cáo, bên trong có `script/` (code để chạy lại), `ket_qua/` (số liệu đã đo, đúng với số trong
-báo cáo) và một `README.md` ngắn.
+báo cáo).
 
 ```
 01_3_materialized_view   1.3  Materialized View (1.3.1 View và MV, 1.3.2 chiến lược cập nhật MV)
@@ -13,8 +13,6 @@ báo cáo) và một `README.md` ngắn.
 docker                   Dockerfile PostgreSQL 16 + pg_ivm dùng cho các thử nghiệm
 ```
 
-Số mục theo dàn ý báo cáo. Bản PDF hiện tại còn một mục Materialized View trùng nên Function và
-Trigger đang hiện là 1.5 và 1.6.
 
 ## Môi trường
 

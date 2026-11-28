@@ -5,9 +5,7 @@ yêu cầu chọn đều một hạng.
 
 ## Thuật ngữ
 
-Cùng thuật ngữ với báo cáo:
-
-| Trong báo cáo | Tên cấu hình trong script | Ý nghĩa |
+| Cơ chế | Tên cấu hình trong script | Ý nghĩa |
 |---|---|---|
 | SI | `pg-si` | Cơ chế Snapshot isolation, tức mức cô lập `REPEATABLE READ` của PostgreSQL |
 | SSI | `pg-ssi` | Cơ chế Serializable snapshot isolation, tức mức cô lập `SERIALIZABLE` của PostgreSQL |

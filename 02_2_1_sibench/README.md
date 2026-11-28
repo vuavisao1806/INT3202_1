@@ -2,9 +2,17 @@
 
 SIBench theo Ports và Grittner (2012): bảng `sibench(k, v)` có N dòng. Mỗi request là một transaction,
 50% là truy vấn quét cả bảng tìm khóa có giá trị nhỏ nhất, 50% là cập nhật giá trị của một khóa ngẫu
-nhiên. Thử với N = 10, 100, 1.000, 10.000 và 1, 4, 16 worker, ở 4 cấu hình: `pg-si` (REPEATABLE READ),
-`pg-ssi` (SERIALIZABLE), `my-ser-ac0` và `my-ser-ac1` (MySQL SERIALIZABLE, tắt / bật autocommit). Mỗi
-điểm đo chạy 60 giây trên tmpfs, lặp 5 lần, lấy trung vị.
+nhiên. Thử với N = 10, 100, 1.000, 10.000 và 1, 4, 16 worker, ở 4 cấu hình. Mỗi điểm đo chạy 60 giây
+trên tmpfs, lặp 5 lần, lấy trung vị.
+
+## Thuật ngữ
+
+| Cơ chế | Tên cấu hình trong script | Ý nghĩa |
+|---|---|---|
+| SI | `pg-si` | Cơ chế Snapshot isolation, tức mức cô lập `REPEATABLE READ` của PostgreSQL |
+| SSI | `pg-ssi` | Cơ chế Serializable snapshot isolation, tức mức cô lập `SERIALIZABLE` của PostgreSQL |
+| 2PL + autocommit=0 | `my-ser-ac0` | Cơ chế Lock-based, tức mức cô lập `SERIALIZABLE` của MySQL với `autocommit=0`: truy vấn đọc để lại khóa shared |
+| 2PL + autocommit=1 | `my-ser-ac1` | Như trên nhưng `autocommit=1`: truy vấn đọc đơn lẻ dùng snapshot, không để lại khóa |
 
 ```
 script/
@@ -33,8 +41,6 @@ python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1 --storage tmpfs --warmup 15
 Thí nghiệm được thực hiện trên máy tính hệ điều hành Ubuntu, vi xử lý Intel Core i5-12500H (2.50 GHz),
 16 GB RAM. Dữ liệu được đặt trong hệ thống tệp trong bộ nhớ (tmpfs) để hạn chế tác động từ việc ghi dữ
 liệu ra đĩa.
-
-Trong báo cáo: SI = `pg-si`, SSI = `pg-ssi`, 2PL = MySQL SERIALIZABLE (`my-ser-ac0` / `my-ser-ac1`).
 
 - **SI** có throughput cao nhất ở 10/12 điểm đo: SI có lợi khi có nhiều xung đột đọc-ghi.
 - **SSI** gần bằng SI, trừ 4 điểm N = 10 và 100 với 4 và 16 worker (chỉ còn 0,28-0,62 lần SI, 470 nghìn

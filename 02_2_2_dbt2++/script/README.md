@@ -32,8 +32,7 @@ Các quyết định riêng của script này:
 | `pg-si` | PostgreSQL REPEATABLE READ (SI) | `BEGIN … READ ONLY` | chính nó |
 | `pg-ssi` | PostgreSQL SERIALIZABLE (SSI) | `BEGIN … READ ONLY` (bật tối ưu safe snapshot) | `pg-si` |
 | `pg-ssi-noro` | PostgreSQL SERIALIZABLE (SSI) | không khai báo, giống "SSI (no r/o opt.)" trong Hình 5 | `pg-si` |
-| `my-rr` | InnoDB REPEATABLE READ (không serializable) | `START TRANSACTION READ ONLY` | chính nó |
-| `my-ser` | InnoDB SERIALIZABLE | `START TRANSACTION READ ONLY` (vẫn lấy khóa S) | `my-rr` |
+| `my-ser` | InnoDB SERIALIZABLE | `START TRANSACTION READ ONLY` (vẫn lấy khóa S) | không có, cột để trống |
 
 `summary.csv` có hai cột chuẩn hóa:
 
@@ -84,7 +83,7 @@ Mỗi hệ cần khoảng 2 GB trên `/dev/shm` (`tpcc_base` cộng `tpcc_run`).
    python dbt2pp.py load --engine my --warehouses 10
    ```
    ```bash
-   systemd-inhibit --what=idle:sleep --who=dbt2pp --why="DBT-2++ MySQL" python dbt2pp.py run my-rr my-ser > results_my.log 2>&1
+   systemd-inhibit --what=idle:sleep --who=dbt2pp --why="DBT-2++ MySQL" python dbt2pp.py run my-ser > results_my.log 2>&1
    ```
    ```bash
    python dbt2pp.py drop --engine my
@@ -131,7 +130,7 @@ Tùy chọn của `run`:
 - 10 warehouse trên tmpfs, 4 worker.
 - Mỗi điểm đo: warmup 15 s, đo 60 s, lặp 5 lần. TPS ghi trong bảng là trung vị của 5 lần.
 - 5 lần lặp gồm lượt gốc 3 lần (seed 42–44, `results/`) và 2 lần chạy thêm (seed 45–46, `results_extra/`). Mỗi lượt nạp lại dữ liệu từ đầu.
-- Bảng dưới lấy từ `../ket_qua/`, gồm `summary.csv`, `runs.jsonl`, và `spread.csv` so trung vị 3 lần với 5 lần. Không có cặp cấu hình nào đổi thứ tự giữa PostgreSQL và MySQL; vài cặp sát nhau (`pg-si` với `pg-ssi`, `my-rr` với `my-ser`) đổi chỗ cho nhau trong phạm vi nhiễu.
+- Bảng dưới lấy từ `../ket_qua/`, gồm `summary.csv`, `runs.jsonl`, và `spread.csv` so trung vị 3 lần với 5 lần. Không có cặp cấu hình nào đổi thứ tự giữa PostgreSQL và MySQL; `pg-si` và `pg-ssi` sát nhau nên đổi chỗ cho nhau trong phạm vi nhiễu.
 
 ### PostgreSQL (đối chiếu Hình 5a của Ports & Grittner)
 
@@ -155,32 +154,30 @@ Nhận xét:
 
 ### MySQL / InnoDB
 
-Cột `my-ser`/RR lấy TPS của `my-ser` chia cho TPS của `my-rr` ở cùng tỉ lệ RO. Cột `my-ser`/`pg-ssi` cũng tính theo cùng cách.
+Cột `my-ser`/`pg-ssi` lấy TPS của `my-ser` chia cho TPS của `pg-ssi` ở cùng tỉ lệ RO.
 
-| RO | `my-rr` TPS | `my-ser` TPS | `my-ser`/RR | `my-ser`/`pg-ssi` | Lần chờ khóa RR / SER |
-|---|---|---|---|---|---|
-| 0 % | 1.131 | 1.106 | 0,977 | 0,34 | 382 / 349 |
-| std | 1.204 | 1.231 | 1,022 | 0,37 | 343 / 356 |
-| 20 % | 1.392 | 1.272 | 0,914 | 0,35 | 304 / 309 |
-| 40 % | 1.627 | 1.500 | 0,922 | 0,37 | 258 / 220 |
-| 60 % | 2.101 | 1.987 | 0,946 | 0,43 | 183 / 177 |
-| 80 % | 2.820 | 2.952 | 1,047 | 0,53 | 79 / 90 |
-| 100 % | 3.772 | 3.537 | 0,938 | 0,39 | 0 / 0 |
+| RO | `my-ser` TPS | `my-ser`/`pg-ssi` | Lần chờ khóa |
+|---|---|---|---|
+| 0 % | 1.106 | 0,34 | 349 |
+| std | 1.231 | 0,37 | 356 |
+| 20 % | 1.272 | 0,35 | 309 |
+| 40 % | 1.500 | 0,37 | 220 |
+| 60 % | 1.987 | 0,43 | 177 |
+| 80 % | 2.952 | 0,53 | 90 |
+| 100 % | 3.537 | 0,39 | 0 |
 
 Nhận xét:
-- **Abort bằng 0 ở cả hai cấu hình.** Một phần là nhờ các bước đọc rồi ghi trong Delivery đã dùng `FOR UPDATE`. Ngay cả ở SERIALIZABLE cũng không có deadlock nào.
-- **`my-ser` gần như bằng `my-rr`** ở các mix có ghi, chênh 0,91–1,05, nằm trong mức nhiễu vì dao động giữa các lần lặp của MySQL lên tới ±12 % (khoảng min–max tới 24–26 % trung vị). Lý do là phần lớn các dòng mà TPC-C đọc rồi cũng ghi (district, stock, customer) vốn đã bị khóa X dưới cả hai mức cô lập. Khóa S thêm vào ở SERIALIZABLE chủ yếu rơi vào các bảng ít tranh chấp. Số lần chờ khóa của RR và SER vì thế gần như bằng nhau (khoảng 350–380 ở RO = 0). Mức chờ này đến từ khóa X trên district và stock của New Order, không đến từ khóa S.
-- **Chi phí của SERIALIZABLE lộ ra ở 100 % RO.** `my-ser` đạt 0,94 lần RR, vì mọi `SELECT` trong `START TRANSACTION` phải lấy khóa S. Phía PostgreSQL thì ngược lại: `pg-ssi` có khai báo READ ONLY đạt 1,00 lần SI.
+- **Abort bằng 0.** Một phần là nhờ các bước đọc rồi ghi trong Delivery đã dùng `FOR UPDATE`. Ngay cả ở SERIALIZABLE cũng không có deadlock nào.
+- **Chờ khóa** nhìn chung giảm khi tỉ lệ RO tăng (349 lần ở RO = 0, 0 ở 100 %), chủ yếu do khóa X trên district và stock của New Order.
 - **Ở cùng mức SERIALIZABLE, MySQL đạt khoảng 0,34–0,53 lần PostgreSQL về TPS tuyệt đối.** p95 của New Order khoảng 9–10 ms ở MySQL so với khoảng 4 ms ở PostgreSQL.
   - **Driver chỉ giải thích được một phần nhỏ.** Đo bằng vòng lặp `SELECT` với autocommit, PyMySQL tốn 24–49 µs mỗi câu lệnh, còn psycopg (bản binary) tốn 14–16 µs, tức chênh khoảng 10–33 µs. Một New Order có khoảng 45 câu lệnh, nên driver chỉ cộng thêm tối đa khoảng 1,5 ms vào mức chênh khoảng 6 ms.
-  - **Phần lớn khoảng cách đến từ engine, không đến từ cơ chế SERIALIZABLE.** Bằng chứng là ở mức snapshot đã thấy khoảng cách tương tự: `my-rr`/`pg-si` = 0,35–0,48. Có thể tách TPS(`my-ser`)/TPS(`pg-ssi`) thành tích của hai thừa số. Thừa số engine là TPS(`my-rr`)/TPS(`pg-si`). Thừa số cơ chế là (`my-ser`/`my-rr`) chia cho (`pg-ssi`/`pg-si`), nằm trong khoảng 0,91–1,10. Ví dụ ở mix std: 0,374 = 0,355 × 1,05.
   - Cả hai hệ đều chạy với buffer 128 MB, fsync bật, dữ liệu trên tmpfs.
 
 ### Kết luận để đưa vào báo cáo
 
-Trên workload TPC-C++ (ít tranh chấp, đa số đọc), cả hai cơ chế SERIALIZABLE đều tốn rất ít so với snapshot của chính hệ đó, nhưng theo hai cách khác nhau:
+Trên workload TPC-C++ (ít tranh chấp, đa số đọc), hai cơ chế SERIALIZABLE trả giá theo hai cách khác nhau:
 - **PostgreSQL SSI** gần như không chờ khóa. Đổi lại, nó abort khoảng 0,1–0,2 % số giao dịch do false positive và xung đột thật. Ở mix 100 % RO, khai báo `READ ONLY` giúp loại bỏ hoàn toàn chi phí của SSI.
-- **InnoDB SERIALIZABLE** không abort. Chi phí của nó nằm ở việc lấy khóa S. Chi phí này lộ ra khi tỉ lệ giao dịch chỉ đọc cao (giảm khoảng 6 % ở 100 % RO), và lộ ra rõ hơn nhiều trên SIBench, nơi Q đọc cả bảng nên phải lấy khóa S trên mọi hàng (`my-ser-ac0` chậm hơn `pg-ssi` 7–13 lần ở N ≥ 1.000 với 4–16 worker).
+- **InnoDB SERIALIZABLE** không abort. Chi phí của nó nằm ở việc chờ khóa, kể cả khóa S của truy vấn đọc. Chi phí này lộ ra rõ hơn nhiều trên SIBench, nơi Q đọc cả bảng nên phải lấy khóa S trên mọi hàng (`my-ser-ac0` chậm hơn `pg-ssi` 7–13 lần ở N ≥ 1.000 với 4–16 worker).
 - **Xung đột Credit Check ↔ New Order** là một bất thường có thật. Cả hai hệ đều chặn được nó ở SERIALIZABLE, như file SSI03 minh họa.
 
 ## File thủ công từng bước

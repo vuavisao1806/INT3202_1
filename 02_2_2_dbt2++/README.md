@@ -3,9 +3,16 @@
 DBT-2++ (Ports và Grittner, 2012) là TPC-C có thêm transaction Credit Check để sinh bất thường dưới SI.
 CSDL gồm 8 bảng, 6 loại transaction: New Order, Payment, Credit Check, Delivery và hai loại chỉ đọc là
 Order Status, Stock Level. Thử với 10 warehouse, 4 worker, tỉ lệ transaction chỉ đọc 0, 20, 40, 60, 80,
-100% và tỉ lệ chuẩn (`std`), ở 5 cấu hình: `pg-si`, `pg-ssi`, `pg-ssi-noro` (SSI nhưng không khai báo
-`READ ONLY` cho transaction chỉ đọc), `my-rr`, `my-ser`. Mỗi điểm đo chạy 60 giây trên tmpfs, lặp 5 lần,
-lấy trung vị.
+100% và tỉ lệ chuẩn (`std`), ở 4 cấu hình. Mỗi điểm đo chạy 60 giây trên tmpfs, lặp 5 lần, lấy trung vị.
+
+## Thuật ngữ
+
+| Cơ chế | Tên cấu hình trong script | Ý nghĩa |
+|---|---|---|
+| SI | `pg-si` | Cơ chế Snapshot isolation, tức mức cô lập `REPEATABLE READ` của PostgreSQL |
+| SSI | `pg-ssi` | Cơ chế Serializable snapshot isolation, tức mức cô lập `SERIALIZABLE` của PostgreSQL |
+| SSI (no read only) | `pg-ssi-noro` | SSI nhưng tắt chế độ Read Only, tức không khai báo `READ ONLY` cho transaction chỉ đọc |
+| 2PL | `my-ser` | Cơ chế Lock-based, tức mức cô lập `SERIALIZABLE` của MySQL với `autocommit=0` (mọi `SELECT` trong transaction để lại khóa shared) |
 
 ```
 script/
@@ -28,7 +35,7 @@ cd script
 python dbt2pp.py load --engine pg --warehouses 10
 python dbt2pp.py run pg-si pg-ssi pg-ssi-noro --reps 5 > results_pg.log 2>&1
 python dbt2pp.py load --engine my --warehouses 10
-python dbt2pp.py run my-rr my-ser --reps 5 > results_my.log 2>&1
+python dbt2pp.py run my-ser --reps 5 > results_my.log 2>&1
 ```
 
 ## Kết quả
@@ -36,9 +43,6 @@ python dbt2pp.py run my-rr my-ser --reps 5 > results_my.log 2>&1
 Thí nghiệm được thực hiện trên máy tính hệ điều hành Ubuntu, vi xử lý Intel Core i5-12500H (2.50 GHz),
 16 GB RAM. Dữ liệu được đặt trong hệ thống tệp trong bộ nhớ (tmpfs) để hạn chế tác động từ việc ghi dữ
 liệu ra đĩa.
-
-Trong báo cáo: SI = `pg-si`, SSI = `pg-ssi`, SSI (no read only) = `pg-ssi-noro`, 2PL = `my-ser`. Báo cáo
-chỉ dùng tỉ lệ chỉ đọc 0-100%, không dùng `my-rr` và `std`.
 
 - **SI và SSI** chênh lệch không đáng kể (SSI/SI 0,95-1,01): SI cao nhất ở 0, 60, 80%; SSI cao nhất ở 40,
   100%.

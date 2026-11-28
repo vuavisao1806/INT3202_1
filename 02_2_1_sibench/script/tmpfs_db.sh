@@ -93,11 +93,9 @@ my_start() {
     CREATE USER IF NOT EXISTS 'ssi'@'localhost' IDENTIFIED BY '';
     GRANT ALL ON $DB.* TO 'ssi'@'127.0.0.1';
     GRANT ALL ON $DB.* TO 'ssi'@'localhost';
-    -- DBT-2++ (../dbt2pp): database tpcc_base (dữ liệu gốc) và tpcc_run (bản sao mỗi lượt)
+    -- DBT2++ (02_2_2_dbt2++): database tpcc_base (dữ liệu gốc) và tpcc_run (bản sao mỗi lượt)
     GRANT ALL ON \`tpcc\\_%\`.* TO 'ssi'@'127.0.0.1', 'ssi'@'localhost';
-    -- SmallBank (../smallbank): database smallbank_base và smallbank_run
-    GRANT ALL ON \`smallbank\\_%\`.* TO 'ssi'@'127.0.0.1', 'ssi'@'localhost';
-    -- Bán vé (../ticket): database ticket_base và ticket_run
+    -- Bán vé (02_2_3_ticket): database ticket_base và ticket_run
     GRANT ALL ON \`ticket\\_%\`.* TO 'ssi'@'127.0.0.1', 'ssi'@'localhost';
     GRANT PROCESS ON *.* TO 'ssi'@'127.0.0.1';
     GRANT PROCESS ON *.* TO 'ssi'@'localhost';

@@ -26,14 +26,16 @@ Cần instance tmpfs dựng bằng `02_2_1_sibench/script/tmpfs_db.sh start all`
 ```bash
 cd script
 python dbt2pp.py load --engine pg --warehouses 10
-python dbt2pp.py run pg-si pg-ssi pg-ssi-noro > results_pg.log 2>&1
-python dbt2pp.py --seed 45 run pg-si pg-ssi pg-ssi-noro --reps 2 --out results_extra
+python dbt2pp.py run pg-si pg-ssi pg-ssi-noro --reps 5 > results_pg.log 2>&1
 python dbt2pp.py load --engine my --warehouses 10
-MYSQL_PWD=... python dbt2pp.py run my-rr my-ser > results_my.log 2>&1
-MYSQL_PWD=... python dbt2pp.py --seed 45 run my-rr my-ser --reps 2 --out results_extra
+python dbt2pp.py run my-rr my-ser --reps 5 > results_my.log 2>&1
 ```
 
 ## Kết quả
+
+Thí nghiệm được thực hiện trên máy tính hệ điều hành Ubuntu, vi xử lý Intel Core i5-12500H (2.50 GHz),
+16 GB RAM. Dữ liệu được đặt trong hệ thống tệp trong bộ nhớ (tmpfs) để hạn chế tác động từ việc ghi dữ
+liệu ra đĩa.
 
 Trong báo cáo: SI = `pg-si`, SSI = `pg-ssi`, SSI (no read only) = `pg-ssi-noro`, 2PL = `my-ser`. Báo cáo
 chỉ dùng tỉ lệ chỉ đọc 0-100%, không dùng `my-rr` và `std`.

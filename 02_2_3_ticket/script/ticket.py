@@ -196,7 +196,7 @@ def worker_main(wid, cfg, db, opts, seed, n_users, next_req, barrier, times, out
             # inventory chỉ có 4 hàng nên planner chọn Seq Scan cho UPDATE ... WHERE type = X
             # -> SIReadLock cấp relation -> mua hạng này "xung đột" với mua hạng khác dưới SSI
             # (chạy thử: hàng chục nghìn abort rw_dependencies dù không ai đọc ticket_sale).
-            # InnoDB luôn tra theo PRIMARY KEY; ép PG làm giống vậy (như ../dbt2pp).
+            # InnoDB luôn tra theo PRIMARY KEY; ép PG làm giống vậy (như dbt2pp.py).
             cur.execute("SET enable_seqscan = off")
     p = Purchase(cur, opts["mode"], opts["cost"], opts["prep_queries"], opts["pay_ms"], wid)
     begin_sql = (f"BEGIN ISOLATION LEVEL {cfg['iso']}" if engine == "pg" else "START TRANSACTION")

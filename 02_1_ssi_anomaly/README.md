@@ -18,7 +18,7 @@ Kịch bản chạy trên PostgreSQL ở hai mức cô lập: REPEATABLE READ (S
 script/
   si_anomaly.py                                   chạy kịch bản tự động, in diễn biến từng bước
   SSI01_SI_Anomaly_Ticket_PostgreSQL_pgAdmin.sql  cùng kịch bản để chạy tay trên pgAdmin (hai tab)
-  requirements.txt                                thư viện Python dùng chung cho cả chương 2
+  requirements.txt                                thư viện Python dùng chung cho cả repo
 ket_qua/                                          result_pg.txt
 ```
 

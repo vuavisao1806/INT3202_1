@@ -131,7 +131,7 @@ Không đo MySQL `REPEATABLE READ`. Đó không phải SI: `UPDATE`/`INSERT` đ�
 **Điều kiện chạy:**
 - PostgreSQL 18.7 và MySQL 26.10.0, đều trên tmpfs, buffer 128 MB, fsync bật.
 - Mọi điểm đo lặp 5 lần, lấy trung vị. Seed 42–46: cùng seed thì PostgreSQL và MySQL nhận cùng một chuỗi yêu cầu.
-- Số liệu: `../ket_qua/summary.csv`; các điểm SSI chạy lại với predicate lock 512/32: `../ket_qua/summary_predlock512.csv`. Hình: `../figures/`.
+- Số liệu: `../ket_qua/summary.csv`. Hình: `../figures/`.
 
 ### 1. rw, cheap: tính đúng đắn
 

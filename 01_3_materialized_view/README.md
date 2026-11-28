@@ -39,6 +39,9 @@ trong `03_single_run.sql`.
 
 ## Kết quả
 
+Thí nghiệm được thực hiện trên máy tính hệ điều hành Ubuntu, vi xử lý Intel Core i5-12500H (2.50 GHz),
+16 GB RAM và PostgreSQL 18.
+
 | Thao tác (ms) | 5 triệu | 10 triệu | 15 triệu | 20 triệu |
 |---|---|---|---|---|
 | View | 97,690 | 173,077 | 258,217 | 769,684 |

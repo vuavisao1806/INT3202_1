@@ -20,19 +20,19 @@ figures/
   sibench_throughput.pdf, sibench_p95_latency.pdf   trung vị 5 lần lặp
 ```
 
-5 lần lặp gồm lượt gốc 3 lần (seed 42-44) và 2 lần chạy thêm (seed 45-46), ghép lại và đánh số lần lặp
-liên tiếp.
-
 ## Chạy
 
 ```bash
 cd script
 ./tmpfs_db.sh start all
-MYSQL_PWD=... python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1 --storage tmpfs --warmup 15 --duration 60 --reps 3
-MYSQL_PWD=... python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1 --storage tmpfs --warmup 15 --duration 60 --reps 2 --seed 45 --out results_extra
+python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1 --storage tmpfs --warmup 15 --duration 60 --reps 5
 ```
 
 ## Kết quả
+
+Thí nghiệm được thực hiện trên máy tính hệ điều hành Ubuntu, vi xử lý Intel Core i5-12500H (2.50 GHz),
+16 GB RAM. Dữ liệu được đặt trong hệ thống tệp trong bộ nhớ (tmpfs) để hạn chế tác động từ việc ghi dữ
+liệu ra đĩa.
 
 Trong báo cáo: SI = `pg-si`, SSI = `pg-ssi`, 2PL = MySQL SERIALIZABLE (`my-ser-ac0` / `my-ser-ac1`).
 

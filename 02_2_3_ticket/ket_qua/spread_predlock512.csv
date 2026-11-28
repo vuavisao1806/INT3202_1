@@ -1,3 +1,0 @@
-config,mode,cost,users,workers,n,median_orig_tickets_per_s_sale,median_all_tickets_per_s_sale,min,max,median_change_pct,range_pct_of_median,values_by_rep
-pg-ssi,counter,expensive,100000,4,5,1223.5,1224.0,1210.1,1286.1,0.0,6.2,1224.0 1210.1 1223.5 1286.1 1251.5
-pg-ssi,count-insert,cheap,100000,4,5,801.5,829.8,363.0,989.7,3.5,75.5,989.7 363.0 801.5 829.8 856.1

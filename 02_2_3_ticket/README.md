@@ -37,7 +37,6 @@ ket_qua/           kết quả 5 lần lặp (seed 42-46) dùng trong báo cáo
   summary.csv                 trung vị qua 5 lần lặp, mỗi dòng một tổ hợp (cấu hình, rw/ww, loại transaction, worker)
   spread.csv                  chỉ số chính của từng lần lặp, trung vị 3 lần đầu so với 5 lần
   runs.jsonl                  số đo đầy đủ của từng lần chạy
-  *_predlock512.*             các điểm SSI chạy lại với predicate lock 512/32, cùng định dạng
 figures/   trung vị 5 lần lặp
   ticket_throughput_{ww,rw}_{cheap,expensive}_100k.pdf
   ticket_p95_latency_{ww,rw}_{cheap,expensive}_100k.pdf
@@ -50,13 +49,16 @@ Cần instance tmpfs dựng bằng `02_2_1_sibench/script/tmpfs_db.sh start all`
 ```bash
 cd script
 python ticket.py load --engine pg
-MYSQL_PWD=... python ticket.py load --engine my
-python ticket.py run pg-si pg-ssi my-ser --mode counter --cost cheap,expensive --users 100000
-python ticket.py run pg-si pg-ssi my-ser --mode count-insert --cost cheap,expensive --users 100000
-python ticket.py --seed 45 run pg-si pg-ssi my-ser --mode counter --cost cheap,expensive --users 100000 --reps 2 --out results_extra
+python ticket.py load --engine my
+python ticket.py run pg-si pg-ssi my-ser --mode counter --cost cheap,expensive --users 100000 --reps 5
+python ticket.py run pg-si pg-ssi my-ser --mode count-insert --cost cheap,expensive --users 100000 --reps 5
 ```
 
 ## Kết quả
+
+Thí nghiệm được thực hiện trên máy tính hệ điều hành Ubuntu, vi xử lý Intel Core i5-12500H (2.50 GHz),
+16 GB RAM. Dữ liệu được đặt trong hệ thống tệp trong bộ nhớ (tmpfs) để hạn chế tác động từ việc ghi dữ
+liệu ra đĩa.
 
 - **rw:** SI có throughput cao nhất nhưng bán vượt vé ở mọi điểm có hơn 1 worker: 2 / 16 / 39 / 73 vé
   (cheap) và 2 / 13 / 34 / 71 vé (expensive) ở 4 / 16 / 32 / 64 worker. SSI không bán vượt. Số lần

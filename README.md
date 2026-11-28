@@ -10,7 +10,6 @@ mục của báo cáo, bên trong có `script/` (code) và `ket_qua/` (số li�
 02_2_1_sibench       2.2.1  Benchmark SIBench
 02_2_2_dbt2pp        2.2.2  Benchmark DBT-2++
 02_2_3_ticket        2.2.3  Case study hệ thống bán vé
-02_2_4_smallbank     SmallBank
 docker               Dockerfile PostgreSQL 16
 ```
 
@@ -27,5 +26,4 @@ docker run -d --name hqtcsdl-pg16 -p 127.0.0.1:5433:5432 -e POSTGRES_PASSWORD=pg
 ```
 
 Chương 2 chạy trên Ubuntu, dữ liệu đặt trên tmpfs, dựng bằng `02_2_1_sibench/script/tmpfs_db.sh`. Hướng dẫn
-chi tiết của bản gốc nằm ở `script/README_goc.md` trong từng thư mục (đường dẫn import đã sửa cho khớp
-cấu trúc repo này).
+chi tiết của bản gốc nằm ở `script/README_goc.md` trong từng thư mục.

@@ -4,21 +4,20 @@ Repo chứa script và kết quả đo dùng trong báo cáo so sánh PostgreSQL
 mục của báo cáo, bên trong có `script/` (code) và `ket_qua/` (số liệu đã đo).
 
 ```
-01_4_function        1.4    Function trong PostgreSQL
-01_5_trigger         1.5    Trigger trong PostgreSQL
-02_1_ssi_anomaly     2.1    Ví dụ write skew (anomaly) tại cơ chế Snapshot Isolation (SI)
-02_2_1_sibench       2.2.1  Benchmark SIBENCH
-02_2_2_dbt2++        2.2.2  Benchmark DBT2++
-02_2_3_ticket        2.2.3  Case study hệ thống bán vé
-docker               Dockerfile PostgreSQL 16
+01_3_materialized_view  1.3    Materialized View trong PostgreSQL
+01_4_function           1.4    Function trong PostgreSQL
+01_5_trigger            1.5    Trigger trong PostgreSQL
+02_1_ssi_anomaly        2.1    Ví dụ write skew (anomaly) tại cơ chế Snapshot Isolation (SI)
+02_2_1_sibench          2.2.1  Benchmark SIBENCH
+02_2_2_dbt2++           2.2.2  Benchmark DBT2++
+02_2_3_ticket           2.2.3  Case study hệ thống bán vé
+docker                  Dockerfile PostgreSQL 16
 ```
-
-Mục 1.3 (Materialized View) chưa có code trong repo.
 
 ## Môi trường
 
-Chương 1 dùng PostgreSQL 16 trong Docker (cổng 5433, mật khẩu thử nghiệm `pg`); tài khoản MySQL đọc từ
-biến môi trường `MYSQL_*`.
+Mục 1.4 và 1.5 dùng PostgreSQL 16 trong Docker (cổng 5433, mật khẩu thử nghiệm `pg`); tài khoản MySQL đọc từ
+biến môi trường `MYSQL_*`. Mục 1.3 chạy trên PostgreSQL 18, kết nối lấy từ các biến chuẩn của psql.
 
 ```bash
 docker build -t hqtcsdl-pg16-ivm docker

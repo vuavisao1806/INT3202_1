@@ -38,12 +38,18 @@ SELECT k, v FROM sibench ORDER BY k;   -- EXPECT: 10 rows, v = 0
 -- ======== SECTION A: DOES AN UNCOMMITTED U BLOCK A Q?  (writer vs reader) ====
 -- A1 [SESSION A]: worker 1 is in the middle of U on key 3
 SELECT pg_backend_pid() AS session_A;
+-- ^ Run the line above ALONE first (note the PID), then run from BEGIN on:
+--   BEGIN ... ISOLATION LEVEL must be the FIRST statement of an execution,
+--   otherwise ERROR 25001 "must be called before any query".
 BEGIN ISOLATION LEVEL SERIALIZABLE;            -- or REPEATABLE READ
 UPDATE sibench SET v = v + 1 WHERE k = 3;
 -- HOLD TRANSACTION OPEN. Go to B1.
 
 -- B1 [SESSION B]: worker 2 runs Q at the same time
 SELECT pg_backend_pid() AS session_B;
+-- ^ Run the line above ALONE first (note the PID), then run from BEGIN on:
+--   BEGIN ... ISOLATION LEVEL must be the FIRST statement of an execution,
+--   otherwise ERROR 25001 "must be called before any query".
 BEGIN ISOLATION LEVEL SERIALIZABLE;            -- same level as A1
 SELECT k FROM sibench ORDER BY v, k LIMIT 1;
 COMMIT;

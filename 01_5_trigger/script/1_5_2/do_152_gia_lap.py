@@ -1,4 +1,4 @@
-"""Số liệu của mục 1.5.2 (bản viết lại 23/11/2026): hai case trên bảng giả lập theo bài của Laurenz Albe
+"""Số liệu của mục 1.5.2: hai case trên bảng giả lập theo bài của Laurenz Albe
 (Cybertec, 07/2018, "Rules or triggers to log bulk updates?"), PostgreSQL 16 (container hqtcsdl-pg16,
 CSDL cyberlab).
 

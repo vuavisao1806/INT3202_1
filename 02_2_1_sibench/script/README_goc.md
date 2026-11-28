@@ -57,11 +57,22 @@ Script dùng chung venv với `demo_anomaly`. Chạy thử nhanh (warmup 2 s, đ
 ../demo_anomaly/.venv/bin/python sibench.py pg-si pg-ssi --quick --rows 10,1000 --workers 1,4
 ```
 
-Chạy đầy đủ theo kế hoạch: N = 10, 100, 1.000, 10.000; 1, 4 và 16 worker; warmup 30 s; đo 120 s; lặp 5 lần. Bộ này mất khoảng **10 giờ cho 4 cấu hình**, nên có thể chạy riêng từng cấu hình:
+Mặc định của script (khi không truyền tham số): N = 10, 100, 1.000, 10.000; 1, 4 và 16 worker; warmup 30 s; đo 120 s; lặp 5 lần. Bộ này mất khoảng **10 giờ cho 4 cấu hình**, nên có thể chạy riêng từng cấu hình:
 
 ```bash
 MYSQL_PWD='ssi_pw' ../demo_anomaly/.venv/bin/python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1
 ```
+
+**Lượt chính thức của dự án không dùng mặc định trên** mà chạy trên tmpfs, ngắn hơn: N = 10, 100, 1.000, 10.000; 1, 4 và 16 worker; warmup 15 s; đo 60 s; tổng cộng 5 lần lặp:
+- Lượt gốc 3 lần (seed 42–44): `results/`.
+- 2 lần chạy thêm (seed 45–46): `results_extra/`.
+- Kết quả ghép 5 lần (`../merge_reps.py`): `results_5rep/all/`. Các hình nằm ở `../figures/5rep/`, bảng LaTeX ở `../tables/sibench_5rep.tex`.
+
+```bash
+../demo_anomaly/.venv/bin/python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1 --storage tmpfs --warmup 15 --duration 60 --reps 3
+```
+
+Điểm dao động mạnh nhất là `pg-ssi` ở N = 10, 16 worker. Năm lần lặp chia thành hai nhóm: ba lần ở khoảng 9.700–11.300 TPS và hai lần ở khoảng 33.000–36.400 TPS. Trung vị là 11.277 TPS. Khi trích số liệu của điểm này cần ghi rõ độ dao động.
 
 ### Chạy trên tmpfs (giống cấu hình in-memory của paper, §8.1)
 
@@ -145,9 +156,9 @@ Hai file dưới đây cho thấy cơ chế đứng sau các con số đo: ai ph
 
 ## Những điểm cần biết khi đọc kết quả
 
-- **Trên đĩa (`--storage disk`), chi phí fsync WAL che lấp chi phí của cơ chế điều khiển đồng thời.** Lượt chạy thử ngày 27/11/2026 với PostgreSQL 18.7, đo 10 s, lặp 2 lần, lấy trung vị:
+- **Trên đĩa (`--storage disk`), chi phí fsync WAL che lấp chi phí của cơ chế điều khiển đồng thời.** Lượt chạy thử với PostgreSQL 18.7, đo 10 s, lặp 2 lần, lấy trung vị:
 
-  Số liệu dưới đây lấy từ lượt chạy lại lúc 00:26–00:32. Cột trong ngoặc là lượt chạy đầu tiên, lúc 00:07–00:11.
+  Số liệu dưới đây lấy từ lượt chạy lại. Cột trong ngoặc là lượt chạy đầu tiên.
 
   | Cấu hình | Lưu trữ | TPS | p95 U |
   |---|---|---|---|

@@ -6,7 +6,7 @@
 --   T2: x <- SELECT COUNT(*) ...                      (same query)
 --   T1: IF x < 60 THEN INSERT ... ('001', ...); COMMIT
 --   T2: IF x < 60 THEN INSERT ... ('002', ...); COMMIT
--- Verified step by step on PostgreSQL 18.7 (tmpfs instance, 2026-11-28),
+-- Verified step by step on PostgreSQL 18.7 (tmpfs instance),
 --   two real connections: Section A -> 61, Section B -> B5 gets 40001, retry -> 60.
 -- Connection used by the lab: 127.0.0.1:5433, user postgres, database ssi_demo.
 --   Any PostgreSQL 13+ works.

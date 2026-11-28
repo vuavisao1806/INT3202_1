@@ -1,36 +1,49 @@
-# 2.1 Ví dụ write skew
+# 2.1 Ví dụ bất thường của Snapshot Isolation: bán vượt vé
 
-Kịch bản "bác sĩ trực" của Ports và Grittner (2012): luôn phải còn ít nhất 1 bác sĩ trực. Hai transaction
-cùng đếm thấy 2 người đang trực, rồi mỗi bên cho một người khác nhau nghỉ. Kịch bản chạy ở 5 cấu hình:
-PostgreSQL REPEATABLE READ (SI), PostgreSQL SERIALIZABLE (SSI), MySQL REPEATABLE READ, MySQL SERIALIZABLE
-với `autocommit=0` và với `autocommit=1`.
+Show "Anh trai say hai" có 60 vé và đã bán 59. Hai người mua T1 (user `001`) và T2 (user `002`) cùng chạy
+một transaction: đếm số vé đã bán, nếu còn dưới 60 thì chèn một vé cho mình. Lịch chạy giống hình
+"Snapshot isolation" trong báo cáo:
+
+```
+T1: x <- SELECT COUNT(*) FROM ticket WHERE ticket_name = 'Anh trai say hai'     -- 59
+T2: x <- SELECT COUNT(*) FROM ticket WHERE ticket_name = 'Anh trai say hai'     -- 59
+T1: IF x < 60 THEN INSERT INTO ticket (user_id, ticket_name) VALUES ('001', ...); COMMIT
+T2: IF x < 60 THEN INSERT INTO ticket (user_id, ticket_name) VALUES ('002', ...); COMMIT
+```
+
+Kịch bản chạy trên PostgreSQL ở hai mức cô lập: REPEATABLE READ (Snapshot Isolation, SI) và SERIALIZABLE
+(Serializable Snapshot Isolation, SSI).
 
 ```
 script/
-  write_skew.py         chạy kịch bản tự động, in diễn biến từng bước
-  SSI01_*.sql           cùng kịch bản để chạy tay trên pgAdmin / MySQL Workbench (hai cửa sổ)
-  requirements.txt      thư viện Python dùng chung cho cả chương 2
-ket_qua/                result_pg.txt, result_my.txt
+  si_anomaly.py                                   chạy kịch bản tự động, in diễn biến từng bước
+  SSI01_SI_Anomaly_Ticket_PostgreSQL_pgAdmin.sql  cùng kịch bản để chạy tay trên pgAdmin (hai tab)
+  requirements.txt                                thư viện Python dùng chung cho cả chương 2
+ket_qua/                                          result_pg.txt
 ```
 
 ## Chạy
 
 ```bash
 pip install -r script/requirements.txt
-python script/write_skew.py pg-rr pg-ser                          # PG_DSN mặc định dbname=ssi_demo
-MYSQL_PWD=... python script/write_skew.py my-rr my-ser my-ser-ac1
+python script/si_anomaly.py                        # PG_DSN mặc định: host=localhost port=5432 user=postgres dbname=ssi_demo
 ```
+
+Chạy tay: mở `script/SSI01_SI_Anomaly_Ticket_PostgreSQL_pgAdmin.sql` trong hai tab Query Tool của pgAdmin
+(Session A = T1, Session B = T2) và làm theo từng bước `A0`, `A1`, `B0`, `B1`, ... trong file.
 
 ## Kết quả
 
-| Cấu hình | Transaction bị hủy | Còn trực | Kết luận |
+| Mức cô lập | Transaction bị hủy | Số vé đã bán | Kết luận |
 |---|---|---|---|
-| PostgreSQL REPEATABLE READ | không | 0 | vi phạm quy tắc |
-| PostgreSQL SERIALIZABLE | T2, lỗi 40001 | 1 | giữ được, T2 chạy lại thì thấy chỉ còn 1 người |
-| MySQL REPEATABLE READ | không | 0 | vi phạm quy tắc |
-| MySQL SERIALIZABLE, `autocommit=0` | T2, deadlock 1213 | 1 | giữ được |
-| MySQL SERIALIZABLE, `autocommit=1` | không | 0 | vi phạm quy tắc |
+| REPEATABLE READ (SI) | không | 61 | bán vượt |
+| SERIALIZABLE (SSI) | T2, lỗi 40001 ngay ở `INSERT` | 60 | đúng, T2 chạy lại thì thấy đã hết vé |
 
-SI để lọt write skew vì hai transaction ghi vào hai dòng khác nhau. SSI phát hiện vòng phụ thuộc đọc-ghi
-và hủy một bên. MySQL SERIALIZABLE chặn được nhờ khóa chia sẻ khi đọc, nhưng chỉ khi tắt autocommit; bật
-autocommit thì lệnh `SELECT` đọc snapshot, không khóa nên vẫn lọt.
+SI để lọt bất thường vì hai transaction chèn hai dòng khác nhau, không ghi chung dòng nào, nên luật
+first-updater-wins không áp dụng. Thứ hai bên xung đột là vị từ "các vé của show này" (phantom): mỗi bên
+quyết định dựa trên một snapshot không chứa vé của bên kia.
+
+SSI ghi lại những gì mỗi transaction đã đọc (SIReadLock). T2 đọc tập vé mà T1 đã ghi (T2 →rw T1), T1 đọc
+tập vé mà T2 đang ghi (T1 →rw T2). Hai cạnh đọc-ghi tạo thành vòng, T1 đã commit nên SSI hủy T2 với lỗi
+`could not serialize access due to read/write dependencies among transactions` (*"Canceled on
+identification as a pivot, during write"*). T2 chạy lại thì đếm được 60 vé và không mua.

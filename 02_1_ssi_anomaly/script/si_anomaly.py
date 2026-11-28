@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """
-Demo write skew "hai bác sĩ trực" (Ports & Grittner 2012, §2.1.1, Hình 1).
+Demo bất thường của Snapshot Isolation: bán vượt vé (hình "Snapshot isolation", SI_anomaly.pdf).
 
-Ràng buộc nghiệp vụ: luôn còn ít nhất 1 bác sĩ đang trực.
-Mỗi giao dịch: đếm số bác sĩ đang trực; nếu >= 2 thì cho bác sĩ của mình nghỉ.
+Ràng buộc nghiệp vụ: show "Anh trai say hai" chỉ có 60 vé; đã bán 59.
+Mỗi giao dịch (một người mua): đếm số vé đã bán; nếu < 60 thì chèn một vé cho mình.
 
-Lịch chạy cố định (cả hai cùng đọc xong trước khi bên nào ghi):
-    T1: BEGIN            T1: đếm (thấy 2)
-    T2: BEGIN            T2: đếm (thấy 2)
-    T1: UPDATE Alice     T2: UPDATE Bob
-    T1: COMMIT           T2: COMMIT
-Giao dịch nào bị hủy (40001 / deadlock 1213 / lock wait timeout 1205) được chạy lại
+Lịch chạy cố định, giống hình:
+    T1: BEGIN            T1: x <- COUNT(*)      (thấy 59)
+    T2: BEGIN            T2: x <- COUNT(*)      (thấy 59)
+    T1: INSERT '001'     T1: COMMIT
+    T2: INSERT '002'     T2: COMMIT
+Nếu một câu lệnh bị chặn (đang chờ khóa), lịch vẫn chạy tiếp sang bước sau; các bước
+còn lại của phiên đó được làm khi câu lệnh bị chặn trả về.
+Giao dịch nào bị hủy (40001 serialization failure / 40P01 deadlock) được chạy lại
 toàn bộ sau khi lịch kết thúc (đúng như PostgreSQL §13.5 khuyến nghị).
 
 Mỗi phiên chạy trên một thread và kết nối riêng. Nếu một câu lệnh chưa trả về sau
@@ -39,39 +41,21 @@ CONFIGS = {
         begin=["BEGIN ISOLATION LEVEL SERIALIZABLE"],
         commit=["COMMIT"],
     ),
-    "my-rr": dict(
-        engine="my", label="MySQL/InnoDB REPEATABLE READ, autocommit=0",
-        setup=["SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ",
-               "SET autocommit = 0"],
-        begin=[],                      # giao dịch tự mở ở câu lệnh đầu tiên
-        commit=["COMMIT"],
-    ),
-    "my-ser": dict(
-        engine="my", label="MySQL/InnoDB SERIALIZABLE, autocommit=0",
-        setup=["SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE",
-               "SET autocommit = 0"],
-        begin=[],
-        commit=["COMMIT"],
-    ),
-    "my-ser-ac1": dict(
-        engine="my", label="MySQL/InnoDB SERIALIZABLE, autocommit=1 (mỗi câu là 1 giao dịch)",
-        setup=["SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE",
-               "SET autocommit = 1"],
-        begin=[],                      # không có ranh giới giao dịch bao quanh nghiệp vụ
-        commit=[],
-    ),
 }
 
-DOCTOR = {"T1": "Alice", "T2": "Bob"}
+SHOW = "Anh trai say hai"
+QUOTA = 60
+SOLD_BEFORE = 59
+USER = {"T1": "001", "T2": "002"}
 
-SQL_COUNT = "SELECT COUNT(*) FROM doctors WHERE on_call = TRUE"
-SQL_OFF = "UPDATE doctors SET on_call = FALSE WHERE name = '{name}'"
+SQL_COUNT = f"SELECT COUNT(*) FROM ticket WHERE ticket_name = '{SHOW}'"
+SQL_BUY = "INSERT INTO ticket (user_id, ticket_name) VALUES ('{user}', '" + SHOW + "')"
 
 SCHEDULE = [
     ("T1", "begin"), ("T1", "read"),
     ("T2", "begin"), ("T2", "read"),
-    ("T1", "write"), ("T2", "write"),
-    ("T1", "commit"), ("T2", "commit"),
+    ("T1", "write"), ("T1", "commit"),
+    ("T2", "write"), ("T2", "commit"),
 ]
 
 
@@ -86,27 +70,11 @@ def make_factory(engine, args):
             # autocommit=True ở driver: tự gửi BEGIN/COMMIT để kiểm soát chính xác ranh giới.
             return psycopg.connect(args.pg_dsn, autocommit=True)
         return connect
-
-    import pymysql
-
-    def connect():
-        conn = pymysql.connect(host=args.my_host, port=args.my_port, user=args.my_user,
-                               password=args.my_password, database=args.my_db,
-                               autocommit=True)
-        with conn.cursor() as cur:
-            cur.execute(f"SET SESSION innodb_lock_wait_timeout = {args.lock_wait_timeout}")
-        return conn
-    return connect
+    raise ValueError(f"engine không hỗ trợ: {engine}")
 
 
 def error_kind(exc):
-    """Phân loại lỗi để biết có nên chạy lại giao dịch hay không.
-    Kiểm tra mã lỗi MySQL TRƯỚC: PyMySQL 2.x gán sqlstate='40001' cho cả lỗi 1213."""
-    code = exc.args[0] if getattr(exc, "args", None) and isinstance(exc.args[0], int) else None
-    if code == 1213:
-        return "deadlock(1213)"
-    if code == 1205:
-        return "lock_wait_timeout(1205)"
+    """Phân loại lỗi để biết có nên chạy lại giao dịch hay không."""
     sqlstate = getattr(exc, "sqlstate", None)
     if sqlstate == "40001":
         return "serialization_failure(40001)"
@@ -171,7 +139,8 @@ class Runner:
         self.t0 = time.perf_counter()
         self.factory = make_factory(cfg["engine"], args)
         self.sessions = {}
-        self.pending = {}       # tên phiên -> (sql, thời điểm gửi, kind, callback)
+        self.pending = {}       # tên phiên -> câu lệnh đang chờ khóa
+        self.deferred = {}      # tên phiên -> các bước phải hoãn vì phiên đang bị chặn
         self.state = {}         # tên phiên -> dict(count=..., aborted=..., why=...)
         self.retries = {}
 
@@ -184,19 +153,22 @@ class Runner:
     def reset_table(self):
         conn = self.factory()
         cur = conn.cursor()
-        engine_clause = " ENGINE=InnoDB" if self.cfg["engine"] == "my" else ""
-        cur.execute("DROP TABLE IF EXISTS doctors")
-        cur.execute("CREATE TABLE doctors (name VARCHAR(20) PRIMARY KEY, "
-                    f"on_call BOOLEAN NOT NULL){engine_clause}")
-        cur.execute("INSERT INTO doctors VALUES ('Alice', TRUE), ('Bob', TRUE)")
+        cur.execute("DROP TABLE IF EXISTS ticket")
+        cur.execute("CREATE TABLE ticket (ticket_id SERIAL PRIMARY KEY, "
+                    "user_id VARCHAR(10) NOT NULL, ticket_name VARCHAR(50) NOT NULL)")
+        for i in range(1, SOLD_BEFORE + 1):
+            cur.execute("INSERT INTO ticket (user_id, ticket_name) "
+                        f"VALUES ('old{i}', '{SHOW}')")
         cur.close()
         conn.close()
 
     def final_count(self):
         conn = self.factory()
         cur = conn.cursor()
-        cur.execute("SELECT name, on_call FROM doctors ORDER BY name")
-        rows = cur.fetchall()
+        cur.execute(SQL_COUNT)
+        sold = cur.fetchone()[0]
+        cur.execute("SELECT user_id FROM ticket WHERE user_id IN ('001', '002') ORDER BY user_id")
+        rows = (sold, [r[0] for r in cur.fetchall()])
         cur.close()
         conn.close()
         return rows
@@ -266,9 +238,14 @@ class Runner:
         self.collect_others(who)
 
     # ---- logic nghiệp vụ ----------------------------------------------
-    def step(self, who, action):
+    def step(self, who, action, in_schedule=False):
         st = self.state[who]
         if st["aborted"]:
+            return
+        if in_schedule and who in self.pending:
+            # Phiên còn đang chờ khóa: hoãn bước này, lịch chạy tiếp sang phiên khác.
+            self.deferred.setdefault(who, []).append(action)
+            self.log(who, f"… {action.upper()} hoãn lại: phiên còn đang chờ câu lệnh trước")
             return
         if action == "begin":
             for sql in self.cfg["begin"]:
@@ -280,10 +257,10 @@ class Runner:
                 self.collect(who, wait=self.args.lock_wait_timeout + 5)
                 if st["aborted"]:
                     return
-            if st["count"] is not None and st["count"] >= 2:
-                self.send(who, SQL_OFF.format(name=DOCTOR[who]))
+            if st["count"] is not None and st["count"] < QUOTA:
+                self.send(who, SQL_BUY.format(user=USER[who]))
             else:
-                self.log(who, f"· chỉ còn {st['count']} bác sĩ trực → {DOCTOR[who]} ở lại")
+                self.log(who, f"· đã bán {st['count']} vé = {QUOTA} → hết vé, {USER[who]} không mua")
         elif action == "commit":
             for sql in self.cfg["commit"]:
                 self.send(who, sql)
@@ -320,9 +297,14 @@ class Runner:
 
         self.t0 = time.perf_counter()
         for who, action in SCHEDULE:
-            self.step(who, action)
-        for who in list(self.pending):
-            self.collect(who, wait=self.args.lock_wait_timeout + 5)
+            self.step(who, action, in_schedule=True)
+        for who in ("T1", "T2"):
+            if who in self.pending:
+                self.collect(who, wait=self.args.lock_wait_timeout + 5)
+            for action in self.deferred.pop(who, []):
+                self.step(who, action)
+                if who in self.pending:
+                    self.collect(who, wait=self.args.lock_wait_timeout + 5)
 
         aborted = {w: self.state[w]["why"] for w in ("T1", "T2") if self.state[w]["aborted"]}
         for who in aborted:
@@ -330,9 +312,8 @@ class Runner:
 
         for s in self.sessions.values():
             s.stop()
-        rows = self.final_count()
-        on_call = sum(1 for _, oc in rows if oc)
-        return dict(aborted=aborted, on_call=on_call, rows=rows, retries=dict(self.retries))
+        sold, buyers = self.final_count()
+        return dict(aborted=aborted, sold=sold, buyers=buyers, retries=dict(self.retries))
 
 
 # ---------------------------------------------------------------------------
@@ -343,15 +324,10 @@ def main():
                    help=f"cấu hình cần chạy (mặc định: tất cả): {', '.join(CONFIGS)}")
     p.add_argument("--pg-dsn", default=os.environ.get(
         "PG_DSN", "host=localhost port=5432 user=postgres dbname=ssi_demo"))
-    p.add_argument("--my-host", default=os.environ.get("MYSQL_HOST", "127.0.0.1"))
-    p.add_argument("--my-port", type=int, default=int(os.environ.get("MYSQL_PORT", 3306)))
-    p.add_argument("--my-user", default=os.environ.get("MYSQL_USER", "ssi"))
-    p.add_argument("--my-password", default=os.environ.get("MYSQL_PWD", ""))
-    p.add_argument("--my-db", default=os.environ.get("MYSQL_DB", "ssi_demo"))
     p.add_argument("--block-threshold", type=float, default=1.0,
                    help="sau bao nhiêu giây thì coi một câu lệnh là đang chờ khóa")
     p.add_argument("--lock-wait-timeout", type=int, default=10,
-                   help="innodb_lock_wait_timeout (giây) cho các phiên MySQL")
+                   help="thời gian tối đa (giây) đợi một câu lệnh đang bị chặn")
     args = p.parse_args()
 
     unknown = [c for c in args.configs if c not in CONFIGS]
@@ -368,15 +344,16 @@ def main():
             print(f"  ! không chạy được: {short(e)}")
             summary.append((name, cfg["label"], "-", "-", "không chạy được"))
             continue
-        verdict = "✅ giữ được ràng buộc" if r["on_call"] >= 1 else "❌ VI PHẠM: 0 bác sĩ trực"
+        verdict = ("✅ đúng: không bán vượt" if r["sold"] <= QUOTA
+                   else f"❌ BÁN VƯỢT: {r['sold']} vé cho {QUOTA} chỗ")
         aborted = ", ".join(f"{w}: {why}" for w, why in r["aborted"].items()) or "không"
-        print(f"  Kết quả cuối: {r['rows']}  →  {verdict}")
-        summary.append((name, cfg["label"], aborted, str(r["on_call"]), verdict))
+        print(f"  Kết quả cuối: đã bán {r['sold']} vé, người mua mới: {r['buyers']}  →  {verdict}")
+        summary.append((name, cfg["label"], aborted, str(r["sold"]), verdict))
 
     print("\n=== Tóm tắt ===")
-    print(f"{'cấu hình':<11} | {'giao dịch bị hủy':<34} | còn trực | kết luận")
-    for name, _, aborted, on_call, verdict in summary:
-        print(f"{name:<11} | {aborted:<34} | {on_call:^8} | {verdict}")
+    print(f"{'cấu hình':<11} | {'giao dịch bị hủy':<34} | đã bán | kết luận")
+    for name, _, aborted, sold, verdict in summary:
+        print(f"{name:<11} | {aborted:<34} | {sold:^6} | {verdict}")
 
 
 if __name__ == "__main__":

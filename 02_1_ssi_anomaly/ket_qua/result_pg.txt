@@ -1,32 +1,31 @@
 
 === pg-rr: PostgreSQL REPEATABLE READ (SI) ===
          0 ms  T1  ✔ BEGIN ISOLATION LEVEL REPEATABLE READ
-       205 ms  T1  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
-       406 ms  T2  ✔ BEGIN ISOLATION LEVEL REPEATABLE READ
-       607 ms  T2  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
-       811 ms  T1  ✔ UPDATE doctors SET on_call = FALSE WHERE name = 'Alice'
-      1012 ms  T2  ✔ UPDATE doctors SET on_call = FALSE WHERE name = 'Bob'
-      1218 ms  T1  ✔ COMMIT
-      1422 ms  T2  ✔ COMMIT
-  Kết quả cuối: [('Alice', False), ('Bob', False)]  →  ❌ VI PHẠM: 0 bác sĩ trực
+       204 ms  T1  ✔ SELECT COUNT(*) FROM ticket WHERE ticket_name = 'Anh trai say hai'  →  59
+       405 ms  T2  ✔ BEGIN ISOLATION LEVEL REPEATABLE READ
+       607 ms  T2  ✔ SELECT COUNT(*) FROM ticket WHERE ticket_name = 'Anh trai say hai'  →  59
+       808 ms  T1  ✔ INSERT INTO ticket (user_id, ticket_name) VALUES ('001', 'Anh trai say hai')
+      1008 ms  T1  ✔ COMMIT
+      1209 ms  T2  ✔ INSERT INTO ticket (user_id, ticket_name) VALUES ('002', 'Anh trai say hai')
+      1410 ms  T2  ✔ COMMIT
+  Kết quả cuối: đã bán 61 vé, người mua mới: ['001', '002']  →  ❌ BÁN VƯỢT: 61 vé cho 60 chỗ
 
 === pg-ser: PostgreSQL SERIALIZABLE (SSI) ===
-         1 ms  T1  ✔ BEGIN ISOLATION LEVEL SERIALIZABLE
-       202 ms  T1  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
+         0 ms  T1  ✔ BEGIN ISOLATION LEVEL SERIALIZABLE
+       202 ms  T1  ✔ SELECT COUNT(*) FROM ticket WHERE ticket_name = 'Anh trai say hai'  →  59
        403 ms  T2  ✔ BEGIN ISOLATION LEVEL SERIALIZABLE
-       605 ms  T2  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  2
-       806 ms  T1  ✔ UPDATE doctors SET on_call = FALSE WHERE name = 'Alice'
-      1008 ms  T2  ✔ UPDATE doctors SET on_call = FALSE WHERE name = 'Bob'
-      1212 ms  T1  ✔ COMMIT
-      1415 ms  T2  ✘ COMMIT  →  serialization_failure(40001): could not serialize access due to read/write dependencies among transactions
-      1615 ms  T2  ↻ chạy lại toàn bộ giao dịch (lần 1)
-      1616 ms  T2  ✔ BEGIN ISOLATION LEVEL SERIALIZABLE
-      1817 ms  T2  ✔ SELECT COUNT(*) FROM doctors WHERE on_call = TRUE  →  1
-      2017 ms  T2  · chỉ còn 1 bác sĩ trực → Bob ở lại
-      2018 ms  T2  ✔ COMMIT
-  Kết quả cuối: [('Alice', False), ('Bob', True)]  →  ✅ giữ được ràng buộc
+       604 ms  T2  ✔ SELECT COUNT(*) FROM ticket WHERE ticket_name = 'Anh trai say hai'  →  59
+       805 ms  T1  ✔ INSERT INTO ticket (user_id, ticket_name) VALUES ('001', 'Anh trai say hai')
+      1006 ms  T1  ✔ COMMIT
+      1207 ms  T2  ✘ INSERT INTO ticket (user_id, ticket_name) VALUES ('002', 'Anh trai say hai')  →  serialization_failure(40001): could not serialize access due to read/write dependencies among transactions
+      1407 ms  T2  ↻ chạy lại toàn bộ giao dịch (lần 1)
+      1408 ms  T2  ✔ BEGIN ISOLATION LEVEL SERIALIZABLE
+      1609 ms  T2  ✔ SELECT COUNT(*) FROM ticket WHERE ticket_name = 'Anh trai say hai'  →  60
+      1809 ms  T2  · đã bán 60 vé = 60 → hết vé, 002 không mua
+      1810 ms  T2  ✔ COMMIT
+  Kết quả cuối: đã bán 60 vé, người mua mới: ['001']  →  ✅ đúng: không bán vượt
 
 === Tóm tắt ===
-cấu hình    | giao dịch bị hủy                   | còn trực | kết luận
-pg-rr       | không                              |    0     | ❌ VI PHẠM: 0 bác sĩ trực
-pg-ser      | T2: serialization_failure(40001)   |    1     | ✅ giữ được ràng buộc
+cấu hình    | giao dịch bị hủy                   | đã bán | kết luận
+pg-rr       | không                              |   61   | ❌ BÁN VƯỢT: 61 vé cho 60 chỗ
+pg-ser      | T2: serialization_failure(40001)   |   60   | ✅ đúng: không bán vượt

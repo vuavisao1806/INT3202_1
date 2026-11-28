@@ -6,8 +6,8 @@ mục của báo cáo, bên trong có `script/` (code) và `ket_qua/` (số li�
 ```
 01_4_function        1.4    Function trong PostgreSQL
 01_5_trigger         1.5    Trigger trong PostgreSQL
-02_1_ssi_anomaly     2.1    Cơ chế SSI: ví dụ write skew
-02_2_1_sibench       2.2.1  Benchmark SIBench
+02_1_ssi_anomaly     2.1    Ví dụ write skew (anomaly) tại cơ chế Snapshot Isolation (SI)
+02_2_1_sibench       2.2.1  Benchmark SIBENCH
 02_2_2_dbt2pp        2.2.2  Benchmark DBT-2++
 02_2_3_ticket        2.2.3  Case study hệ thống bán vé
 docker               Dockerfile PostgreSQL 16

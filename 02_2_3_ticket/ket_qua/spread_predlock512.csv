@@ -1,0 +1,8 @@
+config,mode,cost,users,workers,n,median_orig_tickets_per_s_sale,median_all_tickets_per_s_sale,min,max,median_change_pct,range_pct_of_median,values_by_rep
+pg-ssi,counter,expensive,100000,4,5,1223.5,1224.0,1210.1,1286.1,0.0,6.2,1224.0 1210.1 1223.5 1286.1 1251.5
+pg-ssi,count-insert,cheap,100000,4,5,801.5,829.8,363.0,989.7,3.5,75.5,989.7 363.0 801.5 829.8 856.1
+pg-ssi,counter,expensive,1000000,16,5,751.1,753.0,595.8,778.8,0.3,24.3,595.8 751.1 753.0 778.8 757.5
+pg-ssi,counter,expensive,1000000,64,5,164.9,166.1,164.4,171.4,0.7,4.2,166.1 164.4 164.9 171.4 169.0
+pg-ssi,counter,expensive,1000000,1,5,1018.2,1018.2,956.1,1064.7,0.0,10.7,956.1 984.5 1064.7 1018.2 1050.4
+pg-ssi,counter,expensive,1000000,4,5,1363.8,1363.8,1255.7,1409.3,0.0,11.3,1255.7 1363.8 1375.3 1409.3 1359.4
+pg-ssi,counter,expensive,1000000,32,5,418.5,418.5,410.0,431.7,0.0,5.2,431.7 418.5 414.9 410.0 422.7

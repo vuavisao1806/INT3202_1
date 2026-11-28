@@ -1,6 +1,6 @@
 -- ============================================================================
 -- SSI05 | TICKET SALE: TWO BUYERS, ONE TICKET LEFT | PostgreSQL 18 (pgAdmin 4)
--- Verified step by step on PostgreSQL 18.7 (tmpfs instance, 2026-11-27).
+-- Verified step by step on PostgreSQL 18.7 (tmpfs instance).
 -- Connection used by the lab: 127.0.0.1:5433, user postgres, database ssi_demo
 --   (started with sibench/tmpfs_db.sh start pg). Any PostgreSQL 13+ works.
 -- Automated equivalent (full benchmark): ticket.py run pg-si pg-ssi
@@ -50,12 +50,18 @@ SELECT (SELECT COUNT(*) FROM ticket_sale WHERE type = 1) AS sold,
 -- ===== SECTION A: COUNT-INSERT UNDER REPEATABLE READ (= SI) ===============
 -- A1 [SESSION A]:
 SELECT pg_backend_pid() AS session_A;
+-- ^ Run the line above ALONE first (note the PID), then run from BEGIN on:
+--   BEGIN ... ISOLATION LEVEL must be the FIRST statement of an execution,
+--   otherwise ERROR 25001 "must be called before any query".
 BEGIN ISOLATION LEVEL REPEATABLE READ;
 SELECT COUNT(*) FROM ticket_sale WHERE type = 1;          -- EXPECT: 59 (< 60)
 -- PAUSE A. Go to B1.
 
 -- B1 [SESSION B]:
 SELECT pg_backend_pid() AS session_B;
+-- ^ Run the line above ALONE first (note the PID), then run from BEGIN on:
+--   BEGIN ... ISOLATION LEVEL must be the FIRST statement of an execution,
+--   otherwise ERROR 25001 "must be called before any query".
 BEGIN ISOLATION LEVEL REPEATABLE READ;
 SELECT COUNT(*) FROM ticket_sale WHERE type = 1;          -- EXPECT: 59 (< 60)
 -- Go to A2.

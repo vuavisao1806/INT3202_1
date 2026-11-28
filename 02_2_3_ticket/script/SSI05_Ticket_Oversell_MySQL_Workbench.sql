@@ -1,6 +1,6 @@
 -- ============================================================================
 -- SSI05 | TICKET SALE: TWO BUYERS, ONE TICKET LEFT | MySQL 8.4+ / InnoDB (Workbench)
--- Verified step by step on MySQL 26.10.0 (tmpfs instance, 2026-11-27).
+-- Verified step by step on MySQL 26.10.0 (tmpfs instance).
 -- Connection used by the lab: 127.0.0.1:3307, user ssi, empty password
 --   (started with sibench/tmpfs_db.sh start my).
 -- Automated equivalent (full benchmark): ticket.py run my-ser

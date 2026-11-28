@@ -33,7 +33,7 @@ Các quyết định riêng của script này:
 | `pg-ssi` | PostgreSQL SERIALIZABLE (SSI) | `BEGIN … READ ONLY` (bật tối ưu safe snapshot) | `pg-si` |
 | `pg-ssi-noro` | PostgreSQL SERIALIZABLE (SSI) | không khai báo, giống "SSI (no r/o opt.)" trong Hình 5 | `pg-si` |
 | `my-rr` | InnoDB REPEATABLE READ (không serializable) | `START TRANSACTION READ ONLY` | chính nó |
-| `my-ser` | InnoDB SERIALIZABLE | `START TRANSACTION READ ONLY` (vẫn lấy khóa S, xem SSI01 Section D) | `my-rr` |
+| `my-ser` | InnoDB SERIALIZABLE | `START TRANSACTION READ ONLY` (vẫn lấy khóa S) | `my-rr` |
 
 `summary.csv` có hai cột chuẩn hóa:
 
@@ -62,32 +62,32 @@ Giống `sibench.py`, thêm vài cột riêng cho DBT-2++:
 
 ## Chạy
 
-Cần hai instance tmpfs, khởi động bằng `../sibench/tmpfs_db.sh start`. Dùng chung venv của `../demo_anomaly`.
+Cần hai instance tmpfs, khởi động bằng `../../02_2_1_sibench/script/tmpfs_db.sh start all`. Thư viện Python: `pip install -r ../../02_1_ssi_anomaly/script/requirements.txt`.
 
 Mỗi hệ cần khoảng 2 GB trên `/dev/shm` (`tpcc_base` cộng `tpcc_run`). Máy có 15 GB RAM, nên chạy từng hệ một rồi xóa dữ liệu của hệ đó.
 
 1. PostgreSQL, khoảng 85 phút cho 3 lần lặp: 3 cấu hình × 7 tỉ lệ × 3 lần lặp × (15 s làm nóng + 60 s đo).
 
    ```bash
-   ../demo_anomaly/.venv/bin/python dbt2pp.py load --engine pg --warehouses 10
+   python dbt2pp.py load --engine pg --warehouses 10
    ```
    ```bash
-   systemd-inhibit --what=idle:sleep --who=dbt2pp --why="DBT-2++ PG" ../demo_anomaly/.venv/bin/python dbt2pp.py run pg-si pg-ssi pg-ssi-noro > results_pg.log 2>&1
+   systemd-inhibit --what=idle:sleep --who=dbt2pp --why="DBT-2++ PG" python dbt2pp.py run pg-si pg-ssi pg-ssi-noro > results_pg.log 2>&1
    ```
    ```bash
-   ../demo_anomaly/.venv/bin/python dbt2pp.py drop --engine pg
+   python dbt2pp.py drop --engine pg
    ```
 
 2. MySQL, khoảng 70 phút.
 
    ```bash
-   ../demo_anomaly/.venv/bin/python dbt2pp.py load --engine my --warehouses 10
+   python dbt2pp.py load --engine my --warehouses 10
    ```
    ```bash
-   systemd-inhibit --what=idle:sleep --who=dbt2pp --why="DBT-2++ MySQL" ../demo_anomaly/.venv/bin/python dbt2pp.py run my-rr my-ser > results_my.log 2>&1
+   systemd-inhibit --what=idle:sleep --who=dbt2pp --why="DBT-2++ MySQL" python dbt2pp.py run my-rr my-ser > results_my.log 2>&1
    ```
    ```bash
-   ../demo_anomaly/.venv/bin/python dbt2pp.py drop --engine my
+   python dbt2pp.py drop --engine my
    ```
 
 Tùy chọn của `run`:
@@ -115,7 +115,7 @@ Tùy chọn của `run`:
 - **Tái hiện:**
 
   ```bash
-  ../demo_anomaly/.venv/bin/python dbt2pp.py run pg-ssi --pg-allow-seqscan --quick
+  python dbt2pp.py run pg-ssi --pg-allow-seqscan --quick
   ```
 
 **2. Vì sao chọn 4 worker.**
@@ -131,7 +131,7 @@ Tùy chọn của `run`:
 - 10 warehouse trên tmpfs, 4 worker.
 - Mỗi điểm đo: warmup 15 s, đo 60 s, lặp 5 lần. TPS ghi trong bảng là trung vị của 5 lần.
 - 5 lần lặp gồm lượt gốc 3 lần (seed 42–44, `results/`) và 2 lần chạy thêm (seed 45–46, `results_extra/`). Mỗi lượt nạp lại dữ liệu từ đầu.
-- Bảng dưới lấy từ `results_5rep/all/` (sinh bởi `../merge_reps.py`), gồm `summary.csv`, `runs.jsonl`, và `spread.csv` so trung vị 3 lần với 5 lần. Không có cặp cấu hình nào đổi thứ tự giữa PostgreSQL và MySQL; vài cặp sát nhau (`pg-si` với `pg-ssi`, `my-rr` với `my-ser`) đổi chỗ cho nhau trong phạm vi nhiễu.
+- Bảng dưới lấy từ `../ket_qua/`, gồm `summary.csv`, `runs.jsonl`, và `spread.csv` so trung vị 3 lần với 5 lần. Không có cặp cấu hình nào đổi thứ tự giữa PostgreSQL và MySQL; vài cặp sát nhau (`pg-si` với `pg-ssi`, `my-rr` với `my-ser`) đổi chỗ cho nhau trong phạm vi nhiễu.
 
 ### PostgreSQL (đối chiếu Hình 5a của Ports & Grittner)
 

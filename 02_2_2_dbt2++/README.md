@@ -35,10 +35,14 @@ MYSQL_PWD=... python dbt2pp.py --seed 45 run my-rr my-ser --reps 2 --out results
 
 ## Kết quả
 
-- SSI chênh SI không đáng kể: thông lượng SSI/SI 0,95-1,01 ở mọi tỉ lệ chỉ đọc, lần thử bị hủy không quá 0,2%.
-- Khai báo `READ ONLY` có ích khi toàn transaction chỉ đọc: ở 100% chỉ đọc, `pg-ssi-noro` chỉ bằng 0,89
-  lần SI, còn `pg-ssi` bằng 1,00 lần.
-- MySQL SERIALIZABLE so với REPEATABLE READ là 0,91-1,05 lần, không có lần hủy nào. Độ trễ p95 của MySQL
-  SERIALIZABLE cao nhất trong các cấu hình và giảm dần khi tỉ lệ chỉ đọc tăng, vì ít phải chờ khóa ghi hơn.
-- Ở cùng mức SERIALIZABLE, MySQL đạt 0,34-0,53 lần thông lượng của PostgreSQL; phần lớn khoảng cách đến
-  từ engine (MySQL REPEATABLE READ / PostgreSQL SI cũng chỉ 0,35-0,48).
+Trong báo cáo: SI = `pg-si`, SSI = `pg-ssi`, SSI (no read only) = `pg-ssi-noro`, 2PL = `my-ser`. Báo cáo
+chỉ dùng tỉ lệ chỉ đọc 0-100%, không dùng `my-rr` và `std`.
+
+- **SI và SSI** chênh lệch không đáng kể (SSI/SI 0,95-1,01): SI cao nhất ở 0, 60, 80%; SSI cao nhất ở 40,
+  100%.
+- **SSI (no read only)** nhìn chung thấp hơn SI và SSI, trừ mức 20% (cao nhất, 3.672 giao dịch/s). Ở 100%
+  chỉ đọc nó chỉ bằng 0,88 lần SSI, cho thấy tối ưu `READ ONLY` của PostgreSQL có hiệu quả.
+- **2PL** có throughput thấp nhất ở cả 6 mức, chỉ bằng 0,34-0,53 lần SSI, do phải chờ khóa.
+- **p95 latency:** ba cấu hình PostgreSQL gần như tương đương. 2PL luôn cao nhất và giảm dần khi tỉ lệ chỉ
+  đọc tăng (ít chờ khóa exclusive hơn), nhưng ở 100% vẫn cao hơn hẳn.
+- Kết luận: thay SI bằng SSI trong tình huống phức tạp như DBT2++ không đánh đổi nhiều hiệu năng.

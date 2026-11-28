@@ -34,14 +34,17 @@ MYSQL_PWD=... python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1 --storage tmp
 
 ## Kết quả
 
-- SSI có thông lượng gần bằng SI, trừ khi bảng nhỏ và nhiều worker. Ở N = 10 với 16 worker, SSI chỉ đạt
-  0,28 lần SI và 68% lần thử bị hủy; ở N = 100 với 16 worker là 0,45 lần. Từ N = 1.000 trở lên SSI gần
-  như không bị hủy (0,1%). Nguyên nhân: với N <= 100, PostgreSQL chạy lệnh cập nhật bằng Seq Scan nên
-  SIReadLock phủ cả bảng; từ N = 1.000 lệnh này dùng Index Scan (xem `SSI06_*.sql`).
-- Điểm N = 10, 16 worker của SSI dao động mạnh giữa các lần lặp (9.744 đến 36.446 giao dịch/s); trung vị
-  là 11.277.
-- MySQL `autocommit=0` có thông lượng thấp nhất vì truy vấn quét bảng phải đặt khóa chia sẻ lên từng dòng.
-  Ở N = 1.000 và 10.000, cấu hình này chỉ bằng 0,11-0,47 lần `autocommit=1`, và p95 tăng theo N, tới
-  38,4 ms ở N = 10.000 với 16 worker (SSI: 2,4 ms).
-- Bật autocommit thì truy vấn đọc snapshot, không khóa, nên MySQL đạt thông lượng khá tốt, nhưng vẫn thấp
-  hơn cả SI và SSI ở 8 trên 12 điểm đo.
+Trong báo cáo: SI = `pg-si`, SSI = `pg-ssi`, 2PL = MySQL SERIALIZABLE (`my-ser-ac0` / `my-ser-ac1`).
+
+- **SI** có throughput cao nhất ở 10/12 điểm đo: SI có lợi khi có nhiều xung đột đọc-ghi.
+- **SSI** gần bằng SI, trừ 4 điểm N = 10 và 100 với 4 và 16 worker (chỉ còn 0,28-0,62 lần SI, 470 nghìn
+  đến 1,27 triệu lần abort/retry). Với N <= 100, lệnh cập nhật dùng Seq Scan nên SIReadLock đặt trên cả bảng.
+  Khi đó mỗi lần đọc bảng tạo cạnh đọc-ghi với mọi lần ghi, dẫn tới chu trình và hủy transaction, phần lớn
+  là dương tính giả. Một phần nhỏ đến từ hai transaction cùng ghi một dòng. Từ N = 1.000, lệnh cập nhật
+  dùng Index Scan nên tình trạng này hết (xem `SSI06_*.sql`).
+- **2PL, autocommit=1:** truy vấn đọc dùng snapshot, không để lại khóa shared, nên throughput khá cao (cao
+  nhất ở N = 10, 16 worker) nhưng vẫn thấp hơn cả SI và SSI ở 8/12 điểm đo.
+- **2PL, autocommit=0:** throughput thấp nhất ở mọi điểm, trừ N = 10, 16 worker, vì truy vấn đọc để lại
+  khóa shared nên lệnh cập nhật phải chờ.
+- **p95 latency:** SI, SSI và 2PL autocommit=1 gần như tương đương. 2PL autocommit=0 cao nhất ở hầu hết các
+  điểm và tăng theo N.

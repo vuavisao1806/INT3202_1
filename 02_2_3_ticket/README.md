@@ -58,13 +58,19 @@ python ticket.py --seed 45 run pg-si pg-ssi my-ser --mode counter --cost cheap,e
 
 ## Kết quả
 
-- **Tính đúng đắn (rw):** SI bán vượt 2 / 16 / 39 / 73 vé (cheap) và 2 / 13 / 34 / 71 vé (expensive) ở
-  4 / 16 / 32 / 64 worker. SSI và 2PL không lần nào bán vượt; SSI phải trả bằng 30-78% số lần thử bị hủy.
-- **rw:** SSI nhanh hơn 2PL ở mọi điểm đo, 1,9-7,7 lần với cheap và 1,1-4,7 lần với expensive. 2PL vừa chờ
-  vừa bị deadlock: khóa shared của `COUNT(*)` (kể cả gap lock) chặn lệnh `INSERT` của bên kia, tới 92% số
-  lần thử bị hủy.
-- **ww:** SI và SSI gần như trùng nhau, vì cả hai đều hủy transaction đến sau khi hai bên cùng sửa một
-  dòng (first-updater-wins). Ở 1-4 worker PostgreSQL nhanh hơn 1,4-2 lần. Từ 16 worker trở lên 2PL nhanh
-  hơn SSI 1,2-2,6 lần (cheap) và 1,9-5,8 lần (expensive), không có yêu cầu nào thất bại, còn PostgreSQL bị
-  hủy 60-79% số lần thử. 2PL cho các transaction xếp hàng chờ khóa rồi chạy tiếp, còn PostgreSQL bắt
-  transaction đến sau làm lại từ đầu, nên chi phí làm lại càng lớn thì 2PL càng có lợi.
+- **rw:** SI có throughput cao nhất nhưng bán vượt vé ở mọi điểm có hơn 1 worker: 2 / 16 / 39 / 73 vé
+  (cheap) và 2 / 13 / 34 / 71 vé (expensive) ở 4 / 16 / 32 / 64 worker. SSI không bán vượt. Số lần
+  abort/retry của SSI tăng theo số worker, nhưng SSI vẫn nhanh hơn 2PL ở mọi điểm, 1,9-7,7 lần với cheap
+  và 1,1-4,7 lần với expensive. 2PL bị deadlock: `COUNT(*)` để lại khóa shared trên index của hạng vé, rồi
+  lệnh `INSERT` của hai bên chờ nhau, nên một bên phải hủy và làm lại.
+- **ww:** chuyển xung đột đọc-ghi thành ghi-ghi trên một dòng của `inventory`. SI đã đảm bảo được
+  serializable (hai bên cùng sửa một dòng thì một bên bị hủy), còn 2PL hết deadlock vì hai bên chỉ có thể
+  chờ nhau theo một chiều. Throughput của mỗi cấu hình ở ww cao hơn ở rw (không xét SI ở rw).
+- Ở ww với 16 / 32 / 64 worker, SI và SSI bị abort/retry quá nhiều nên mất lợi thế của việc chạy ngay rồi
+  hủy. Chi phí làm lại lớn làm điều này rõ hơn: throughput expensive thấp hơn cheap khoảng 6-10 lần. 2PL
+  chờ khóa nên có throughput cao nhất ở 5/6 điểm này.
+- **p95 latency:** ở rw, SI luôn thấp nhất nhưng sai. SSI cao hơn 2PL ở 4 điểm: cheap 32 worker và
+  expensive 4 / 32 / 64 worker. Ở ww, 2PL có xu hướng thấp nhất, rồi tới SI, cuối cùng là SSI, vì SI đã
+  đủ nên SSI chỉ thêm overhead.
+- Kết luận: chạy ngay rồi hủy không phải lúc nào cũng tốt, nhất là khi số lần abort/retry lớn và chi phí làm
+  lại cao. Cùng một mục đích nhưng thiết kế CSDL và truy vấn khác nhau có thể cho hiệu năng khác hẳn.

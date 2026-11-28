@@ -3,13 +3,14 @@
 Bài toán: mỗi tháng lấy 10 khách chi tiêu nhiều nhất ở từng tỉnh. Phần "chi tiêu của từng khách trong
 một kỳ" được đóng gói theo 4 cách để so: câu SQL viết thẳng, hàm trả về bảng viết bằng SQL, hàm viết bằng
 PL/pgSQL, và procedure ghi kết quả vào bảng tạm. Có thêm một phép đo đối chứng hàm SQL khai báo
-`PARALLEL SAFE` và không khai báo. Dữ liệu dùng lại script sinh dữ liệu của mục 1.3, cỡ 1 / 2 / 5 / 10
-triệu đơn.
+`PARALLEL SAFE` và không khai báo. Dữ liệu là một cửa hàng trực tuyến giả lập (200.000 khách hàng ở 8
+tỉnh, thành phố, 5.000 sản phẩm, đơn hàng năm 2024-2025, mỗi đơn 1-5 dòng), cỡ 1 / 2 / 5 / 10 triệu đơn.
 
 ```
 script/
   ket_noi.py               thông tin kết nối (PG container 5433, MySQL lấy từ biến môi trường)
-  01_tao_du_lieu_pg.sh     tạo các CSDL fnlab_* trong container hqtcsdl-pg16
+  01_schema_data.sql       tạo bảng và sinh dữ liệu ngẫu nhiên (tham số n_orders)
+  01_tao_du_lieu_pg.sh     tạo các CSDL fnlab_* trong container hqtcsdl-pg16 bằng 01_schema_data.sql
   02_nap_mysql.py          chép cùng dữ liệu sang MySQL (cần sửa thư mục secure_file_priv cho đúng máy)
   03_routines_pg.sql       hàm SQL, hàm PL/pgSQL, procedure bên PostgreSQL
   04_routines_mysql.sql    procedure bên MySQL

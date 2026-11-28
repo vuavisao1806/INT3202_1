@@ -1,5 +1,0 @@
-config,rows,workers,reps,committed_tps,p95_Q_ms,p95_U_ms,p95_all_ms,aborted_attempts,requests_retried,requests_failed,lock_wait_count,lock_wait_time_ms
-my-ser-ac1,100,4,1,3777.7,0.689,2.905,2.406,0,0,0,25,1
-my-ser-ac0,100,4,1,3186.25,1.396,2.969,2.599,0,0,0,25255,5224
-pg-ssi,100,4,1,681.55,3.225,23.756,18.92,15713,4460,120,21,210.0
-pg-si,100,4,1,1315.05,3.919,5.905,5.302,150,150,0,14,140.0

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- SSI03 | TPC-C++ CREDIT CHECK vs NEW ORDER | MySQL 8.4+ / InnoDB (Workbench)
--- Verified step by step on MySQL 26.10.0 (tmpfs instance, 2026-11-27).
+-- Verified step by step on MySQL 26.10.0 (tmpfs instance).
 -- Connection used by the lab: 127.0.0.1:3307, user ssi, empty password
 --   (started with sibench/tmpfs_db.sh start my).
 -- Sources: Cahill (2009) PhD thesis, Section 5.3.2 Figure 5.1 (Credit Check)

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- SSI03 | TPC-C++ CREDIT CHECK vs NEW ORDER | PostgreSQL 18 (pgAdmin 4)
--- Verified step by step on PostgreSQL 18.7 (tmpfs instance, 2026-11-27).
+-- Verified step by step on PostgreSQL 18.7 (tmpfs instance).
 -- Connection used by the lab: 127.0.0.1:5433, user postgres, database ssi_demo
 --   (started with sibench/tmpfs_db.sh start pg). Any PostgreSQL 13+ works.
 -- Sources: Cahill (2009) PhD thesis, Section 5.3.2 Figure 5.1 (Credit Check)
@@ -73,6 +73,9 @@ FROM customer c WHERE c_w_id = 1 AND c_d_id = 1 AND c_id = 7;
 -- ========== SECTION A: ANOMALY UNDER REPEATABLE READ (= SI) ===============
 -- A1 [SESSION A]: Credit Check starts
 SELECT pg_backend_pid() AS session_A;
+-- ^ Run the line above ALONE first (note the PID), then run from BEGIN on:
+--   BEGIN ... ISOLATION LEVEL must be the FIRST statement of an execution,
+--   otherwise ERROR 25001 "must be called before any query".
 BEGIN ISOLATION LEVEL REPEATABLE READ;
 SELECT c_balance, c_credit_lim FROM customer
 WHERE c_id = 7 AND c_d_id = 1 AND c_w_id = 1;          -- EXPECT: 900.00 | 1000.00
@@ -85,6 +88,9 @@ WHERE ol_o_id = o_id AND ol_d_id = 1 AND ol_w_id = 1
 
 -- B1 [SESSION B]: New Order for the same customer
 SELECT pg_backend_pid() AS session_B;
+-- ^ Run the line above ALONE first (note the PID), then run from BEGIN on:
+--   BEGIN ... ISOLATION LEVEL must be the FIRST statement of an execution,
+--   otherwise ERROR 25001 "must be called before any query".
 BEGIN ISOLATION LEVEL REPEATABLE READ;
 SELECT c_credit FROM customer
 WHERE c_w_id = 1 AND c_d_id = 1 AND c_id = 7;          -- EXPECT: BC (shown to customer)

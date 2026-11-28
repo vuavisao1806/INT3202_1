@@ -66,7 +66,7 @@ Cần hai instance tmpfs, khởi động bằng `../sibench/tmpfs_db.sh start`. 
 
 Mỗi hệ cần khoảng 2 GB trên `/dev/shm` (`tpcc_base` cộng `tpcc_run`). Máy có 15 GB RAM, nên chạy từng hệ một rồi xóa dữ liệu của hệ đó.
 
-1. PostgreSQL, khoảng 85 phút: 3 cấu hình × 7 tỉ lệ × 3 lần lặp × (15 s làm nóng + 60 s đo).
+1. PostgreSQL, khoảng 85 phút cho 3 lần lặp: 3 cấu hình × 7 tỉ lệ × 3 lần lặp × (15 s làm nóng + 60 s đo).
 
    ```bash
    ../demo_anomaly/.venv/bin/python dbt2pp.py load --engine pg --warehouses 10
@@ -121,16 +121,17 @@ Tùy chọn của `run`:
 **2. Vì sao chọn 4 worker.**
 
 - **Cấu hình máy:** CPU là i5-12500H, gồm 4 nhân P (8 luồng, 4,5 GHz) và 8 nhân E (3,3 GHz). Mỗi worker chiếm hai tiến trình bận: client Python và backend của server.
-- **Với 4 worker:** ba lần lặp chỉ chênh nhau 3–6 %.
+- **Với 4 worker:** các lần lặp của PostgreSQL thường chênh nhau 2–9 % (khoảng min–max trên trung vị, 5 lần lặp).
 - **Với 8–16 worker:** kết quả nhảy lung tung. Ví dụ `pg-si` đạt 3.822 TPS với 8 worker nhưng chỉ 1.620 TPS với 10 worker. Ngoài ra, với 16 worker thì hai worker phải dùng chung một warehouse.
 - **Paper:** cũng dùng 4 luồng cho cấu hình in-memory, vì đó là mức cho throughput cao nhất.
 
-## Kết quả chính thức (2026-11-27)
+## Kết quả chính thức (5 lần lặp)
 
 Điều kiện chạy:
 - 10 warehouse trên tmpfs, 4 worker.
-- Mỗi điểm đo: warmup 15 s, đo 60 s, lặp 3 lần. TPS ghi trong bảng là trung vị của 3 lần.
-- Thư mục kết quả: PostgreSQL ở `results/20261127-091546/`, MySQL ở `results/20261127-103601/`. Mỗi thư mục có `summary.csv`, `runs.jsonl`, `meta.json`.
+- Mỗi điểm đo: warmup 15 s, đo 60 s, lặp 5 lần. TPS ghi trong bảng là trung vị của 5 lần.
+- 5 lần lặp gồm lượt gốc 3 lần (seed 42–44, `results/`) và 2 lần chạy thêm (seed 45–46, `results_extra/`). Mỗi lượt nạp lại dữ liệu từ đầu.
+- Bảng dưới lấy từ `results_5rep/all/` (sinh bởi `../merge_reps.py`), gồm `summary.csv`, `runs.jsonl`, và `spread.csv` so trung vị 3 lần với 5 lần. Không có cặp cấu hình nào đổi thứ tự giữa PostgreSQL và MySQL; vài cặp sát nhau (`pg-si` với `pg-ssi`, `my-rr` với `my-ser`) đổi chỗ cho nhau trong phạm vi nhiễu.
 
 ### PostgreSQL (đối chiếu Hình 5a của Ports & Grittner)
 
@@ -138,18 +139,18 @@ Hai cột TPS lấy trung vị. Ba cột tỉ lệ lấy TPS chia cho TPS của 
 
 | RO | `pg-si` TPS | `pg-ssi` TPS | `pg-ssi`/SI | `pg-ssi-noro`/SI | abort `pg-ssi` |
 |---|---|---|---|---|---|
-| 0 % | 3.224 | 3.191 | 0,990 | 0,956 | 0,14 % |
-| std (7,7 %) | 3.386 | 3.300 | 0,975 | 0,983 | 0,15 % |
-| 20 % | 3.504 | 3.556 | 1,015 | 1,029 | 0,20 % |
-| 40 % | 4.045 | 4.150 | 1,026 | 0,993 | 0,14 % |
-| 60 % | 4.631 | 4.528 | 0,978 | 1,012 | 0,13 % |
-| 80 % | 5.856 | 5.584 | 0,954 | 0,914 | 0,04 % |
-| 100 % | 8.941 | 9.036 | 1,011 | 0,881 | 0 |
+| 0 % | 3.243 | 3.234 | 0,997 | 0,961 | 0,14 % |
+| std (7,7 %) | 3.392 | 3.293 | 0,971 | 0,987 | 0,16 % |
+| 20 % | 3.582 | 3.602 | 1,006 | 1,025 | 0,16 % |
+| 40 % | 4.045 | 4.090 | 1,011 | 0,993 | 0,19 % |
+| 60 % | 4.765 | 4.617 | 0,969 | 0,984 | 0,13 % |
+| 80 % | 5.881 | 5.590 | 0,951 | 0,924 | 0,04 % |
+| 100 % | 9.009 | 9.046 | 1,004 | 0,888 | 0 |
 
 Nhận xét:
-- **`pg-ssi` so với SI** nằm trong khoảng 0,95–1,03, tức chênh không quá 5 %. Khoảng dao động giữa 3 lần lặp cũng cỡ ±3 %. Kết quả này khớp với kết luận của paper cho cấu hình in-memory: SSI chậm hơn SI tối đa khoảng 5 %.
-- **Tỉ lệ abort của SSI** nằm trong khoảng 0–0,20 %, phần lớn do `rw_dependencies`. Mức này nằm dưới ngưỡng 0,25 % mà paper báo cáo. `pg-si` chỉ có abort `concurrent_update` (≤ 0,004 %). Không có request nào thất bại sau 10 lần retry.
-- **Khai báo `READ ONLY` có tác dụng rõ ở tỉ lệ RO cao.** Ở 100 % RO, `pg-ssi-noro` chỉ đạt 0,88 lần SI, trong khi `pg-ssi` đạt 1,01. Lý do: giao dịch không khai báo READ ONLY vẫn phải lấy SIReadLock và tham gia theo dõi xung đột. Giao dịch READ ONLY thì được miễn nhờ tối ưu safe snapshot (paper §4). Ở 80 % RO cũng thấy xu hướng tương tự: 0,91 so với 0,95.
+- **`pg-ssi` so với SI** nằm trong khoảng 0,95–1,01, tức chênh không quá 5 %. Khoảng dao động giữa các lần lặp cũng cỡ ±3–4 %. Kết quả này khớp với kết luận của paper cho cấu hình in-memory: SSI chậm hơn SI tối đa khoảng 5 %.
+- **Tỉ lệ abort của SSI** nằm trong khoảng 0–0,19 %, phần lớn do `rw_dependencies`. Mức này nằm dưới ngưỡng 0,25 % mà paper báo cáo. `pg-si` chỉ có abort `concurrent_update` (≤ 0,004 %). Không có request nào thất bại sau 10 lần retry.
+- **Khai báo `READ ONLY` có tác dụng rõ ở tỉ lệ RO cao.** Ở 100 % RO, `pg-ssi-noro` chỉ đạt 0,89 lần SI, trong khi `pg-ssi` đạt 1,00. Lý do: giao dịch không khai báo READ ONLY vẫn phải lấy SIReadLock và tham gia theo dõi xung đột. Giao dịch READ ONLY thì được miễn nhờ tối ưu safe snapshot (paper §4). Ở 80 % RO cũng thấy xu hướng tương tự: 0,92 so với 0,95.
 - **Lock waits** bằng 0 hoặc 1. **CPU** khoảng 29 %. **p95** của New Order khoảng 4 ms và của Delivery khoảng 7 ms; SI và SSI chênh nhau không đáng kể.
 
 ### MySQL / InnoDB
@@ -158,28 +159,28 @@ Cột `my-ser`/RR lấy TPS của `my-ser` chia cho TPS của `my-rr` ở cùng 
 
 | RO | `my-rr` TPS | `my-ser` TPS | `my-ser`/RR | `my-ser`/`pg-ssi` | Lần chờ khóa RR / SER |
 |---|---|---|---|---|---|
-| 0 % | 1.032 | 1.076 | 1,043 | 0,34 | 354 / 349 |
-| std | 1.204 | 1.306 | 1,085 | 0,40 | 343 / 366 |
-| 20 % | 1.291 | 1.259 | 0,975 | 0,35 | 304 / 312 |
-| 40 % | 1.491 | 1.485 | 0,996 | 0,36 | 228 / 219 |
-| 60 % | 2.065 | 1.978 | 0,957 | 0,44 | 183 / 163 |
-| 80 % | 2.820 | 2.749 | 0,975 | 0,49 | 79 / 85 |
-| 100 % | 3.660 | 3.343 | 0,913 | 0,37 | 0 / 0 |
+| 0 % | 1.131 | 1.106 | 0,977 | 0,34 | 382 / 349 |
+| std | 1.204 | 1.231 | 1,022 | 0,37 | 343 / 356 |
+| 20 % | 1.392 | 1.272 | 0,914 | 0,35 | 304 / 309 |
+| 40 % | 1.627 | 1.500 | 0,922 | 0,37 | 258 / 220 |
+| 60 % | 2.101 | 1.987 | 0,946 | 0,43 | 183 / 177 |
+| 80 % | 2.820 | 2.952 | 1,047 | 0,53 | 79 / 90 |
+| 100 % | 3.772 | 3.537 | 0,938 | 0,39 | 0 / 0 |
 
 Nhận xét:
 - **Abort bằng 0 ở cả hai cấu hình.** Một phần là nhờ các bước đọc rồi ghi trong Delivery đã dùng `FOR UPDATE`. Ngay cả ở SERIALIZABLE cũng không có deadlock nào.
-- **`my-ser` gần như bằng `my-rr`** ở các mix có ghi, chênh 0,96–1,09, nằm trong mức nhiễu vì dao động giữa các lần lặp của MySQL lên tới ±10 %. Lý do là phần lớn các dòng mà TPC-C đọc rồi cũng ghi (district, stock, customer) vốn đã bị khóa X dưới cả hai mức cô lập. Khóa S thêm vào ở SERIALIZABLE chủ yếu rơi vào các bảng ít tranh chấp. Số lần chờ khóa của RR và SER vì thế gần như bằng nhau (khoảng 350 ở RO = 0). Mức chờ này đến từ khóa X trên district và stock của New Order, không đến từ khóa S.
-- **Chi phí của SERIALIZABLE lộ ra ở 100 % RO.** `my-ser` đạt 0,91 lần RR, vì mọi `SELECT` trong `START TRANSACTION` phải lấy khóa S. Phía PostgreSQL thì ngược lại: `pg-ssi` có khai báo READ ONLY đạt 1,01 lần SI.
-- **Ở cùng mức SERIALIZABLE, MySQL đạt khoảng 0,34–0,49 lần PostgreSQL về TPS tuyệt đối.** p95 của New Order khoảng 9–10 ms ở MySQL so với khoảng 4 ms ở PostgreSQL.
+- **`my-ser` gần như bằng `my-rr`** ở các mix có ghi, chênh 0,91–1,05, nằm trong mức nhiễu vì dao động giữa các lần lặp của MySQL lên tới ±12 % (khoảng min–max tới 24–26 % trung vị). Lý do là phần lớn các dòng mà TPC-C đọc rồi cũng ghi (district, stock, customer) vốn đã bị khóa X dưới cả hai mức cô lập. Khóa S thêm vào ở SERIALIZABLE chủ yếu rơi vào các bảng ít tranh chấp. Số lần chờ khóa của RR và SER vì thế gần như bằng nhau (khoảng 350–380 ở RO = 0). Mức chờ này đến từ khóa X trên district và stock của New Order, không đến từ khóa S.
+- **Chi phí của SERIALIZABLE lộ ra ở 100 % RO.** `my-ser` đạt 0,94 lần RR, vì mọi `SELECT` trong `START TRANSACTION` phải lấy khóa S. Phía PostgreSQL thì ngược lại: `pg-ssi` có khai báo READ ONLY đạt 1,00 lần SI.
+- **Ở cùng mức SERIALIZABLE, MySQL đạt khoảng 0,34–0,53 lần PostgreSQL về TPS tuyệt đối.** p95 của New Order khoảng 9–10 ms ở MySQL so với khoảng 4 ms ở PostgreSQL.
   - **Driver chỉ giải thích được một phần nhỏ.** Đo bằng vòng lặp `SELECT` với autocommit, PyMySQL tốn 24–49 µs mỗi câu lệnh, còn psycopg (bản binary) tốn 14–16 µs, tức chênh khoảng 10–33 µs. Một New Order có khoảng 45 câu lệnh, nên driver chỉ cộng thêm tối đa khoảng 1,5 ms vào mức chênh khoảng 6 ms.
-  - **Phần lớn khoảng cách đến từ engine, không đến từ cơ chế SERIALIZABLE.** Bằng chứng là ở mức snapshot đã thấy khoảng cách tương tự: `my-rr`/`pg-si` = 0,32–0,48. Có thể tách TPS(`my-ser`)/TPS(`pg-ssi`) thành tích của hai thừa số. Thừa số engine là TPS(`my-rr`)/TPS(`pg-si`). Thừa số cơ chế là (`my-ser`/`my-rr`) chia cho (`pg-ssi`/`pg-si`), nằm trong khoảng 0,90–1,11. Ví dụ ở mix std: 0,396 = 0,356 × 1,11.
+  - **Phần lớn khoảng cách đến từ engine, không đến từ cơ chế SERIALIZABLE.** Bằng chứng là ở mức snapshot đã thấy khoảng cách tương tự: `my-rr`/`pg-si` = 0,35–0,48. Có thể tách TPS(`my-ser`)/TPS(`pg-ssi`) thành tích của hai thừa số. Thừa số engine là TPS(`my-rr`)/TPS(`pg-si`). Thừa số cơ chế là (`my-ser`/`my-rr`) chia cho (`pg-ssi`/`pg-si`), nằm trong khoảng 0,91–1,10. Ví dụ ở mix std: 0,374 = 0,355 × 1,05.
   - Cả hai hệ đều chạy với buffer 128 MB, fsync bật, dữ liệu trên tmpfs.
 
 ### Kết luận để đưa vào báo cáo
 
 Trên workload TPC-C++ (ít tranh chấp, đa số đọc), cả hai cơ chế SERIALIZABLE đều tốn rất ít so với snapshot của chính hệ đó, nhưng theo hai cách khác nhau:
 - **PostgreSQL SSI** gần như không chờ khóa. Đổi lại, nó abort khoảng 0,1–0,2 % số giao dịch do false positive và xung đột thật. Ở mix 100 % RO, khai báo `READ ONLY` giúp loại bỏ hoàn toàn chi phí của SSI.
-- **InnoDB SERIALIZABLE** không abort. Chi phí của nó nằm ở việc lấy khóa S. Chi phí này lộ ra khi tỉ lệ giao dịch chỉ đọc cao (giảm khoảng 9 % ở 100 % RO), và lộ ra rõ hơn nhiều trên SIBench có tranh chấp cao (chậm 6–14 lần).
+- **InnoDB SERIALIZABLE** không abort. Chi phí của nó nằm ở việc lấy khóa S. Chi phí này lộ ra khi tỉ lệ giao dịch chỉ đọc cao (giảm khoảng 6 % ở 100 % RO), và lộ ra rõ hơn nhiều trên SIBench, nơi Q đọc cả bảng nên phải lấy khóa S trên mọi hàng (`my-ser-ac0` chậm hơn `pg-ssi` 7–13 lần ở N ≥ 1.000 với 4–16 worker).
 - **Xung đột Credit Check ↔ New Order** là một bất thường có thật. Cả hai hệ đều chặn được nó ở SERIALIZABLE, như file SSI03 minh họa.
 
 ## File thủ công từng bước
@@ -189,4 +190,4 @@ Trên workload TPC-C++ (ít tranh chấp, đa số đọc), cả hai cơ chế S
 | `SSI03_Credit_Check_PostgreSQL_pgAdmin.sql` | Credit Check song song với New Order cho cùng một khách hàng. Section A (RR): anomaly, B đã được báo `BC` nhưng khách kết thúc ở `GC` dù nợ 1100 > 1000. Section B (SER): A nhận `40001` ngay ở câu UPDATE, retry thì ra `BC`. Section C (SER, A commit trước): B nhận `40001` lúc COMMIT |
 | `SSI03_Credit_Check_MySQL_Workbench.sql` | Section A (RR): cùng anomaly. Section B (SER): `INSERT INTO new_order` của B bị treo vì khóa S của A trên supremum của `new_order`, rồi UPDATE của A gây deadlock `1213`. B là nạn nhân, retry thì đọc được `GC` |
 
-Cả hai file đã được kiểm tra bằng cách chạy lại đúng thứ tự từng bước trên hai kết nối thật, với PostgreSQL 18.7 và MySQL 26.10.0 trên instance tmpfs, ngày 2026-11-27. Section B của MySQL được chạy 3 lần và lần nào cũng cho cùng kết quả.
+Cả hai file đã được kiểm tra bằng cách chạy lại đúng thứ tự từng bước trên hai kết nối thật, với PostgreSQL 18.7 và MySQL 26.10.0 trên instance tmpfs. Section B của MySQL được chạy 3 lần và lần nào cũng cho cùng kết quả.

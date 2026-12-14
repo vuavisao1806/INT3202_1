@@ -30,7 +30,7 @@ Mỗi cấu hình chạy tối đa 30 phút trên tmpfs, mỗi yêu cầu thất
 script/
   ticket.py        nạp dữ liệu và chạy benchmark (load / run)
   SSI05_*.sql      kịch bản bán vượt để chạy tay trên pgAdmin / MySQL Workbench
-  README.md        thiết kế, các phát hiện khi chạy thử và phân tích chi tiết
+  README.md        thiết kế và hướng dẫn chạy chi tiết
 ket_qua/           kết quả 5 lần lặp (seed 42-46) dùng trong báo cáo
   summary.csv                 trung vị qua 5 lần lặp, mỗi dòng một tổ hợp (cấu hình, rw/ww, loại transaction, worker)
   spread.csv                  chỉ số chính của từng lần lặp, trung vị 3 lần đầu so với 5 lần

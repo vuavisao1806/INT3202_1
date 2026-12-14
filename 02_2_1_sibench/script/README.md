@@ -17,8 +17,6 @@ Bản này tự triển khai SIBench theo Ports & Grittner (2012), §8.1.
 | `my-ser-ac0` | InnoDB SERIALIZABLE, `autocommit=0` | câu lệnh, `COMMIT` (Q chạy như `SELECT … FOR SHARE`) | 2 |
 | `my-ser-ac1` | InnoDB SERIALIZABLE, `autocommit=1` | câu lệnh (Q đọc snapshot, không khóa) | 1 |
 
-Số round trip khác nhau giữa các cấu hình, nên kết quả với 1 worker đã có thể chênh lệch dù chưa có tranh chấp. Mốc 1 worker dùng để tách phần chênh lệch này ra.
-
 ## Các chỉ số đo
 
 Một request chỉ được tính nếu nó **bắt đầu và kết thúc** trong cửa sổ đo. Thời gian warmup không tính.
@@ -42,7 +40,7 @@ Các nguyên nhân hủy được phân loại như sau:
 | `my_1213_deadlock` | Deadlock trên InnoDB. |
 | `my_1205_lock_wait_timeout` | Hết thời gian chờ khóa trên InnoDB. |
 
-**Số lần chờ khóa được đo khác nhau giữa hai hệ.** Khi so sánh hai hệ, chỉ dùng chỉ số này để giải thích kết quả của từng hệ, không so trực tiếp với nhau.
+Số lần chờ khóa được đo khác nhau giữa hai hệ:
 
 | Hệ | Nguồn | Ghi chú |
 |---|---|---|
@@ -57,24 +55,15 @@ Thư viện Python: `pip install -r ../../02_1_ssi_anomaly/script/requirements.t
 python sibench.py pg-si pg-ssi --quick --rows 10,1000 --workers 1,4
 ```
 
-Mặc định của script (khi không truyền tham số): N = 10, 100, 1.000, 10.000; 1, 4 và 16 worker; warmup 30 s; đo 120 s; lặp 5 lần. Bộ này mất khoảng **10 giờ cho 4 cấu hình**, nên có thể chạy riêng từng cấu hình:
+Bộ đo của thí nghiệm: N = 10, 100, 1.000, 10.000; 1, 4 và 16 worker; warmup 15 s; đo 60 s; lặp 5 lần, trên tmpfs:
 
 ```bash
-MYSQL_PWD='ssi_pw' python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1
+python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1 --storage tmpfs --warmup 15 --duration 60 --reps 5
 ```
 
-**Lượt chính thức của dự án không dùng mặc định trên** mà chạy trên tmpfs, ngắn hơn: N = 10, 100, 1.000, 10.000; 1, 4 và 16 worker; warmup 15 s; đo 60 s; tổng cộng 5 lần lặp:
-- Lượt gốc 3 lần (seed 42–44): `results/`.
-- 2 lần chạy thêm (seed 45–46): `results_extra/`.
-- Kết quả ghép 5 lần: `../ket_qua/`. Các hình nằm ở `../figures/`.
+Khi không truyền `--warmup` và `--duration`, script dùng mặc định warmup 30 s, đo 120 s.
 
-```bash
-python sibench.py pg-si pg-ssi my-ser-ac0 my-ser-ac1 --storage tmpfs --warmup 15 --duration 60 --reps 3
-```
-
-Điểm dao động mạnh nhất là `pg-ssi` ở N = 10, 16 worker. Năm lần lặp chia thành hai nhóm: ba lần ở khoảng 9.700–11.300 TPS và hai lần ở khoảng 33.000–36.400 TPS. Trung vị là 11.277 TPS. Khi trích số liệu của điểm này cần ghi rõ độ dao động.
-
-### Chạy trên tmpfs (giống cấu hình in-memory của paper, §8.1)
+### Instance tmpfs
 
 `tmpfs_db.sh` dựng một instance **riêng** đặt trên `/dev/shm`, gồm cả WAL và redo log. Server chính của máy không bị ảnh hưởng.
 
@@ -115,13 +104,13 @@ Xóa hẳn dữ liệu trên tmpfs:
 
 Khi chạy với `--storage tmpfs`:
 
-- Script **từ chối chạy** nếu data directory của server mà nó kết nối tới không nằm trên tmpfs. Cách này chặn trường hợp lỡ đo nhầm server trên đĩa.
+- Script **từ chối chạy** nếu data directory của server mà nó kết nối tới không nằm trên tmpfs.
 - Mỗi lượt chạy ghi thêm trường `storage` vào kết quả, kể cả khi chạy trên đĩa. Trường này gồm: data directory, loại filesystem, và các thiết lập ảnh hưởng tới chi phí commit. Với PostgreSQL là `synchronous_commit`, `fsync`, `shared_buffers`; với MySQL là `innodb_flush_log_at_trx_commit`, `sync_binlog`, `innodb_buffer_pool_size`.
 - Thư mục kết quả có đuôi `-tmpfs` hoặc `-disk`.
 
-Instance tmpfs dùng thiết lập mặc định của `initdb` / `mysqld --initialize`. Server PostgreSQL chính hiện cũng đang chạy thiết lập mặc định (`shared_buffers` 128 MB), nên hai bên tương đương. `fsync` vẫn bật, nhưng fsync trên tmpfs gần như không tốn thời gian. Nếu thiếu RAM, các trang của tmpfs vẫn có thể bị đẩy ra swap. Máy hiện còn trống khoảng 4 GB, nên với N tối đa 10.000 thì không đáng lo.
+Instance tmpfs dùng thiết lập mặc định của `initdb` / `mysqld --initialize`, `fsync` vẫn bật.
 
-**Với MySQL:** cần cài `mysql-server` trước. Trên Ubuntu, AppArmor mặc định chặn `mysqld` ghi vào những thư mục ngoài `/var/lib/mysql`. Phải thêm đường dẫn vào profile rồi nạp lại. Bước này cần sudo, và đã được kiểm tra trên máy này với MySQL 26.10.0. Instance tmpfs chạy với binlog tắt (`log_bin = 0`) và `innodb_buffer_pool_size` 128 MB, bằng đúng `shared_buffers` của PostgreSQL:
+**Với MySQL:** cần cài `mysql-server` trước. Trên Ubuntu, AppArmor mặc định chặn `mysqld` ghi vào những thư mục ngoài `/var/lib/mysql`. Phải thêm đường dẫn vào profile rồi nạp lại (cần sudo). Instance tmpfs chạy với binlog tắt (`log_bin = 0`) và `innodb_buffer_pool_size` 128 MB, bằng đúng `shared_buffers` của PostgreSQL:
 
 ```bash
 echo '/dev/shm/ssi_bench/ r, /dev/shm/ssi_bench/** rwk,' | sudo tee -a /etc/apparmor.d/local/usr.sbin.mysqld && sudo apparmor_parser -r /etc/apparmor.d/usr.sbin.mysqld
@@ -143,35 +132,11 @@ Trước mỗi lượt, script tạo lại bảng và chạy `EXPLAIN` để ch�
 
 ## Chạy thủ công từng bước
 
-Hai file dưới đây cho thấy cơ chế đứng sau các con số đo: ai phải chờ ai, và lỗi nào xuất hiện ở đâu.
-
-- **`SSI02_SIBench_PostgreSQL_pgAdmin.sql`:** đã kiểm tra bằng cách chạy lại đúng thứ tự từng bước trên PostgreSQL 18.7, ở cả REPEATABLE READ và SERIALIZABLE. Mọi dòng `EXPECT` đều khớp.
-- **`SSI02_SIBench_MySQL_Workbench.sql`:** đã kiểm tra theo cách tương tự trên MySQL 26.10.0, chạy trên instance tmpfs. Mọi dòng `EXPECT` đều khớp, kể cả số lượt chờ khóa tăng đúng 1 ở Section A và Section B. Trong Workbench, kết nối tới `127.0.0.1:3307`, user `ssi`, mật khẩu rỗng.
+- `SSI02_SIBench_PostgreSQL_pgAdmin.sql`: chạy trên pgAdmin, ở cả REPEATABLE READ và SERIALIZABLE.
+- `SSI02_SIBench_MySQL_Workbench.sql`: chạy trên MySQL Workbench, kết nối tới `127.0.0.1:3307`, user `ssi`, mật khẩu rỗng.
 
 | Section | PostgreSQL | MySQL |
 |---|---|---|
 | A: U chưa commit, rồi Q | Q không phải chờ | `ac0`: Q phải chờ. `ac1`: Q không phải chờ |
 | B: Q đang mở, rồi U | U không phải chờ (Q giữ `SIReadLock` ở SSI) | `ac0`: U phải chờ, vì Q giữ khóa S trên toàn bảng |
 | C: hai U cùng một key | B phải chờ, rồi nhận lỗi `40001 concurrent update` và retry | B phải chờ, rồi chạy tiếp mà không báo lỗi |
-
-## Những điểm cần biết khi đọc kết quả
-
-- **Trên đĩa (`--storage disk`), chi phí fsync WAL che lấp chi phí của cơ chế điều khiển đồng thời.** Lượt chạy thử với PostgreSQL 18.7, đo 10 s, lặp 2 lần, lấy trung vị:
-
-  Số liệu dưới đây lấy từ lượt chạy lại. Cột trong ngoặc là lượt chạy đầu tiên.
-
-  | Cấu hình | Lưu trữ | TPS | p95 U |
-  |---|---|---|---|
-  | `pg-si`, N = 10, 1 worker | đĩa | 1.211 (1.767) | 6,01 ms (2,28 ms) |
-  | `pg-si`, N = 10, 1 worker | tmpfs | 19.674 (19.016) | 0,10 ms (0,13 ms) |
-  | `pg-ssi`, N = 1000, 4 worker | đĩa | 4.709 (1.849) | 1,83 ms (102,7 ms) |
-  | `pg-ssi`, N = 1000, 4 worker | tmpfs | 23.717 (11.283) | 0,23 ms (0,55 ms) |
-
-  Muốn so sánh chi phí của SSI và của khóa như Figure 4 trong paper thì dùng `--storage tmpfs`. Nếu đo cả trên đĩa thì báo cáo như một điều kiện riêng.
-- **Số liệu dao động mạnh giữa các lượt chạy, kể cả trên tmpfs.** Máy vừa là client vừa là server, lại đang chạy cả các ứng dụng desktop.
-  - Lượt chạy đầu tiên có một lần lặp của `pg-ssi` (N = 1000, 1 worker) chỉ đạt 562 TPS, trong khi lần lặp còn lại đạt 5.914. Lúc đó máy đang dùng 2,3 GB swap và chỉ còn 4,4 GB RAM trống. Khi chạy lại với 9,1 GB RAM trống, hai lần lặp đạt 11.980 và 12.138 TPS, xấp xỉ `pg-si`.
-  - `pg-si` với N = 1000 và 4 worker đạt khoảng 32.000 TPS ở lượt đầu, nhưng chỉ khoảng 14.400 TPS ở lượt sau.
-
-  Vì vậy các lượt chạy thử 10 s không đủ để kết luận. Bộ đo chính thức nên đo 120 s mỗi điểm, lặp 5 lần, và chạy khi máy rảnh: đóng ứng dụng nặng, không để máy dùng swap. Ngoài trung vị, nên xem thêm độ dao động giữa các lần lặp trong `runs.jsonl`.
-- **Retry chạy lại ngay, không có khoảng nghỉ (backoff).** Ở `pg-ssi` với N = 10 và 4 worker, bản chạy thử ghi nhận khoảng 65 nghìn lần thử bị hủy với lỗi `rw_dependencies`, và khoảng 3.400 request U bỏ cuộc sau 10 lần retry. Đây là kết quả cần phân tích thêm, chưa phải kết luận.
-- Các phần mở rộng như chuẩn hóa theo SI, Q khai báo `READ ONLY`, `DEFERRABLE`, hay quét tỷ lệ đọc/ghi **chưa có**. Sẽ bổ sung sau.
